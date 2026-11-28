@@ -292,6 +292,7 @@
   - BrigmedicSecurityMedicalRespirator #Corvax-WL-brigmedic-loadout-update
   - BrigmedicGasSecurity
   - BrigmedicMedicalSecurity
+  - SecGasMaskAlt # WL-Changes: Gasmask add
 
 - type: loadoutGroup
   id: BrigmedicJumpsuit

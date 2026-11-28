@@ -146,3 +146,22 @@
   - LawyerClipboardSkirgan
   - WristwatchGoldFreealeq
   - HeadsetTacticScience
+
+- type: loadoutGroup
+  id: SecGasMasksG
+  name: loadout-group-security-gasmasks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - SecGasMask
+  - SecGasMaskAlt
+
+- type: loadoutGroup
+  id: HeadOfSecGasMasksG
+  name: loadout-group-security-gasmasks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - SecGasMask
+  - SecGasMaskAlt
+  - SecGasMaskSwat

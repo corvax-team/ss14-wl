@@ -490,6 +490,7 @@
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
+  - HeadOfSecGasMasksG # WL-Changes: Gasmask add
   - WLNeck # WL-Changes: Neck add
   - HOSBadges # WL-Changes
   - WLHOSGlasses # WL-Changes: Glasses add
@@ -516,6 +517,7 @@
   - WardenJobTrinkets
   - GroupSpeciesBreathToolSecurity
   - Glasses # WL-Changes: Eyes add
+  - SecGasMasksG # WL-Changes: Gasmask add
 
 - type: roleLoadout
   id: JobSecurityOfficer
@@ -537,6 +539,7 @@
   - SecurityJobTrinkets
   - GroupSpeciesBreathToolSecurity
   - Glasses # WL-Changes: Eyes add
+  - SecGasMasksG # WL-Changes: Gasmask add
 
 - type: roleLoadout
   id: JobDetective
@@ -557,6 +560,7 @@
   - GroupSpeciesBreathToolSecurity
   - PhotoGroup # WL-Changes: Photo to lodauts
   - Glasses # WL-Changes: Eyes add
+  - SecGasMasksG # WL-Changes: Gasmask add
 
 - type: roleLoadout
   id: JobSecurityCadet
@@ -573,6 +577,7 @@
   - CadetBadges # WL-Changes
   - GroupSpeciesBreathToolSecurity
   - Glasses # WL-Changes: Eyes add
+  - SecGasMasksG # WL-Changes: Gasmask add
 
 # Wildcards
 - type: roleLoadout

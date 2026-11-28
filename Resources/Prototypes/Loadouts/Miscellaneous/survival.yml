@@ -119,7 +119,7 @@
     proto: OxygenBreather
   storage:
     back:
-    - BoxSurvivalSecurity
+    - BoxSurvival
 
 - type: loadout
   id: EmergencyNitrogenSecurity
@@ -128,7 +128,7 @@
     proto: NitrogenBreather
   storage:
     back:
-    - BoxSurvivalSecurityNitrogen
+    - BoxSurvivalNitrogen
 
 # Antagonist
 

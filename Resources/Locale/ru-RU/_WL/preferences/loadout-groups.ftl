@@ -19,3 +19,5 @@ loadout-group-photo = Фотоаппарат
 loadout-group-corp-uniform = Формальные комбинезоны
 
 loadout-group-form-inventory = Вещи по квенте
+
+loadout-group-security-gasmasks = СБ, противогазы

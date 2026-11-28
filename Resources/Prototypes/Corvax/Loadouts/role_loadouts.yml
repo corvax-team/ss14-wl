@@ -85,6 +85,7 @@
   - PilotBadges # WL-Changes
   - GroupSpeciesBreathTool
   - Glasses # WL-Changes: Eyes add
+  - SecGasMasksG # WL-Changes: Gasmask add
 
 - type: roleLoadout
   id: JobBrigmedic
@@ -122,6 +123,7 @@
   - InstructorBadges # WL-Changes
   - GroupSpeciesBreathToolSecurity
   - Glasses # WL-Changes: Eyes add
+  - SecGasMasksG # WL-Changes: Gasmask add
 
 # Medical
 - type: roleLoadout

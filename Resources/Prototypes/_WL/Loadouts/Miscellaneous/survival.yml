@@ -77,4 +77,4 @@
     proto: BioroboticBreather
   storage:
     back:
-    - BoxSurvivalBioroboticSecurity
+    - BoxSurvivalBiorobotic

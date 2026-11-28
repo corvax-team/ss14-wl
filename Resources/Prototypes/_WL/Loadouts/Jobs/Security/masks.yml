@@ -1,0 +1,14 @@
+- type: loadout
+  id: SecGasMask
+  equipment:
+    mask: ClothingMaskGasSecurity
+
+- type: loadout
+  id: SecGasMaskAlt
+  equipment:
+    mask: ClothingMaskGasSecurityAlternative
+
+- type: loadout
+  id: SecGasMaskSwat
+  equipment:
+    mask: ClothingMaskGasSwat
