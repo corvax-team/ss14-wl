@@ -65,7 +65,7 @@ public sealed partial class ChatSystem
     }
 
     // WL-Changes: Lang X Chat start
-    private void SendInVoiceRangeObfuscated(ChatChannel channel, string message, string wrappedMessage, ChatChannel obfuscatedChannel, EntityUid source, ChatTransmitRange range, ProtoId<LanguagePrototype> langId, string senderName, LanguageMessageContext languageContext, float passability, NetUserId? author = null, InGameICChatType chatType = InGameICChatType.Speak)
+    private void SendInVoiceRangeObfuscated(ChatChannel channel, string message, string wrappedMessage, ChatChannel obfuscatedChannel, EntityUid source, ChatTransmitRange range, ProtoId<LanguagePrototype> langId, string senderName, LanguageMessageContext languageContext, float passability, NetUserId? author = null, InGameICChatType chatType = InGameICChatType.Speak, string? inlineEmote = null) // WL-Changes
     {
         var speechMessages = new Dictionary<EntityUid, string>();
         foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType))
@@ -92,22 +92,22 @@ public sealed partial class ChatSystem
                 speechMessages[listener] = listenerMessage;
 
                 var listenerWrappedMessage =
-                    language.Emoting
+                    language.Emoting && inlineEmote == null
                         ? _languages.GetEmoteWrappedMessage(listenerMessage, source, senderName)
-                        : _languages.GetWrappedMessage(listenerMessage, langId, senderName, GetSpeechVerb(source, message), canColor);
+                        : _languages.GetWrappedMessage(listenerMessage, langId, senderName, GetSpeechVerb(source, message), canColor, inlineEmote: inlineEmote);
 
-                _chatManager.ChatMessageToOne(obfuscatedChannel, listenerMessage, listenerWrappedMessage, source, entHideChat, session.Channel, author: author);
+                _chatManager.ChatMessageToOne(obfuscatedChannel, AppendInlineEmote(listenerMessage, inlineEmote), listenerWrappedMessage, source, entHideChat, session.Channel, author: author); // WL-Changes
             }
             else
             {
                 speechMessages[listener] = understood;
-                var listenerWrappedMessage = _languages.GetWrappedMessage(understood, langId, senderName, GetSpeechVerb(source, message), canColor, listener);
-                _chatManager.ChatMessageToOne(channel, understood, listenerWrappedMessage, source, entHideChat, session.Channel, author: author);
+                var listenerWrappedMessage = _languages.GetWrappedMessage(understood, langId, senderName, GetSpeechVerb(source, message), canColor, listener, inlineEmote); // WL-Changes
+                _chatManager.ChatMessageToOne(channel, AppendInlineEmote(understood, inlineEmote), listenerWrappedMessage, source, entHideChat, session.Channel, author: author); // WL-Changes
             }
         }
 
         RaiseLocalEvent(source, new LanguageSpeechEvent(langId, speechMessages));
-        _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
+        _replay.RecordServerMessage(new ChatMessage(channel, AppendInlineEmote(message, inlineEmote), wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range))); // WL-Changes
     }
     // WL-Changes: Lang X Chat end
 
@@ -312,4 +312,67 @@ public sealed partial class ChatSystem
         }
         return sb.ToString();
     }
+
+    // WL-Change-Start
+    private static string ExtractInlineEmotes(string message, out string? inlineEmote)
+    {
+        var speech = new StringBuilder(message.Length);
+        var emotes = new List<string>();
+        var cursor = 0;
+
+        while (cursor < message.Length)
+        {
+            var start = message.IndexOf('*', cursor);
+
+            if (start < 0)
+            {
+                speech.Append(message, cursor, message.Length - cursor);
+                break;
+            }
+
+            var end = message.IndexOf('*', start + 1);
+
+            if (end < 0)
+            {
+                speech.Append(message, cursor, message.Length - cursor);
+                break;
+            }
+
+            var action = message[(start + 1)..end].Trim();
+
+            if (action.Length == 0)
+            {
+                speech.Append(message, cursor, end + 1 - cursor);
+                cursor = end + 1;
+            }
+            else
+            {
+                speech.Append(message, cursor, start - cursor);
+                emotes.Add(action);
+
+                var hadWhitespace = start > cursor && char.IsWhiteSpace(message[start - 1]);
+                var next = end + 1;
+
+                while (next < message.Length && char.IsWhiteSpace(message[next]))
+                    next++;
+
+                while (speech.Length > 0 && char.IsWhiteSpace(speech[speech.Length - 1]))
+                    speech.Length--;
+
+                if (speech.Length > 0 && (hadWhitespace || next > end + 1))
+                    speech.Append(' ');
+
+                cursor = next;
+            }
+        }
+
+        inlineEmote = emotes.Count == 0 ? null : string.Join(" ", emotes);
+        return speech.ToString().Trim();
+    }
+
+    private static string AppendInlineEmote(string message, string? inlineEmote)
+    {
+        return inlineEmote == null ? message : $"{message} {inlineEmote}";
+    }
+    // WL-Changes-End
 }

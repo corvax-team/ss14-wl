@@ -177,7 +177,8 @@ public sealed partial class LanguagesSystem : SharedLanguagesSystem
         SpeechVerbPrototype speech,
         RadioChannelPrototype channel,
         bool colorize = true,
-        string? listenerMessage = null)
+        string? listenerMessage = null,
+        string? inlineEmote = null)
     {
         if (!ProtoMan.TryIndex(langId, out var language))
             return string.Empty;
@@ -192,6 +193,9 @@ public sealed partial class LanguagesSystem : SharedLanguagesSystem
             msg = listenerMessage;
         else if (!canUnderstand)
             msg = ObfuscateMessageForListener(msg, langId, listener);
+
+        if (inlineEmote != null)
+            msg += $" [italic]{FormattedMessage.EscapeText(inlineEmote)}[/italic]";
 
         var locId = speech.Bold
             ? "chat-radio-message-wrap-bold-lang"
@@ -239,7 +243,7 @@ public sealed partial class LanguagesSystem : SharedLanguagesSystem
         return language.Color;
     }
 
-    public string GetWhisperWrappedMessage(string message, ProtoId<LanguagePrototype> langId, string name, bool colorize = true)
+    public string GetWhisperWrappedMessage(string message, ProtoId<LanguagePrototype> langId, string name, bool colorize = true, string? inlineEmote = null)
     {
         if (string.IsNullOrEmpty(message))
             return string.Empty;
@@ -248,7 +252,7 @@ public sealed partial class LanguagesSystem : SharedLanguagesSystem
             return string.Empty;
 
         var color = GetColor(language, colorize);
-        var escapedMessage = FormattedMessage.EscapeText(message);
+        var escapedMessage = FormatMessageWithInlineEmote(message, inlineEmote);
 
         var locId = color != DefaultChatTextColor ?
             "chat-manager-entity-whisper-wrap-message-lang" :
@@ -281,7 +285,8 @@ public sealed partial class LanguagesSystem : SharedLanguagesSystem
         string name,
         SpeechVerbPrototype speech,
         bool colorize = true,
-        EntityUid? listener = null)
+        EntityUid? listener = null,
+        string? inlineEmote = null)
     {
         if (string.IsNullOrEmpty(message))
             return string.Empty;
@@ -308,8 +313,17 @@ public sealed partial class LanguagesSystem : SharedLanguagesSystem
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("fontType", fontId),
             ("fontSize", fontSize),
-            ("message", FormattedMessage.EscapeText(message)),
+            ("message", FormatMessageWithInlineEmote(message, inlineEmote)),
             ("langColor", color));
+    }
+
+    private static string FormatMessageWithInlineEmote(string message, string? inlineEmote)
+    {
+        var formattedMessage = FormattedMessage.EscapeText(message);
+        if (inlineEmote != null)
+            formattedMessage += $" [italic]{FormattedMessage.EscapeText(inlineEmote)}[/italic]";
+
+        return formattedMessage;
     }
 
     private float CheckVocalizationPass(EntityUid source, ProtoId<LanguagePrototype> langId, bool ignorePressure = false)

@@ -18,7 +18,8 @@ public abstract partial class SharedRadioSystem : EntitySystem
         ProtoId<RadioChannelPrototype> channel,
         EntityUid radioSource,
         bool escapeMarkup = true,
-        LanguageMessageContext? languageContext = null) // WL-Changes
+        LanguageMessageContext? languageContext = null,
+        string? inlineEmote = null) // WL-Changes
     {
         SendRadioMessage(messageSource, message, ProtoMan.Index(channel), radioSource, escapeMarkup: escapeMarkup, languageContext: languageContext); // WL-Changes
     }
@@ -38,7 +39,8 @@ public abstract partial class SharedRadioSystem : EntitySystem
         RadioChannelPrototype channel,
         EntityUid radioSource,
         bool escapeMarkup = true,
-        LanguageMessageContext? languageContext = null) // WL-Changes
+        LanguageMessageContext? languageContext = null,
+        string? inlineEmote = null) // WL-Changes
     {
 
     }
