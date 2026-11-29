@@ -62,14 +62,16 @@
   - type: Sprite
     sprite: _WL/Objects/Weapons/Guns/Snipers/bolt_gun_wood_icon_48x.rsi # WL-change
     layers:
-      - state: base # WL-changes-start
+  # WL-Changes-Start
+      - state: base 
       - state: base1
         map: [ "enum.SolutionContainerLayers.Fill"]
         visible: false
   - type: Item
     sprite: _WL/Objects/Weapons/Guns/Snipers/bolt_gun_wood.rsi
   - type: Clothing
-    sprite: _WL/Objects/Weapons/Guns/Snipers/bolt_gun_wood.rsi # WL-changes-end
+    sprite: _WL/Objects/Weapons/Guns/Snipers/bolt_gun_wood.rsi
+   # WL-Changes-End
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 1
