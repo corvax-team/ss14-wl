@@ -191,9 +191,11 @@
   - type: Sprite
     sprite: _WL/Objects/Weapons/Guns/Rifles/XL8_icon_48x.rsi # WL-change
   - type: Clothing
-    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi # WL-change
+  # WL-Changes-Start
+    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi 
   - type: Item
-    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi # WL-change
+    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi
+   # WL-Changes-End
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset
     maxOffset: 2
