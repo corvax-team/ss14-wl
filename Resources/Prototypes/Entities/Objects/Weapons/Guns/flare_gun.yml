@@ -85,13 +85,15 @@
         map: ["enum.GunVisualLayers.Base"]
   - type: Item
     size: Small
-    sprite: _WL/Objects/Weapons/Guns/Shotguns/flaregun_security.rsi # WL-changes-start
+  # WL-Changes-Start
+    sprite: _WL/Objects/Weapons/Guns/Shotguns/flaregun_security.rsi
   - type: Clothing
     sprite: _WL/Objects/Weapons/Guns/Shotguns/flaregun_security.rsi
     quickEquip: false
     slots:
     - Belt
-    - suitStorage # WL-changes-end
+    - suitStorage
+  # WL-Changes-End
   - type: ItemSlots
     slots:
       gun_chamber:
