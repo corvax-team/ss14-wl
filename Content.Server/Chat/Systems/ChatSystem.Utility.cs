@@ -129,7 +129,7 @@ public sealed partial class ChatSystem
     {
         var insulate = channel != ChatChannel.LOOC && channel != ChatChannel.Emotes;// WL-Changes
 
-        foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType)) // Wl-Changes Chat Type
+        foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType, insulate)) // Wl-Changes
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
@@ -345,7 +345,7 @@ public sealed partial class ChatSystem
         var a = src.Position;
         var b = lst.Position;
         var length = (b - a).Length();
-        var direct = SegmentEffective(src.MapId, a, b, source, listener, out var firstHit);
+        var direct = SegmentEffective(src.MapId, a, b, source, listener, 1f, out _, out var firstHit);
 
         if (length < 0.01f || firstHit < 0f)
             return direct;
@@ -357,24 +357,32 @@ public sealed partial class ChatSystem
 
         foreach (var sign in new[] { 1f, -1f })
         {
-            var waypoint = hitPoint + normal * (sign * 1.5f);
-            var path = SegmentEffective(src.MapId, a, waypoint, source, listener, out _)
-                     + SegmentEffective(src.MapId, waypoint, b, source, listener, out _);
-            best = MathF.Min(best, path);
+            var waypoint = hitPoint + normal * sign;
+
+            var first = SegmentEffective(src.MapId, a, waypoint, source, listener, 1f, out var mult, out _);
+            var second = SegmentEffective(src.MapId, waypoint, b, source, listener, mult, out _, out _);
+
+            best = MathF.Min(best, first + second);
         }
 
         return best;
     }
 
-    private float SegmentEffective(MapId mapId, Vector2 from, Vector2 to, EntityUid source, EntityUid listener, out float firstHit)
+    private float SegmentEffective(
+        MapId mapId, Vector2 from, Vector2 to,
+        EntityUid source, EntityUid listener,
+        float startMultiplier,
+        out float endMultiplier,
+        out float firstHit)
     {
         firstHit = -1f;
+        endMultiplier = startMultiplier;
 
         var delta = to - from;
         var distance = delta.Length();
 
         if (distance < 0.01f)
-            return distance;
+            return distance / startMultiplier;
 
         var ray = new CollisionRay(from, delta / distance, (int)CollisionGroup.InteractImpassable);
         var hits = _physicsSystem.IntersectRay(mapId, ray, distance, source, false).OrderBy(h => h.Distance);
@@ -382,7 +390,7 @@ public sealed partial class ChatSystem
         var counted = new HashSet<EntityUid>();
         var effective = 0f;
         var prev = 0f;
-        var multiplier = 1f;
+        var multiplier = startMultiplier;
 
         foreach (var hit in hits)
         {
@@ -400,9 +408,13 @@ public sealed partial class ChatSystem
             multiplier *= ins.RangeMultiplier;
 
             if (multiplier <= 0.0001f)
+            {
+                endMultiplier = 0f;
                 return float.PositiveInfinity;
+            }
         }
 
+        endMultiplier = multiplier;
         return effective + (distance - prev) / multiplier;
     }
     // WL-Changes-End

@@ -420,6 +420,10 @@
     tags:
     - Diagonal
     - SmeltingImmune
+  # WL-Changes-Start
+  - type: SoundInsulation
+    rangeMultiplier: 0.2
+  # WL-Changes-End
 
 - type: entity
   parent: [ WallPlastitaniumDiagonalIndestructible, StructureHealthWallStrong ]
