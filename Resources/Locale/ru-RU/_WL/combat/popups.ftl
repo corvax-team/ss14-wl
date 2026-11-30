@@ -11,8 +11,8 @@ grab-stage-hard-success-target = Вас начинает душить { $source 
 grab-stage-hard-success-other = { CAPITALIZE($source) } начинает душить { $target }!
 
 grab-stage-self-decreace-success = { CAPITALIZE($target) } вырывается у вас из захвата!
-grab-stage-self-decreace-success-target = Вы вырываетесь из захвата!
-grab-stage-self-decreace-success-other = { CAPITALIZE($target) } вырывается из захвата.
+grab-stage-self-decreace-success-target = Вы вырываетесь у { $source } из захвата!
+grab-stage-self-decreace-success-other = { CAPITALIZE($target) } вырывается у { $source } из захвата.
 
 grab-stage-decrace-success = { CAPITALIZE($source) } вырывает { $target } у вас из захвата!
 grab-stage-decrace-success-target = { CAPITALIZE($target) } вырывает вас из захвата.

@@ -181,14 +181,18 @@
       Active: 0.5
       Hard: 0.5
     grabRespiration:
-      Active: 0.9
-      Hard: 0.3
+      Active: 0.5
+      Hard: 0
     grabMaxDistances:
       Active: 1
       Hard: 0.7
     throwableStages:
       - Active
       - Hard
+    agressiveIntents:
+      - Disarm
+      - Grab
+      - Harm
   #WL-Changes: end
 
 - type: entity

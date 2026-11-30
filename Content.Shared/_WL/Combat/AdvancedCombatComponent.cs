@@ -54,6 +54,9 @@ public sealed partial class AdvancedCombatComponent : Component
     [DataField]
     public Dictionary<GrabStage, float> GrabMaxDistances = new();
 
+    [DataField]
+    public Dictionary<GrabStage, int> GrabHandsRequired = new();
+
     [DataField, AutoNetworkedField]
     public TimeSpan LastGrab;
 
@@ -73,6 +76,26 @@ public sealed partial class AdvancedCombatComponent : Component
     public SoundSpecifier GrabSuccessSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
 
     #endregion
+
+    #region Thorw
+    [DataField("throwedStun")]
+    public TimeSpan? ThorwedStunDuration = TimeSpan.FromSeconds(1.5);
+
+    [DataField("collidedStun")]
+    public TimeSpan? ThorwedCollidedStunDuration = TimeSpan.FromSeconds(1.5);
+
+    [DataField]
+    public float ThrowerStaminaDamage = 5f;
+
+    [DataField]
+    public float ThrowedStaminaDamage = 5f;
+
+    [DataField]
+    public float ThrowHitStaminaDamage = 5f;
+    #endregion
+
+    [DataField]
+    public HashSet<CombatIntent> AgressiveIntents = new();
 }
 
 [Serializable, NetSerializable]

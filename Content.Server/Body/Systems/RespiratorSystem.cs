@@ -2,6 +2,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Chat.Systems;
+using Content.Shared._WL.Body.Events; // WL-Changes: Saturation check event
 using Content.Shared.Body.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
@@ -314,6 +315,17 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             return true;
         }
+
+        // WL-Changes: Saturatin event start
+        var saturationEv = new SaturationCheckEvent(saturation);
+        RaiseLocalEvent(lung, ref saturationEv);
+
+        if (TryComp<OrganComponent>(lung, out var organComp) &&
+                organComp.Body is {} body)
+            RaiseLocalEvent(body, ref saturationEv);
+
+        saturation = saturationEv.Saturation;
+        // WL-Changes: Saturatin event end
 
         return saturation;
     }
