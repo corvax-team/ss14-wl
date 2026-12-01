@@ -35,7 +35,7 @@ public sealed class PowerStateTest : GameTest
             isWorking: false
             idlePowerDraw: 10
             workingPowerDraw: 50
-        
+
         - type: entity
           id: {DebugApc}
           components:
@@ -347,4 +347,3 @@ public sealed class PowerStateTest : GameTest
     private sealed class TurnedOnChangedListenerSystem : TestListenerSystem<TurnedOnStateChanged>;
     private sealed class OperatingChangedListenerSystem : TestListenerSystem<OperatingStateChanged>;
 }
-

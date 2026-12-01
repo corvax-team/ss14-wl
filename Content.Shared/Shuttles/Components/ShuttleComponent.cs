@@ -93,4 +93,3 @@ public sealed partial class ShuttleComponent : Component
     public bool GodShuttle = false;
     //WL-Changes-end
 }
-

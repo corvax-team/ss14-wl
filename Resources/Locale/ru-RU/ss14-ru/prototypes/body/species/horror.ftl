@@ -69,6 +69,3 @@ ent-OrganHorrorLiver = { ent-OrganBaseLiver }
 ent-OrganHorrorKidneys = { ent-OrganBaseKidneys }
     .desc = { ent-OrganBaseKidneys.desc }
     .suffix = { ent-OrganHorrorInternal.suffix }
-
-
-

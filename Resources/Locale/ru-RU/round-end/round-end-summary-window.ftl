@@ -15,4 +15,3 @@ round-end-summary-window-player-manifest-tab-sort-player-type-antag = Антаг
 round-end-summary-window-player-manifest-tab-sort-player-type-familiar = Фамильяр
 round-end-summary-window-player-manifest-tab-sort-player-type-crew = Экипаж
 round-end-summary-window-player-manifest-tab-sort-player-type-observer = Наблюдатель
-

@@ -929,4 +929,3 @@ public record struct TargetHandcuffedEvent(EntityUid User) : IInventoryRelayEven
 /// <seealso cref="HandcuffComponent.StunBonus"/>
 [ByRefEvent]
 public record struct CheckIncapacitatedCuffEvent(bool Incapacitated);
-

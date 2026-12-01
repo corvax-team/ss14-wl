@@ -138,4 +138,3 @@ public sealed partial class SkillsAdminEui : BaseEui
         return _entMan.GetComponent<MetaDataComponent>(entity).EntityName;
     }
 }
-

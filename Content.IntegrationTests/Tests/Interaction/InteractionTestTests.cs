@@ -29,4 +29,3 @@ public sealed class InteractionTestTests : InteractionTest
         Assert.That(SComp<MetaDataComponent>(MapData.MapUid).EntityName, Is.EqualTo("Empty Debug Map"));
     }
 }
-
