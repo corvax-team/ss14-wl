@@ -114,7 +114,6 @@
     raffle:
       settings: default
   - type: GhostTakeoverAvailable
-  - type: GhostTakeoverAvailable
   - type: GuideHelp
     guides:
     - MinorAntagonists
