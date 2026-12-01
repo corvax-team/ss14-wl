@@ -288,6 +288,7 @@
 - type: loadoutGroup
   id: BrigmedicMask
   name: loadout-group-brigmedic-mask
+  minLimit: 0 # WL-Changes: Gasmask add
   loadouts:
   - BrigmedicSecurityMedicalRespirator #Corvax-WL-brigmedic-loadout-update
   - BrigmedicGasSecurity
