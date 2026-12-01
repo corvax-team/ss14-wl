@@ -1,21 +1,33 @@
 - type: vendingMachineInventory
   id: AtmosDrobeInventory
-  startingInventory:
-    ClothingBackpackDuffelAtmospherics: 2
-    ClothingBackpackSatchelAtmospherics: 2
-    ClothingBackpackAtmospherics: 2
-    ClothingUniformJumpsuitAtmos: 3
-    ClothingUniformJumpskirtAtmos: 3
-    ClothingUniformJumpsuitAtmosCasual: 3
-    ClothingAtmosphericsOveralls: 3 # CorvaxAtmosFashion
-    ClothingShoesColorWhite: 3
-    ClothingHeadsetEngineering: 2
-    ClothingHeadHelmetFire: 2
-    ClothingOuterSuitFire: 2
-    ClothingOuterWinterAtmos: 2
-    ClothingNeckScarfStripedLightBlue: 3
-    ClothingNeckTieAtmos: 3 # WL-Changes: Респрайт РНД и новые вещи
-    ClothingHeadHatBeretAtmos: 2 # WL-berets-resprite
-    ClothingUniformJumpskirtComfyAtmosSkirt: 3 # WL-Changes: Эмо обновление 3
-  contrabandInventory:
-    ToyFigurineAtmosTech: 1
+  categories:
+  - name: vending-machine-category-bags
+    icon: { entity: ClothingBackpackAtmospherics }
+    startingInventory:
+      ClothingBackpackDuffelAtmospherics: 2
+      ClothingBackpackSatchelAtmospherics: 2
+      ClothingBackpackAtmospherics: 2
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitAtmos }
+    startingInventory:
+      ClothingUniformJumpsuitAtmos: 3
+      ClothingUniformJumpskirtAtmos: 3
+      ClothingUniformJumpsuitAtmosCasual: 3
+      ClothingAtmosphericsOveralls: 3 # CorvaxAtmosFashion
+      ClothingUniformJumpskirtComfyAtmosSkirt: 3 # WL-Changes: Эмо обновление 3
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterSuitFire }
+    startingInventory:
+      ClothingOuterSuitFire: 2
+      ClothingOuterWinterAtmos: 2
+  - name: vending-machine-category-equipment
+    icon: { entity: ClothingHeadHelmetFire }
+    startingInventory:
+      ClothingShoesColorWhite: 3
+      ClothingHeadsetEngineering: 2
+      ClothingHeadHelmetFire: 2
+      ClothingNeckScarfStripedLightBlue: 3
+      ClothingNeckTieAtmos: 3 # WL-Changes: Респрайт РНД и новые вещи
+      ClothingHeadHatBeretAtmos: 2 # WL-berets-resprite
+    contrabandInventory:
+      ToyFigurineAtmosTech: 1054062d53cafd7c43feec3

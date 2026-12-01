@@ -1,26 +1,44 @@
 - type: vendingMachineInventory
   id: EngiDrobeInventory
-  startingInventory:
-    ClothingBackpackDuffelEngineering: 3
-    ClothingBackpackSatchelEngineering: 3
-    ClothingBackpackEngineering: 3
-    ClothingUniformJumpsuitEngineering: 3
-    ClothingUniformJumpskirtEngineering: 3
-    ClothingUniformJumpsuitEngineeringHazard: 3
-    ClothingShoesColorBlack: 3
-    ClothingOuterVestHazard: 3
-    ClothingOuterEngiCoat: 3 #WL-Changes: Эмо обновление 2
-    ClothingShoesBootsWork: 3
-    ClothingShoesBootsWorkToeless: 3 # WL-Changes
-    ClothingHeadHatHardhatYellow: 3
-    ClothingHeadHatHardhatOrange: 3
-    ClothingHeadsetEngineering: 3
-    ClothingOuterWinterEngi: 2
-    ClothingNeckScarfStripedOrange: 3
-    ClothingShoesBootsWinterEngi: 2
-    ClothingNeckTieEngi: 3 # WL-Changes: Респрайт РНД и новые вещи
-    ClothingUniformJumpsuitEngineerVest: 3 # WL-Changes: Эмо обновление 3
-    ClothingUniformJumpskirtComfyEngineerSkirt: 3 # WL-Changes: Эмо обновление 3
-  contrabandInventory:
-    ToyFigurineEngineer: 1
-    ToyFigurineChiefEngineer: 1
+  categories:
+  - name: vending-machine-category-bags
+    icon: { entity: ClothingBackpackEngineering }
+    startingInventory:
+      ClothingBackpackDuffelEngineering: 3
+      ClothingBackpackSatchelEngineering: 3
+      ClothingBackpackEngineering: 3
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitEngineering }
+    startingInventory:
+      ClothingUniformJumpsuitEngineering: 3
+      ClothingUniformJumpskirtEngineering: 3
+      ClothingUniformJumpsuitEngineeringHazard: 3
+      ClothingUniformJumpsuitEngineerVest: 3 # WL-Changes: Эмо обновление 3
+      ClothingUniformJumpskirtComfyEngineerSkirt: 3 # WL-Changes: Эмо обновление 3
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatHardhatYellow }
+    startingInventory:
+      ClothingHeadHatHardhatYellow: 3
+      ClothingHeadHatHardhatOrange: 3
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterVestHazard }
+    startingInventory:
+      ClothingOuterVestHazard: 3
+      ClothingOuterEngiCoat: 3 #WL-Changes: Эмо обновление 2
+      ClothingOuterWinterEngi: 2
+  - name: vending-machine-category-footwear
+    icon: { entity: ClothingShoesBootsWork }
+    startingInventory:
+      ClothingShoesColorBlack: 3
+      ClothingShoesBootsWork: 3
+      ClothingShoesBootsWorkToeless: 3 # WL-Changes
+      ClothingShoesBootsWinterEngi: 2
+  - name: vending-machine-category-equipment
+    icon: { entity: ClothingNeckScarfStripedOrange }
+    startingInventory:
+      ClothingHeadsetEngineering: 3
+      ClothingNeckScarfStripedOrange: 3
+      ClothingNeckTieEngi: 3 # WL-Changes: Респрайт РНД и новые вещи
+    contrabandInventory:
+      ToyFigurineEngineer: 1
+      ToyFigurineChiefEngineer: 1
