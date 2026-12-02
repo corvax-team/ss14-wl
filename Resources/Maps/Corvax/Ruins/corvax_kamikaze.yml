@@ -9078,18 +9078,18 @@ entities:
       canEditLabel: False
     - type: DeviceLinkSource
       linkedPorts:
-        1518:
-        - source: Timer
-          sink: Trigger
-        1517:
-        - source: Timer
-          sink: Trigger
-        1519:
-        - source: Timer
-          sink: Trigger
-        1520:
-        - source: Timer
-          sink: Trigger
+#        1518:
+#        - source: Timer
+#          sink: Trigger
+#        1517:
+#        - source: Timer
+#          sink: Trigger
+#        1519:
+#        - source: Timer
+#          sink: Trigger
+#        1520:
+#        - source: Timer
+#          sink: Trigger
         1480:
         - source: Start
           sink: Trigger
@@ -9127,15 +9127,15 @@ entities:
           sink: On
         - source: Timer
           sink: Off
-        1521:
-        - source: Timer
-          sink: Trigger
+#        1521:
+#        - source: Timer
+#          sink: Trigger
         1375:
         - source: Timer
           sink: Trigger
-        1515:
-        - source: Timer
-          sink: Trigger
+#        1515:
+#        - source: Timer
+#          sink: Trigger
     - type: DeviceLinkSink
       invokeLimit: 100
       invokeCounter: 101
