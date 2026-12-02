@@ -62,7 +62,7 @@
     sprite: _WL/Objects/Weapons/Guns/Snipers/bolt_gun_wood_icon_48x.rsi # WL-change
     layers:
   # WL-Changes-Start
-      - state: base 
+      - state: base
       - state: base1
         map: [ "enum.SolutionContainerLayers.Fill"]
         visible: false
@@ -75,10 +75,10 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     fillBaseName: base
-    inHandsFillBaseName: -fill-
-    inHandsMaxFillLevels: 1
-    equippedFillBaseName: -fill-
-    equippedMaxFillLevels: 1
+#    inHandsFillBaseName: -fill-
+#    inHandsMaxFillLevels: 1
+#    equippedFillBaseName: -fill-
+#    equippedMaxFillLevels: 1
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:

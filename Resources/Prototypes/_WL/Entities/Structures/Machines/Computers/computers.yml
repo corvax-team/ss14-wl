@@ -4,17 +4,21 @@
   name: ship's gun control console
   components:
   - type: Sprite
+    sprite: Structures/Machines/computers.rsi
     layers:
-    - map: ["computerLayerBody"]
-      state: computer
-    - map: ["computerLayerKeyboard"]
-      state: generic_keyboard
-    - map: ["computerLayerScreen"]
+    - map: ["enum.ComputerVisualLayers.Frame"]
+    - map: ["enum.ComputerVisualLayers.Keyboard"]
+    - map: ["enum.ComputerVisualLayers.Screen"]
       sprite: _WL/Structures/Machines/computers.rsi
-      state: helm
-    - map: ["computerLayerKeys"]
+    - map: ["enum.ComputerVisualLayers.Keys"]
       sprite: _WL/Structures/Machines/computers.rsi
-      state: security_key
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: ComputerVisuals
+    stateFrame: computer
+    stateKeyboard: generic_keyboard
+    stateScreen: helm
+    stateKeys: security_key
+    statePanel: generic_panel_open
   - type: ActivatableUI
     key: enum.ConsoleTurretMinderUiKey.Key
   - type: UserInterface
