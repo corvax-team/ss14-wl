@@ -46,3 +46,6 @@
     animation: WeaponArcFist
   - type: StaminaDamageOnHit
     damage: 17
+    sound: /Audio/Weapons/egloves.ogg
+  - type: StaminaDamageOnCollide
+    damage: 17
