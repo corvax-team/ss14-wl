@@ -132,7 +132,7 @@
     tags:
     - Sidearm
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/taser.rsi # WL-change
     quickEquip: false
     slots:
     - Belt
@@ -156,7 +156,7 @@
     tags:
     - Sidearm
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/taser.rsi # WL-change
     quickEquip: false
     slots:
     - Belt
@@ -364,7 +364,7 @@
   description: A state-of-the-art energy pistol favoured as a sidearm by elite Nanotrasen operatives.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_pistol.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -379,7 +379,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_pistol.rsi # WL-change
   - type: Gun
     selectedMode: SemiAuto
     availableModes:
@@ -406,7 +406,7 @@
   - type: Item
     size: Large
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_carbine.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -419,7 +419,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_carbine.rsi # WL-change
   - type: Gun
     selectedMode: FullAuto
     fireRate: 3
@@ -446,7 +446,7 @@
     shape:
     - 0,0,4,1
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/pulse_rifle.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_rifle.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -459,7 +459,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/pulse_rifle.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_rifle.rsi # WL-change
   - type: Gun
     fireRate: 1.5
     soundGunshot:
@@ -579,7 +579,7 @@
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse. This one has been undertuned for cadets making it mostly harmless.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/practice_disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/practice_disabler.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -589,7 +589,7 @@
   - type: Item
     storedOffset: -1,-5
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/practice_disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/practice_disabler.rsi # WL-change
     quickEquip: false
     slots:
     - Belt
@@ -628,7 +628,7 @@
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler.rsi # WL-change
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
@@ -636,7 +636,7 @@
         map: ["enum.GunVisualLayers.MagUnshaded"]
         shader: unshaded
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler.rsi # WL-change
     quickEquip: false
     slots:
       - suitStorage
@@ -663,13 +663,17 @@
     tags:
       - Taser
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/disabler_smg.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler_smg.rsi # WL-change
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
       - state: mag-unshaded-0
         map: ["enum.GunVisualLayers.MagUnshaded"]
+# WL-changes start
         shader: unshaded
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler_smg.rsi
+# WL-changes end
   - type: Gun
     selectedMode: FullAuto
     fireRate: 4.5
@@ -701,7 +705,7 @@
     - Taser
     - Sidearm
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/taser.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -931,7 +935,7 @@
   description: A one-of-a-kind prototype energy weapon that uses various shotgun configurations. It offers the possibility of both lethal and non-lethal shots, making it a versatile weapon.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_shotgun_icon_48x.rsi # WL-change
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
@@ -944,7 +948,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_shotgun.rsi # WL-change
   - type: Gun
     fireRate: 2
     soundGunshot:
@@ -961,7 +965,7 @@
       pacifismAllowedMode: true
   - type: Item
     size: Large
-    sprite: Objects/Weapons/Guns/Battery/inhands_64x.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/inhands_64x.rsi # WL-change
     heldPrefix: energy
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Battery
@@ -975,7 +979,7 @@
   description: A high powered self-charging energy pistol designed for elite security personnel. It has has three firing modes allowing for either high damage, window piercing, or non-lethal disabling.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_magnum.rsi # WL-change
     layers:
     - state: base
       map: [ "enum.GunVisualLayers.Base" ]
@@ -989,7 +993,7 @@
     zeroVisible: true
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_magnum.rsi # WL-change
   - type: StealTarget
     stealGroup:
     - WeaponEnergyMagnum

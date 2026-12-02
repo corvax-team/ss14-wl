@@ -162,25 +162,29 @@ public sealed partial class MarkingManager
                         : Color.White; // White, if none
 
                     var missingColors = Enumerable.Repeat(lastColor, numMissingColors);
-                    markings[i] = new Marking(marking.ID, existingColors.Concat(missingColors));
+                    markings[i] = new Marking(marking.ID, existingColors.Concat(missingColors)) { Emissive = markings[i].Emissive }; // WL-Changes
                 }
+
+                // WL-Changes-Start
                 // If there are more colors than sprites, drop the extras
-                else if (marking.Sprites.Count < existingColors.Count)
-                {
-                    markings[i] = new Marking(marking.ID, existingColors.Take(marking.Sprites.Count));
-                }
+                else if (existingColors.Count > markingColorCount)
+                    markings[i] = new Marking(marking.ID, existingColors.Take(markingColorCount)) { Emissive = markings[i].Emissive };
 
                 // Ensure the colors are clamped properly
-                if (marking.Strategy == null)
-                    continue;
-
-                var clampedColors = new List<Color>();
-                foreach (var color in markings[i].MarkingColors)
+                if (marking.Strategy != null)
                 {
-                    clampedColors.Add(marking.Strategy.EnsureVerified(color));
+                    var clampedColors = new List<Color>();
+                    foreach (var color in markings[i].MarkingColors)
+                    {
+                        clampedColors.Add(marking.Strategy.EnsureVerified(color));
+                    }
+
+                    markings[i] = new Marking(marking.ID, clampedColors) { Emissive = markings[i].Emissive };
                 }
 
-                markings[i] =  new Marking(marking.ID, clampedColors);
+                if (!marking.CanBeEmissive)
+                    markings[i] = markings[i] with { Emissive = false };
+                // WL-Changes-End
             }
         }
     }
