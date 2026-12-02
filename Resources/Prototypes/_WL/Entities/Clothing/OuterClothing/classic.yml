@@ -179,7 +179,7 @@
     sprite: _WL/Clothing/OuterClothing/Coats/noir_detective.rsi
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: ClothingOuterStorageFoldableBaseOpened
   id: ClothingOuterTrenchWhite
   name: white trench
   description: A white trench without a protective lining.
