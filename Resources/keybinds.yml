@@ -661,3 +661,15 @@ binds:
   type: State
   key: B
   # WL-Changes: Resist end
+  # WL-Changes-Start
+- function: PaperDrawingUndo
+  type: State
+  key: Z
+  mod1: Control
+  canFocus: true
+- function: PaperDrawingRedo
+  type: State
+  key: Y
+  mod1: Control
+  canFocus: true
+  # WL-Changes-End
