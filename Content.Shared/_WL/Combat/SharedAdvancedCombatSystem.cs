@@ -657,8 +657,7 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
     private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation)
     {
-        if (!TryComp<TransformComponent>(user, out var userXform))
-            return;
+        var userXform = Transform(user);
 
         var invMatrix = _transform.GetInvWorldMatrix(userXform);
         var localPos = Vector2.Transform(coordinates.Position, invMatrix);
