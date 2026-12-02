@@ -137,10 +137,10 @@
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
   # WL-Changes-Start
-  - type: Clothing 
+  - type: Clothing
     sprite: _WL/Objects/Weapons/Guns/Rifles/lecter.rsi
   - type: Item
-    sprite: _WL/Objects/Weapons/Guns/Rifles/lecter.rsi 
+    sprite: _WL/Objects/Weapons/Guns/Rifles/lecter.rsi
   # WL-Changes-End
   - type: GunWieldBonus
     minAngle: -20
@@ -191,7 +191,7 @@
     sprite: _WL/Objects/Weapons/Guns/Rifles/XL8_icon_48x.rsi # WL-change
   - type: Clothing
   # WL-Changes-Start
-    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi 
+    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi
   - type: Item
     sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi
    # WL-Changes-End
