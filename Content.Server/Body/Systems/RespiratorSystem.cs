@@ -145,6 +145,14 @@ public sealed partial class RespiratorSystem : EntitySystem
 
         var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume);
 
+        // WL-Changes: Saturatin event start
+        var inhaleModifierEv = new InhaleModifierEvent(1f);
+        RaiseLocalEvent(entity, ref inhaleModifierEv);
+
+        gas.RemoveRatio(1f - inhaleModifierEv.Modifier);
+        // WL-Changes: Saturatin event end
+
+
         var inhaleEv = new InhaledGasEvent(gas);
         RaiseLocalEvent(entity, ref inhaleEv);
 
@@ -315,17 +323,6 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             return true;
         }
-
-        // WL-Changes: Saturatin event start
-        var saturationEv = new SaturationCheckEvent(saturation);
-        RaiseLocalEvent(lung, ref saturationEv);
-
-        if (TryComp<OrganComponent>(lung, out var organComp) &&
-                organComp.Body is {} body)
-            RaiseLocalEvent(body, ref saturationEv);
-
-        saturation = saturationEv.Saturation;
-        // WL-Changes: Saturatin event end
 
         return saturation;
     }

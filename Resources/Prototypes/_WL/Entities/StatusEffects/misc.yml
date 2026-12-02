@@ -1,0 +1,6 @@
+- type: entity
+  parent: MutedStatusEffectBase
+  id: StatusEffectGrabMuted
+  components:
+  - type: MutedStatusEffect
+    speakPopup: grab-muted

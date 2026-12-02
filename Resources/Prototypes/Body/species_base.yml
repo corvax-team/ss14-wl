@@ -171,6 +171,10 @@
     languages:
       Translate: Full
   - type: AdvancedCombat
+    agressiveIntents:
+      - Disarm
+      - Grab
+      - Harm
     actions:
       Push: 1
       Disarm: 0.4
@@ -186,13 +190,28 @@
     grabMaxDistances:
       Active: 1
       Hard: 0.7
-    throwableStages:
+    grabHandsRequired:
+      Active: 1
+      Hard: 2
+    ungrabDurations:
+      Passive: 0
+      Active: 1
+    hardGrabStages:
       - Active
       - Hard
-    agressiveIntents:
-      - Disarm
-      - Grab
-      - Harm
+    hitDamage:
+      types:
+        Blunt: 8
+    maxGrabDamage:
+      types:
+        Blunt: 3
+    grabEffects:
+      Hard: StatusEffectGrabMuted
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Structural: 10
+        Blunt: 8
   #WL-Changes: end
 
 - type: entity

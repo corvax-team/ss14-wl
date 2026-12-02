@@ -1,4 +1,4 @@
 namespace Content.Shared._WL.Body.Events;
 
 [ByRefEvent]
-public record struct SaturationCheckEvent(float Saturation);
+public record struct InhaleModifierEvent(float Modifier);
