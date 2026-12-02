@@ -16,6 +16,9 @@ public sealed partial class AdvancedCombatComponent : Component
     public bool InCombat;
 
     [DataField, AutoNetworkedField]
+    public float CombatCollideModifier = 10f;
+
+    [DataField, AutoNetworkedField]
     public bool EnableByIndicator = true;
 
     [DataField("actions")]
@@ -105,10 +108,10 @@ public sealed partial class AdvancedCombatComponent : Component
 
     #region Thorw
     [DataField("throwedStun")]
-    public TimeSpan? ThorwedStunDuration = TimeSpan.FromSeconds(1.5);
+    public TimeSpan? ThrowedStunDuration = TimeSpan.FromSeconds(1.5);
 
     [DataField("collidedStun")]
-    public TimeSpan? ThorwedCollidedStunDuration = TimeSpan.FromSeconds(1.5);
+    public TimeSpan? ThrowedCollidedStunDuration = TimeSpan.FromSeconds(1.5);
 
     [DataField]
     public float ThrowerStaminaDamage = 5f;

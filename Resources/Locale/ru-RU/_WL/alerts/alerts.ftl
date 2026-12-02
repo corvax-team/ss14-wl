@@ -10,5 +10,5 @@ alerts-offer-desc = Кто-то передаёт вам предмет.
 alerts-grab-name = Захват
 alerts-grab-desc = Вы кого-то схватили!
 
-alerts-grabbed-name = Захвчены
+alerts-grabbed-name = Захвачен
 alerts-grabbed-desc = Вас кто-то схватил!

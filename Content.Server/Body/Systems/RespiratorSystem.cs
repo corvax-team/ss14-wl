@@ -143,15 +143,12 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (ev.Gas is null)
             return;
 
-        var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume);
-
         // WL-Changes: Saturatin event start
         var inhaleModifierEv = new InhaleModifierEvent(1f);
         RaiseLocalEvent(entity, ref inhaleModifierEv);
 
-        gas.RemoveRatio(1f - inhaleModifierEv.Modifier);
+        var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume * inhaleModifierEv.Modifier);
         // WL-Changes: Saturatin event end
-
 
         var inhaleEv = new InhaledGasEvent(gas);
         RaiseLocalEvent(entity, ref inhaleEv);

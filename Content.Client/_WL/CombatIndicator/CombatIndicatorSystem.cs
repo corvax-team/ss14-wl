@@ -1,9 +1,12 @@
+using System.Numerics;
 using Content.Shared._WL.CCVars;
 using Content.Shared._WL.CombatIndicator;
 using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
+using Robust.Shared.GameStates;
+using Robust.Shared.Map;
 
 namespace Content.Client._WL.CombatIndicator;
 

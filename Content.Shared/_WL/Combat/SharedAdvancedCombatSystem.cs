@@ -15,6 +15,7 @@ using Content.Shared.Input;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Gravity;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -62,11 +63,14 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
     [Dependency] private SharedVirtualItemSystem _virtual = default!;
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
+
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private PullingSystem _pull = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -86,6 +90,7 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
             return;
 
         ent.Comp.InCombat = args.Enabled;
+        Dirty(ent, ent.Comp);
     }
 
     [SubscribeLocalEvent]
@@ -95,6 +100,15 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
             return;
 
         args.Cancelled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnModifierCollideEvent(Entity<AdvancedCombatComponent> ent, ref MobModifierCollideEvent args)
+    {
+        if (!ent.Comp.InCombat || _gravity.IsWeightless(ent.Owner))
+            return;
+
+        args.Modifier = ent.Comp.CombatCollideModifier;
     }
 
     private void OnPullStopped(EntityUid uid, AdvancedCombatComponent comp, PullStoppedMessage args) =>
@@ -117,11 +131,11 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnThrownHit(Entity<AdvancedCombatComponent> ent, ref ThrowDoHitEvent args)
     {
-        if (ent.Comp.ThorwedCollidedStunDuration is {} throwedDuration &&
+        if (ent.Comp.ThrowedCollidedStunDuration is {} throwedDuration &&
                 (_stun.TryKnockdown(ent.Owner, throwedDuration, true, true, false, false)))
             _adminLogger.Add(LogType.DisarmedKnockdown, LogImpact.Medium, $"{ToPrettyString(ent):ent} knocked down by collide {ToPrettyString(args.Target):ent}");
 
-        if (ent.Comp.ThorwedCollidedStunDuration is {} collideDuration &&
+        if (ent.Comp.ThrowedStunDuration is {} collideDuration &&
                 (_stun.TryKnockdown(args.Target, collideDuration, true, true, false, false)))
             _adminLogger.Add(LogType.DisarmedKnockdown, LogImpact.Medium, $"{ToPrettyString(ent):ent} knocked down {ToPrettyString(args.Target):ent} while throwed.");
 
@@ -508,9 +522,6 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
             }
         }
 
-        ent.Comp.GrabStage = stage;
-        target.Comp.GrabbedStage = stage;
-
         switch (stage)
         {
             case GrabStage.None:
@@ -518,22 +529,28 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
                 break;
 
             case GrabStage.Passive:
-                _pull.TryStartPull(ent, target);
+                if (!_pull.TryStartPull(ent, target))
+                    return false;
                 _alerts.ShowAlert(ent.Owner, ent.Comp.GrabAlert, 0);
                 break;
 
             case GrabStage.Active:
-                _pull.TryStartPull(ent, target);
+                if (!_pull.TryStartPull(ent, target))
+                    return false;
                 _alerts.ShowAlert(ent.Owner, ent.Comp.GrabAlert, 1);
                 _alerts.ShowAlert(target.Owner, target.Comp.GrabbedAlert, 0);
                 break;
 
             case GrabStage.Hard:
-                _pull.TryStartPull(ent, target);
+                if (!_pull.TryStartPull(ent, target))
+                    return false;
                 _alerts.ShowAlert(ent.Owner, ent.Comp.GrabAlert, 2);
                 _alerts.ShowAlert(target.Owner, target.Comp.GrabbedAlert, 1);
                 break;
         }
+
+        ent.Comp.GrabStage = stage;
+        target.Comp.GrabbedStage = stage;
 
         if (ent.Comp.GrabMaxDistances.TryGetValue(stage, out var maxDistance) &&
                 TryComp<PullableComponent>(target, out var pullable) &&
@@ -689,7 +706,7 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
         _popup.PopupEntity(Loc.GetString(locId, ("target", target)), target, performer, type);
         _popup.PopupEntity(Loc.GetString(locId + "-target", ("source", performer)), target, target, type);
-        _popup.PopupEntity(Loc.GetString(locId + "-other", ("$target", target), ("source", performer)), target, filterOther, true, type);
+        _popup.PopupEntity(Loc.GetString(locId + "-other", ("target", target), ("source", performer)), target, filterOther, true, type);
     }
 
     protected abstract bool ThrowHeldItem(EntityUid uid, EntityCoordinates coordinates);

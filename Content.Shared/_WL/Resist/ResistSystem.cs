@@ -16,6 +16,13 @@ public sealed partial class ResistSystem : EntitySystem
             .Register<ResistSystem>();
     }
 
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        CommandBinds.Unregister<ResistSystem>();
+    }
+
     private void OnResist(ICommonSession? session)
     {
         if (session?.AttachedEntity is not { Valid: true } player)

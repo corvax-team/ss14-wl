@@ -15,7 +15,8 @@ public sealed partial class AdvancedCombatSystem : SharedAdvancedCombatSystem
     protected override bool ThrowHeldItem(EntityUid uid, EntityCoordinates coordinates) =>
         _hands.ThrowHeldItem(uid, coordinates);
 
-    private void OnDisarmed(Entity<NPCRetaliationComponent> ent, ref AfterCombatActionEvent args)
+    [SubscribeLocalEvent]
+    private void OnAfterCombat(Entity<NPCRetaliationComponent> ent, ref AfterCombatActionEvent args)
     {
         if (args.Agressive)
             _retilate.TryRetaliate(ent, args.Source);
