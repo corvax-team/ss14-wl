@@ -1,0 +1,24 @@
+- type: entity
+  id: TripwireSegment
+  name: растяжка
+  components:
+  - type: Sprite
+    sprite: Structures/Power/Cables/lv_cable.rsi
+    state: lvcable_12
+    color: Green
+    drawdepth: FloorObjects
+    offset: 0, -0.15625 # 5 px down
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      trip:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.1,0.5,0.1"
+        hard: false
+        mask:
+        - Opaque
+        - BulletImpassable
+        layer: []
+  - type: TripwireSegment
+  - type: InteractionOutline
