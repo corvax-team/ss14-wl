@@ -31,3 +31,4 @@ grab-stage-cooldown-failure-first = У вас не получается схва
 grab-stage-cooldown-failure-stage-up = У вас не получается ухватиться сильнее...
 
 grab-muted = Вы не можете говорить, вас душат!
+grab-hands = Ваши руки заняты!

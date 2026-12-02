@@ -127,6 +127,9 @@ public sealed partial class AdvancedCombatComponent : Component
 
     [DataField]
     public TimeSpan ThrowedDamageCooldown = TimeSpan.FromSeconds(1);
+
+    [DataField]
+    public SoundSpecifier HitSound = new SoundPathSpecifier("/Audio/Effects/hit_kick.ogg");
     #endregion
 
     [DataField]

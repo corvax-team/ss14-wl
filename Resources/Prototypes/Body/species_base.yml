@@ -182,8 +182,8 @@
     combatResist:
       Push: 0.75
     grabCooldowns:
-      Active: 0.5
-      Hard: 0.5
+      Active: 0.7
+      Hard: 1
     grabRespiration:
       Active: 0.5
       Hard: 0

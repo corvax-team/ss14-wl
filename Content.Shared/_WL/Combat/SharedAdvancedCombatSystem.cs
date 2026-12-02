@@ -137,7 +137,7 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
             ent.Comp.LastThrowedDamage = _timing.CurTime;
 
             _color.RaiseEffect(Color.Red, new List<EntityUid> { ent.Owner }, Filter.Pvs(ent.Owner, entityManager: EntityManager));
-            _guns.PlayImpactSound(args.Target, dmg, null, false);
+            _guns.PlayImpactSound(args.Target, dmg, ent.Comp.HitSound, false);
         }
 
         Dirty(ent, ent.Comp);
@@ -254,7 +254,6 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
                     break;
                 case CombatIntent.Grab:
                     DoGrabAttack(ent, (target, advTarget));
-                    DoLungeAnimation(ent, ent, Angle.Zero, _transform.ToMapCoordinates(Transform(target).Coordinates), 1.5f, ent.Comp.GrabAnimation);
                     break;
             }
 
@@ -371,10 +370,18 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
         if (_pull.GetPuller(target) is {} otherGrabber &&
                 otherGrabber != ent.Owner &&
                 TryComp<AdvancedCombatComponent>(otherGrabber, out var advOther))
-            TryForceDecraceGrabStage(ent, target, (otherGrabber, advOther));
+        {
+            if (TryForceDecraceGrabStage(ent, target, (otherGrabber, advOther)))
+                DoLungeAnimation(ent, ent, Angle.Zero, _transform.ToMapCoordinates(Transform(target).Coordinates), 1.5f, ent.Comp.GrabAnimation);
+        }
         else
+        {
             if (TryIncraceGrabStage(ent, target))
+            {
                 _color.RaiseEffect(Color.Yellow, new List<EntityUid> { target.Owner }, Filter.Pvs(ent.Owner, entityManager: EntityManager));
+                DoLungeAnimation(ent, ent, Angle.Zero, _transform.ToMapCoordinates(Transform(target).Coordinates), 1.5f, ent.Comp.GrabAnimation);
+            }
+        }
 
         _adminLogger.Add(LogType.DisarmedAction, $"{ToPrettyString(ent):ent} used grab on {ToPrettyString(target):ent}");
     }
@@ -397,10 +404,10 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
         UpdateGrabTimer(ent);
 
-        MakeGrabStage(otherGrabber, target, newStage);
+        TryMakeGrabStage(otherGrabber, target, newStage);
 
         if (newStage is GrabStage.None)
-            MakeGrabStage(ent, target, newStage + 1);
+            TryMakeGrabStage(ent, target, newStage + 1);
 
         if (_net.IsServer)
             _audio.PlayPvs(ent.Comp.GrabSuccessSound, target, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
@@ -435,6 +442,9 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
             return true;
         }
 
+        if (!TryMakeGrabStage(ent, target, newStage))
+            return false;
+
         var locId = "";
         var type = PopupType.Small;
 
@@ -461,8 +471,6 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
         MakeSpecializedPopup(ent, target, locId, type);
 
-        MakeGrabStage(ent, target, newStage);
-
         if (_net.IsServer)
             _audio.PlayPvs(ent.Comp.GrabSuccessSound, target, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
 
@@ -476,8 +484,30 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
         Dirty(ent, ent.Comp);
     }
 
-    private void MakeGrabStage(Entity<AdvancedCombatComponent> ent, Entity<AdvancedCombatComponent> target, GrabStage stage)
+    private bool TryMakeGrabStage(Entity<AdvancedCombatComponent> ent, Entity<AdvancedCombatComponent> target, GrabStage stage)
     {
+        if (ent.Comp.GrabHandsRequired.TryGetValue(stage, out var handsReq))
+        {
+            foreach (var held in _handsSystem.EnumerateHeld(ent.Owner))
+            {
+                if (!TryComp<VirtualItemComponent>(held, out var virtualEnumed) || virtualEnumed.BlockingEntity != target.Owner)
+                    continue;
+
+                handsReq--;
+                if (handsReq < 0)
+                    _handsSystem.TryDrop(ent.Owner, held);
+            }
+
+            for (; handsReq > 0; handsReq--)
+            {
+                if (!_virtual.TrySpawnVirtualItemInHand(target.Owner, ent))
+                {
+                    _popup.PopupCursor(Loc.GetString("grab-hands"), ent, PopupType.SmallCaution);
+                    return false;
+                }
+            }
+        }
+
         ent.Comp.GrabStage = stage;
         target.Comp.GrabbedStage = stage;
 
@@ -503,24 +533,6 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
                 _alerts.ShowAlert(ent.Owner, ent.Comp.GrabAlert, 2);
                 _alerts.ShowAlert(target.Owner, target.Comp.GrabbedAlert, 1);
                 break;
-        }
-
-        if (ent.Comp.GrabHandsRequired.TryGetValue(stage, out var handsReq))
-        {
-            foreach (var held in _handsSystem.EnumerateHeld(ent.Owner))
-            {
-                if (!TryComp<VirtualItemComponent>(held, out var virtualEnumed) || virtualEnumed.BlockingEntity != target.Owner)
-                    continue;
-
-                handsReq--;
-                if (handsReq < 0)
-                    _handsSystem.TryDrop(ent.Owner, held);
-            }
-
-            for (; handsReq > 0; handsReq--)
-            {
-                _virtual.TrySpawnVirtualItemInHand(target.Owner, ent);
-            }
         }
 
         if (ent.Comp.GrabMaxDistances.TryGetValue(stage, out var maxDistance) &&
@@ -552,6 +564,8 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
         Dirty(ent, ent.Comp);
         Dirty(target, target.Comp);
+
+        return true;
     }
 
     private void FreeFromGrab(Entity<AdvancedCombatComponent?> grabbed, Entity<AdvancedCombatComponent?>? combatGrabber = null)
@@ -637,6 +651,8 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
     {
         _stamina.TakeStaminaDamage(target, ent.Comp.MaxGrabStaminaDamage, source: ent);
         _damageable.ChangeDamage(target.Owner, ent.Comp.MaxGrabDamage, origin: ent);
+
+        UpdateGrabTimer(ent);
     }
 
     private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation)
