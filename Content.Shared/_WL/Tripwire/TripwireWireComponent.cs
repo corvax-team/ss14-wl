@@ -4,8 +4,6 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._WL.Tripwire;
 
-public enum TripwireState { Idle, Armed, Triggered }
-
 [RegisterComponent]
 public sealed partial class TripwireTriggerComponent : Component
 {
@@ -52,6 +50,14 @@ public sealed partial class TripwireWireComponent : Component
     [DataField]
     public EntityUid? PendingItem;
 }
+
+public enum TripwireState
+{
+    Idle,
+    Armed,
+    Triggered,
+}
+
 
 [Serializable, NetSerializable]
 public sealed partial class TripwireCutEvent : SimpleDoAfterEvent { }

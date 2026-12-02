@@ -82,8 +82,10 @@ public sealed partial class TripwireSystem : EntitySystem
 
         if (wire.Comp.PendingItem is { } pending
             && (TerminatingOrDeleted(pending)
-            || !TryComp<TripwireTriggerComponent>(pending, out var pt)
-            || pt.State != TripwireState.Idle))
+                || !TryComp<TripwireTriggerComponent>(pending, out var pt)
+                || pt.State != TripwireState.Idle
+                || !TryComp<StickyComponent>(pending, out var pendingSticky)
+                || pendingSticky.StuckTo == null))
         {
             wire.Comp.PendingItem = null;
         }
@@ -210,8 +212,24 @@ public sealed partial class TripwireSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnSegmentEndCollide(Entity<TripwireSegmentComponent> ent, ref EndCollideEvent args)
     {
-        if (TryComp<TripwireTriggerComponent>(ent.Comp.Item, out var triggerComp))
-            triggerComp.Ignored.Remove(args.OtherEntity);
+        if (_net.IsClient)
+            return;
+
+        if (!TryComp<TripwireTriggerComponent>(ent.Comp.Item, out var triggerComp))
+            return;
+
+        var mob = args.OtherEntity;
+
+        foreach (var seg in triggerComp.Segments)
+        {
+            if (seg == ent.Owner || TerminatingOrDeleted(seg))
+                continue;
+
+            if (_physics.GetEntitiesIntersectingBody(seg, (int)CollisionGroup.MobLayer).Contains(mob))
+                return;
+        }
+
+        triggerComp.Ignored.Remove(mob);
     }
 
     [SubscribeLocalEvent]
@@ -237,14 +255,16 @@ public sealed partial class TripwireSystem : EntitySystem
         if (_net.IsClient)
             return false;
 
-        if (!TryComp<TripwireTriggerComponent>(item, out var triggerComp) ||
-            !TryComp<StickyComponent>(item, out var sticky) ||
-            sticky.StuckTo is not { } nearWall)
+        if (!TryComp<TripwireTriggerComponent>(item, out var triggerComp)
+            || !TryComp<StickyComponent>(item, out var sticky)
+            || sticky.StuckTo is not { } nearWall)
             return false;
 
         var xform = Transform(nearWall);
 
-        if (xform.GridUid is not { } grid || Transform(farWall).GridUid != grid || !TryComp<MapGridComponent>(grid, out var gridComp))
+        if (xform.GridUid is not { } grid
+            || Transform(farWall).GridUid != grid
+            || !TryComp<MapGridComponent>(grid, out var gridComp))
             return false;
 
         var a = _map.CoordinatesToTile(grid, gridComp, xform.Coordinates);

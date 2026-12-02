@@ -13,7 +13,7 @@ public sealed partial class RadioMessageOnTriggerSystem : XOnTriggerSystem<Radio
 
     protected override void OnTrigger(Entity<RadioMessageOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {
-        var location = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString(target));
+        var location = FormattedMessage.RemoveMarkupPermissive(_navMap.GetNearestBeaconString(target));
         var message = Loc.GetString(ent.Comp.Message, ("location", location));
 
         _radio.SendRadioMessage(ent.Owner, message, ProtoMan.Index(ent.Comp.RadioChannel), ent.Owner);

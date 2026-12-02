@@ -32,6 +32,16 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
+  # WL-Changes-Start
+  - type: Sticky
+    whitelist:
+      tags:
+      - Wall
+    stickDelay: 1.5
+    unstickDelay: 1.5
+  - type: StickyVisualizer
+  - type: TripwireTrigger
+  # WL-Changes-End
 
 - type: entity # Starts fuse after taking 10 damage.
   abstract: true
