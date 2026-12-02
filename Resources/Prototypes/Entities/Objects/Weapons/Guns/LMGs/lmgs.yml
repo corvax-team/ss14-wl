@@ -91,8 +91,10 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-3
       map: ["enum.GunVisualLayers.Mag"]
+# WL-changes start
   - type: Item
-    sprite: _WL/Objects/Weapons/Guns/LMGs/l6.rsi # WL-change
+    sprite: _WL/Objects/Weapons/Guns/LMGs/l6.rsi
+# WL-changes end
   - type: MagazineVisuals
     magState: mag
     steps: 10 # WL-change

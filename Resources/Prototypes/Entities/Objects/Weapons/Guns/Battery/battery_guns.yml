@@ -668,9 +668,11 @@
         map: ["enum.GunVisualLayers.Base"]
       - state: mag-unshaded-0
         map: ["enum.GunVisualLayers.MagUnshaded"]
+# WL-changes start
         shader: unshaded
   - type: Clothing
     sprite: _WL/Objects/Weapons/Guns/Battery/disabler_smg.rsi
+# WL-changes end
   - type: Gun
     selectedMode: FullAuto
     fireRate: 4.5
