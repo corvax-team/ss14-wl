@@ -3,7 +3,6 @@
   parent: BaseItem
   id: BaseWeaponSniper
   description: A rooty tooty point and shooty.
-  suffix: Винтовка # WL-change
   abstract: true
   components:
   - type: Sprite
@@ -198,7 +197,6 @@
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponSniper, BaseMajorContraband] # Corvax-Contraband
   id: WeaponPistolFlintlock
   description: A pirate's companion. Yarrr! Uses .45 magnum ammo.
-  suffix: Пистолет # WL-change
   components:
   - type: Gun
     minAngle: 0
@@ -229,7 +227,7 @@
 - type: entity
   parent: WeaponPistolFlintlock
   id: WeaponPistolFlintlockEmpty
-  suffix: Empty, Пистолет # WL-change
+  suffix: Empty
   components:
   - type: BallisticAmmoProvider
     proto: null

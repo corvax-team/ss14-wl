@@ -3,7 +3,6 @@
   parent: BaseItem
   id: BaseWeaponRevolver
   description: A rooty tooty point and shooty.
-  suffix: Револьвер # WL-change
   abstract: true
   components:
   - type: Sprite

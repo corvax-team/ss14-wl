@@ -3,7 +3,6 @@
   parent: BaseItem
   id: BaseWeaponSubMachineGun
   description: A rooty tooty point and shooty.
-  suffix: Карабин # WL-change
   abstract: true
   components:
   - type: Sprite
@@ -148,7 +147,6 @@
   id: WeaponSubMachineGunC20rROW
   parent: BaseItem
   description: A burst-fire C-20r submachine gun for use by cyborgs. Creates .35 caliber ammo on the fly from an internal ammo fabricator, which slowly self-charges.
-  suffix: Карабин, Борг # WL-change
   components:
   - type: Gun
     minAngle: 2
@@ -312,7 +310,7 @@
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponSubMachineGun] # Corvax-Contraband
   id: WeaponSubMachineGunBriefcase
   description: Useful for carrying items in your hands.
-  suffix: Карабин, Gun # WL-change
+  suffix: Gun
   components:
   - type: Item
     size: Ginormous
