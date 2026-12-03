@@ -17,6 +17,12 @@
   parent: RestrictedAntag
   id: Changeling
   prefRoles: [ Changeling ]
+  # Corvax-MRP-start
+  blacklist:
+    components:
+    - AntagImmune
+    - Ipc
+  # Corvax-MRP-end
   briefing:
     text: changeling-role-greeting
     color: Red
@@ -77,7 +83,7 @@
 
 - type: entity
   name: strange meteor
-  description: This meteor looks more akin to a fossile than to an aggregate of minerals.
+  description: This meteor looks more akin to a fossil than to an aggregate of minerals.
   id: ChangelingMeteor
   parent:
   - BaseMeteor

@@ -1,45 +1,56 @@
 - type: vendingMachineInventory
   id: LawDrobeInventory
-  startingInventory:
-    # WL-change-start: classic IAA suits and matching blazers
-    ClothingUniformJumpsuitClassicWhiteShirtBlackPants: 1
-    ClothingOuterBlazerClassicNoir: 1
-    ClothingUniformJumpsuitClassicWhiteShirtBluePants: 1
-    ClothingOuterBlazerClassicBlue: 1
-    ClothingUniformJumpsuitClassicWhiteShirtRedPants: 1
-    ClothingOuterBlazerClassicRed: 1
-    ClothingUniformJumpsuitClassicLightblueShirtDarkwhitePants: 1
-    ClothingOuterBlazerClassicDarkwhite: 1
-    # WL-change-end
-    ClothingNeckBtTieBlack: 2 # WL-Changes: Респрайт РНД и новые вещи
-    ClothingNeckBtTieLong: 2 # WL-Changes: Респрайт РНД и новые вещи
-    ClothingNeckBtTieRed: 2 # WL-Changes: Респрайт РНД и новые вещи
-    # WL-change-start: matching classic neckties
-    ClothingNeckTieDet: 2
-    ClothingNeckTieBlue: 2
-    ClothingNeckTieRed: 2
-    ClothingNeckTieLightBlue: 2
-    # WL-change-end
-    ClothingShoesBootsLaceup: 2
-    ClothingHeadsetIAA: 2 # Corvax-IAA
-    ClothingNeckLawyerbadge: 2
-    BriefcaseBrown: 2
-    BookSpaceLaw: 3
-    # Corvax-LawyerDrip-Start
-    ClothingHandsGlovesColorWhite: 1
-    ClothingHandsGlovesColorGray: 1
-    ClothingHandsGlovesColorBlack: 1
-    ClothingHandsGlovesColorRed: 1
-    ClothingHandsGlovesColorBlue: 1
-    ClothingHeadHatBowlerHat: 1
-    ClothingHeadHatOutlawHat: 1
-    ClothingHeadHatTophat: 1
-    # Corvax-LawyerDrip-End
-    LuxuryPen: 2
-    HandLabeler: 2
-  contrabandInventory:
-    ClothingOuterRobesJudge: 1
-    ClothingHeadHatPwig: 1
-    # "Legally" obtained currency
-    SpaceCash100: 2
-    ToyFigurineLawyer: 1
+  categories:
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitClassicWhiteShirtBlackPants }
+    startingInventory:
+      # WL-change-start: classic IAA suits and matching blazers
+      ClothingUniformJumpsuitClassicWhiteShirtBlackPants: 1
+      ClothingOuterBlazerClassicNoir: 1
+      ClothingUniformJumpsuitClassicWhiteShirtBluePants: 1
+      ClothingOuterBlazerClassicBlue: 1
+      ClothingUniformJumpsuitClassicWhiteShirtRedPants: 1
+      ClothingOuterBlazerClassicRed: 1
+      ClothingUniformJumpsuitClassicLightblueShirtDarkwhitePants: 1
+      ClothingOuterBlazerClassicDarkwhite: 1
+      # WL-change-end
+  - name: vending-machine-category-office-supplies
+    icon: { entity: BookSpaceLaw }
+    startingInventory:
+      BriefcaseBrown: 2
+      BookSpaceLaw: 3
+      # Corvax-LawyerDrip-Start
+      ClothingHandsGlovesColorWhite: 1
+      ClothingHandsGlovesColorGray: 1
+      ClothingHandsGlovesColorBlack: 1
+      ClothingHandsGlovesColorRed: 1
+      ClothingHandsGlovesColorBlue: 1
+      ClothingHeadHatBowlerHat: 1
+      ClothingHeadHatOutlawHat: 1
+      ClothingHeadHatTophat: 1
+      # Corvax-LawyerDrip-End
+      LuxuryPen: 2
+      HandLabeler: 2
+    contrabandInventory:
+      # "Legally" obtained currency
+      SpaceCash100: 2
+  - name: vending-machine-category-accessories
+    icon: { entity: ClothingNeckLawyerbadge }
+    startingInventory:
+      ClothingShoesBootsLaceup: 2
+      ClothingHeadsetIAA: 2 # Corvax-IAA
+      ClothingHeadsetService: 2
+      ClothingNeckLawyerbadge: 2
+      ClothingNeckBtTieBlack: 2 # WL-Changes: Респрайт РНД и новые вещи
+      ClothingNeckBtTieLong: 2 # WL-Changes: Респрайт РНД и новые вещи
+      ClothingNeckBtTieRed: 2 # WL-Changes: Респрайт РНД и новые вещи
+      # WL-change-start: matching classic neckties
+      ClothingNeckTieDet: 2
+      ClothingNeckTieBlue: 2
+      ClothingNeckTieRed: 2
+      ClothingNeckTieLightBlue: 2
+      # WL-change-end
+    contrabandInventory:
+      ClothingOuterRobesJudge: 1
+      ClothingHeadHatPwig: 1
+      ToyFigurineLawyer: 1

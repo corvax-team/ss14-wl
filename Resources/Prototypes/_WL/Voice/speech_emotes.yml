@@ -35,6 +35,5 @@
     - BorgChassis
   chatMessages: ["chat-emote-msg-hissing"]
   chatTriggers:
-  - шипит
   - шипеть
   - Шиптест
