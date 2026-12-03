@@ -151,7 +151,7 @@ public sealed partial class TripwireSystem : EntitySystem
         if (!HasComp<MobStateComponent>(args.OtherEntity))
             return;
 
-        if (!TryComp<PhysicsComponent>(args.OtherEntity, out var otherPhys) || otherPhys.CollisionMask != (int)CollisionGroup.MobLayer)
+        if ((args.OtherFixture.CollisionMask & (int)CollisionGroup.MidImpassable) == 0)
             return;
 
         var item = ent.Comp.Item;
