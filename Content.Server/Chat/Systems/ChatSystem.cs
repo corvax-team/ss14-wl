@@ -204,6 +204,15 @@ public sealed partial class ChatSystem : SharedChatSystem
             message = message[1..];
         }
 
+        // WL-Changes-Start
+        string? inlineEmote = null;
+        if (player != null &&
+            desiredType is InGameICChatType.Speak or InGameICChatType.Whisper)
+        {
+            message = ExtractInlineEmotes(message, out inlineEmote);
+        }
+        // WL-Changes-End
+
         bool shouldCapitalize = (desiredType != InGameICChatType.Emote);
         bool shouldPunctuate = _configurationManager.GetCVar(CCVars.ChatPunctuation);
         // Capitalizing the word I only happens in English, so we check language here
@@ -215,19 +224,26 @@ public sealed partial class ChatSystem : SharedChatSystem
         // Was there an emote in the message? If so, send it.
         if (player != null && emoteStr != message && emoteStr != null)
         {
-            SendEntityEmote(source, emoteStr, range, nameOverride, ignoreActionBlocker, chatType: InGameICChatType.Emote); // Wl-Changes Chat Type
+            SendEntityEmote(source, emoteStr, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, chatType: InGameICChatType.Emote); // Wl-Changes
         }
 
         // This can happen if the entire string is sanitized out.
         if (string.IsNullOrEmpty(message))
+        {
+            // WL-Changes-Start
+            if (inlineEmote != null)
+                SendEntityEmote(source, inlineEmote, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, chatType: InGameICChatType.Emote);
+
             return;
+            // WL-Changes-End
+        }
 
         // This message may have a radio prefix, and should then be whispered to the resolved radio channel
         if (checkRadioPrefix)
         {
             if (TryProcessRadioMessage(source, message, out var modMessage, out var channel))
             {
-                SendEntityWhisper(source, modMessage, range, channel, nameOverride, hideLog, ignoreActionBlocker);
+                SendEntityWhisper(source, modMessage, range, channel, nameOverride, hideLog, ignoreActionBlocker, inlineEmote: inlineEmote); // WL-Changes
                 return;
             }
         }
@@ -236,10 +252,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         switch (desiredType)
         {
             case InGameICChatType.Speak:
-                SendEntitySpeak(source, message, range, nameOverride, hideLog, ignoreActionBlocker, chatType: InGameICChatType.Speak); // Wl-Changes Chat Type
+                SendEntitySpeak(source, message, range, nameOverride, hideLog, ignoreActionBlocker, chatType: InGameICChatType.Speak, inlineEmote: inlineEmote); // Wl-Changes
                 break;
             case InGameICChatType.Whisper:
-                SendEntityWhisper(source, message, range, null, nameOverride, hideLog, ignoreActionBlocker, chatType: InGameICChatType.Whisper); // Wl-Changes Chat Type
+                SendEntityWhisper(source, message, range, null, nameOverride, hideLog, ignoreActionBlocker, chatType: InGameICChatType.Whisper, inlineEmote: inlineEmote); // Wl-Changes
                 break;
             case InGameICChatType.Emote:
                 SendEntityEmote(source, message, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, chatType: InGameICChatType.Emote); // Wl-Changes Chat Type

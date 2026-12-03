@@ -47,7 +47,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     {
         if (args.Channel != null && component.Channels.Contains(args.Channel.ID))
         {
-            SendRadioMessage(uid, args.Message, args.Channel, uid, languageContext: args.LanguageContext); // WL-Changes
+            SendRadioMessage(uid, args.Message, args.Channel, uid, languageContext: args.LanguageContext, inlineEmote: args.InlineEmote); // WL-Changes
             args.Channel = null; // prevent duplicate messages from other listeners.
         }
     }
@@ -58,12 +58,21 @@ public sealed partial class RadioSystem : SharedRadioSystem
             _netMan.ServerSendMessage(args.ChatMsg, actor.PlayerSession.Channel);
     }
 
+    // WL-Changes-Start
+    private static string AppendInlineEmote(string message, string? inlineEmote)
+    {
+        return inlineEmote == null ? message : $"{message} {inlineEmote}";
+    }
+    // WL-Changes-End
+
     /// <inheritdoc/>
     public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true,
-        LanguageMessageContext? languageContext = null) // WL-Changes
+        LanguageMessageContext? languageContext = null, string? inlineEmote = null) // WL-Changes
     {
         // TODO if radios ever garble / modify messages, feedback-prevention needs to be handled better than this.
-        if (!_messages.Add(message))
+        var messageKey = inlineEmote == null ? message : $"{message} {inlineEmote}"; // WL-Changes
+
+        if (!_messages.Add(messageKey)) // WL-Changes
             return;
 
         var evt = new TransformSpeakerNameEvent(messageSource, MetaData(messageSource).EntityName);
@@ -93,7 +102,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
             if (!_languages.TryProcessLanguageMessage(messageSource, message, out var newMessage, out var language) ||
                 language is not {} languageId)
             {
-                _messages.Remove(message);
+                _messages.Remove(messageKey); // WL-Changes
                 return;
             }
 
@@ -155,21 +164,22 @@ public sealed partial class RadioSystem : SharedRadioSystem
                 name,
                 speech,
                 channel,
-                listenerMessage: escapeMarkup ? FormattedMessage.EscapeText(listenerMessage) : listenerMessage);
+                listenerMessage: escapeMarkup ? FormattedMessage.EscapeText(listenerMessage) : listenerMessage,
+                inlineEmote: inlineEmote); // WL-Changes
 
             if (string.IsNullOrEmpty(wrappedMsg))
                 continue;
 
             var chatMsg = new ChatMessage(
                 ChatChannel.Radio,
-                listenerMessage,
+                AppendInlineEmote(listenerMessage, inlineEmote), // WL-Changes
                 wrappedMsg,
                 NetEntity.Invalid,
                 null);
             var chatMsgEv = new MsgChatMessage { Message = chatMsg };
 
             var ev = new RadioReceiveEvent(
-                message,
+                AppendInlineEmote(message, inlineEmote), // WL-Changes
                 messageSource,
                 channel,
                 radioSource,
@@ -180,14 +190,14 @@ public sealed partial class RadioSystem : SharedRadioSystem
         }
 
         if (name != Name(messageSource))
-            _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} as {name} on {channel.LocalizedName}: {message}");
+            _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} as {name} on {channel.LocalizedName}: {AppendInlineEmote(message, inlineEmote)}"); // WL-Changes
         else
-            _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} on {channel.LocalizedName}: {message}");
+            _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} on {channel.LocalizedName}: {AppendInlineEmote(message, inlineEmote)}"); // WL-Changes
 
         //WL-Changes-start
         var logChat = new ChatMessage(
             ChatChannel.Radio,
-            message,
+            AppendInlineEmote(message, inlineEmote), // WL-Changes
             content,
             NetEntity.Invalid,
             null
@@ -195,7 +205,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         _replay.RecordServerMessage(logChat);
         // WL-Changes-end
 
-        _messages.Remove(message);
+        _messages.Remove(messageKey); // WL-Changes
     }
 
     // WL-Changes-start: NanoChat channel availability

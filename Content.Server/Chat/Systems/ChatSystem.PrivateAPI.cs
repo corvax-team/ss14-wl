@@ -22,7 +22,8 @@ public sealed partial class ChatSystem
         string? nameOverride,
         bool hideLog = false,
         bool ignoreActionBlocker = false,
-        InGameICChatType chatType = InGameICChatType.Speak // Wl-Changes Chat Type
+        InGameICChatType chatType = InGameICChatType.Speak,// Wl-Changes Chat Type
+        string? inlineEmote = null // WL-Changes
         )
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
@@ -31,7 +32,14 @@ public sealed partial class ChatSystem
         var message = TransformSpeech(source, originalMessage);
 
         if (message.Length == 0)
+        {
+            // WL-Changes-End
+            if (inlineEmote != null)
+                SendEntityEmote(source, inlineEmote, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, chatType: InGameICChatType.Emote);
+            // WL-Changes-Start
+
             return;
+        }
 
         var speech = GetSpeechVerb(source, message);
 
@@ -70,13 +78,13 @@ public sealed partial class ChatSystem
             return;
         else if (pressureCheckEv.ForceWhisper)
         {
-            SendEntityWhisper(source, originalMessage, range, null, nameOverride, chatType: InGameICChatType.Whisper); // Wl-Changes Chat Type
+            SendEntityWhisper(source, originalMessage, range, null, nameOverride, chatType: InGameICChatType.Whisper, inlineEmote: inlineEmote); // Wl-Changes
             return;
         }
 
         message = pressureCheckEv.Message;
 
-        var wrappedMessage = _languages.GetWrappedMessage(message, language, messageName, speech);
+        var wrappedMessage = _languages.GetWrappedMessage(message, language, messageName, speech, inlineEmote: inlineEmote); // WL-Changes
 
         if (wrappedMessage.Length == 0)
             return;
@@ -89,10 +97,10 @@ public sealed partial class ChatSystem
         var obfuscationChannel = langProto.Emoting ? ChatChannel.Emotes
             : ChatChannel.Local;
 
-        SendInVoiceRangeObfuscated(ChatChannel.Local, message, wrappedMessage, obfuscationChannel, source, range, language, messageName, languageContext, pressureCheckEv.Passability, chatType: chatType); // Wl-Changes Chat Type
+        SendInVoiceRangeObfuscated(ChatChannel.Local, message, wrappedMessage, obfuscationChannel, source, range, language, messageName, languageContext, pressureCheckEv.Passability, chatType: chatType, inlineEmote: inlineEmote); // Wl-Changes
         // WL-Change: Lang X Chat End
 
-        var ev = new EntitySpokeEvent(source, message, originalMessage, null, null, /*WL-Changes: Languages*/obfuscatedMessage, null, language/*WL-Changes: Languages*/);
+        var ev = new EntitySpokeEvent(source, message, AppendInlineEmote(originalMessage, inlineEmote), null, null, /*WL-Changes: Languages*/obfuscatedMessage, null, language/*WL-Changes: Languages*/); // WL-Changes
         ev.LanguageContext = languageContext; // WL-Changes
         RaiseLocalEvent(source, ev, true);
 
@@ -101,21 +109,23 @@ public sealed partial class ChatSystem
         if (!HasComp<ActorComponent>(source) || hideLog)
             return;
 
-        if (originalMessage == message)
+        var originalWithInline = AppendInlineEmote(originalMessage, inlineEmote); // WL-Changes
+
+        if (originalWithInline == message) // WL-Changes
         {
             if (name != Name(source))
-                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Say from {source} as {name}: {originalMessage}. Obfuscated: to {obfuscatedMessage}."); //WL-Changes: Languages
+                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Say from {source} as {name}: {originalWithInline}. Obfuscated: to {obfuscatedMessage}."); //WL-Changes: Languages, Emotes
             else
-                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Say from {source}: {originalMessage}. Obfuscated: to {obfuscatedMessage}."); //WL-Changes: Languages
+                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Say from {source}: {originalWithInline}. Obfuscated: to {obfuscatedMessage}."); //WL-Changes: Languages, Emotes
         }
         else
         {
             if (name != Name(source))
                 _adminLogger.Add(LogType.Chat, LogImpact.Low,
-                    $"Say from {source} as {name}, original: {originalMessage}, transformed: {message}. Obfuscated: to {obfuscatedMessage}."); //WL-Changes: Languages
+                    $"Say from {source} as {name}, original: {originalWithInline}, transformed: {message}. Obfuscated: to {obfuscatedMessage}."); //WL-Changes: Languages, Emotes
             else
                 _adminLogger.Add(LogType.Chat, LogImpact.Low,
-                    $"Say from {source}, original: {originalMessage}, transformed: {message}. Obfuscated to: {obfuscatedMessage}."); //WL-Changes: Languages
+                    $"Say from {source}, original: {originalWithInline}, transformed: {message}. Obfuscated to: {obfuscatedMessage}."); //WL-Changes: Languages, Emotes
 
         }
     }
@@ -128,15 +138,24 @@ public sealed partial class ChatSystem
         string? nameOverride,
         bool hideLog = false,
         bool ignoreActionBlocker = false,
-        InGameICChatType chatType = InGameICChatType.Whisper // Wl-Changes Chat Type
+        InGameICChatType chatType = InGameICChatType.Whisper, // Wl-Changes Chat Type
+        string? inlineEmote = null // WL-Changes
         )
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
             return;
 
         var message = TransformSpeech(source, FormattedMessage.RemoveMarkupOrThrow(originalMessage));
+
         if (message.Length == 0)
+        {
+            // WL-Changes-Start
+            if (inlineEmote != null)
+                SendEntityEmote(source, inlineEmote, range, nameOverride, hideLog: hideLog, ignoreActionBlocker: ignoreActionBlocker, chatType: InGameICChatType.Emote);
+            // WL-Changes-End
+
             return;
+        }
 
         // get the entity's name by visual identity (if no override provided).
         string nameIdentity = FormattedMessage.EscapeText(nameOverride ?? Identity.Name(source, EntityManager));
@@ -172,7 +191,7 @@ public sealed partial class ChatSystem
         message = pressureCheckEv.Message;
         var obfuscatedMessage = ObfuscateMessageReadability(message, 0.2f);
 
-        var wrappedMessage = _languages.GetWhisperWrappedMessage(message, langId, nameIdentity);
+        var wrappedMessage = _languages.GetWhisperWrappedMessage(message, langId, nameIdentity, inlineEmote: inlineEmote); // WL-Changes
         if (wrappedMessage.Length == 0)
             return;
 
@@ -181,7 +200,7 @@ public sealed partial class ChatSystem
         //WL-Changes: Languages end
 
         var speechMessages = new Dictionary<EntityUid, string>(); // WL-Changes
-        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange, chatType)) // Wl-Changes Chat Type
+        foreach (var (session, data) in GetRecipients(source, inlineEmote == null ? WhisperMuffledRange : VoiceRange, chatType)) // Wl-Changes Chat Type
         {
             EntityUid listener;
 
@@ -195,15 +214,15 @@ public sealed partial class ChatSystem
                 afterMessage = _languages.ObfuscateMessageReadability(afterMessage, pressureCheckEv.Passability);
 
             var afterObfusMessage = ObfuscateMessageReadability(afterMessage, 0.2f);
-            var afterWrappedMessage = _languages.GetWhisperWrappedMessage(afterMessage, langId, nameIdentity);
-            var afterWrappedObfuscatedMessage = _languages.GetWhisperWrappedMessage(afterObfusMessage, langId, nameIdentity, false);
+            var afterWrappedMessage = _languages.GetWhisperWrappedMessage(afterMessage, langId, nameIdentity, inlineEmote: inlineEmote); // WL-Changes
+            var afterWrappedObfuscatedMessage = _languages.GetWhisperWrappedMessage(afterObfusMessage, langId, nameIdentity, false, inlineEmote); // WL-Changes
             var afterUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
                 ("message", FormattedMessage.EscapeText(afterObfusMessage)));
             if (!_languages.CanUnderstand(langId, listener))
             {
                 var listenerLangMessage = afterMessage;
 
-                if (string.IsNullOrWhiteSpace(listenerLangMessage))
+                if (string.IsNullOrWhiteSpace(listenerLangMessage) && inlineEmote == null) // WL-Changes
                     continue;
 
                 var listenerFullObfuscatedMessage = afterObfusMessage;
@@ -211,7 +230,7 @@ public sealed partial class ChatSystem
                 afterMessage = listenerLangMessage;
                 afterObfusMessage = listenerFullObfuscatedMessage;
 
-                if (langProto.Emoting)
+                if (langProto.Emoting && inlineEmote == null) // WL-Changes
                 {
                     afterWrappedMessage = _languages.GetEmoteWrappedMessage(listenerLangMessage, source, nameIdentity);
                     if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
@@ -227,6 +246,15 @@ public sealed partial class ChatSystem
                 afterWrappedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message-lang", ("entityName", name), ("message", FormattedMessage.EscapeText(listenerLangMessage)), ("langColor", listenerColor));
                 afterWrappedObfuscatedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message", ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(listenerFullObfuscatedMessage)));
                 afterUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message", ("message", FormattedMessage.EscapeText(listenerFullObfuscatedMessage)));
+                // WL-Changes-Start
+                if (inlineEmote != null)
+                {
+                    afterWrappedMessage = _languages.GetWhisperWrappedMessage(listenerLangMessage, langId, nameIdentity, false, inlineEmote);
+                    afterWrappedObfuscatedMessage = _languages.GetWhisperWrappedMessage(listenerFullObfuscatedMessage, langId, nameIdentity, false, inlineEmote);
+                    var unknownMessage = $"{FormattedMessage.EscapeText(listenerFullObfuscatedMessage)} [italic]{FormattedMessage.EscapeText(inlineEmote)}[/italic]";
+                    afterUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message", ("message", unknownMessage));
+                }
+                // WL-Changes-End
             }
             //WL-Changes: Languages end
 
@@ -238,41 +266,45 @@ public sealed partial class ChatSystem
             speechMessages[listener] = data.Range <= WhisperClearRange || data.Observer
                 ? afterMessage
                 : afterObfusMessage;
+            var messageWithEmote = AppendInlineEmote(afterMessage, inlineEmote);
+            var obfuscatedMessageWithEmote = AppendInlineEmote(afterObfusMessage, inlineEmote);
             // WL-Changes-end
 
             if (data.Range <= WhisperClearRange || data.Observer)
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/afterMessage, afterWrappedMessage/*WL-Changes: Languages*/, source, false, session.Channel);
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/messageWithEmote, afterWrappedMessage/*WL-Changes: Languages*/, source, false, session.Channel);
             //If listener is too far, they only hear fragments of the message
             else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/afterObfusMessage, afterWrappedObfuscatedMessage/*WL-Changes: Languages*/, source, false, session.Channel);
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/obfuscatedMessageWithEmote, afterWrappedObfuscatedMessage/*WL-Changes: Languages*/, source, false, session.Channel);
             //If listener is too far and has no line of sight, they can't identify the whisperer's identity
             else
-                _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/afterObfusMessage, afterUnknownMessage/*WL-Changes: Languages*/, source, false, session.Channel);
-
+                _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/obfuscatedMessageWithEmote, inlineEmote == null ? afterUnknownMessage : afterWrappedObfuscatedMessage/*WL-Changes: Languages*/, source, false, session.Channel);
         }
 
         RaiseLocalEvent(source, new LanguageSpeechEvent(langId, speechMessages, whisper: true)); // WL-Changes
-        _replay.RecordServerMessage(new ChatMessage(ChatChannel.Whisper, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
+        _replay.RecordServerMessage(new ChatMessage(ChatChannel.Whisper, AppendInlineEmote(message, inlineEmote), wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range))); // WL-Changes
 
-        var ev = new EntitySpokeEvent(source, message, originalMessage, channel, obfuscatedMessage, selfFullObfuscatedMessage, selfLangMessage, langId);
+        var ev = new EntitySpokeEvent(source, message, AppendInlineEmote(originalMessage, inlineEmote), channel, obfuscatedMessage, selfFullObfuscatedMessage, selfLangMessage, langId, inlineEmote); // WL-Changes
         ev.LanguageContext = languageContext; // WL-Changes
         RaiseLocalEvent(source, ev, true);
+
+        var originalWithInline = AppendInlineEmote(originalMessage, inlineEmote); // WL-Changes
+
         if (!hideLog)
-            if (originalMessage == message)
+            if (originalWithInline == message) // WL-Changes
             {
                 if (name != Name(source))
-                    _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Whisper from {source} as {name}: {originalMessage}.");
+                    _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Whisper from {source} as {name}: {originalWithInline}."); // WL-Changes
                 else
-                    _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Whisper from {source}: {originalMessage}.");
+                    _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Whisper from {source}: {originalWithInline}."); // WL-Changes
             }
             else
             {
                 if (name != Name(source))
                     _adminLogger.Add(LogType.Chat, LogImpact.Low,
-                    $"Whisper from {source} as {name}, original: {originalMessage}, transformed: {message}.");
+                    $"Whisper from {source} as {name}, original: {originalWithInline}, transformed: {message}."); // WL-Changes
                 else
                     _adminLogger.Add(LogType.Chat, LogImpact.Low,
-                    $"Whisper from {source}, original: {originalMessage}, transformed: {message}.");
+                    $"Whisper from {source}, original: {originalWithInline}, transformed: {message}."); // WL-Changes
             }
     }
 
