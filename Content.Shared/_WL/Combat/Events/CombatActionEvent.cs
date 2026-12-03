@@ -1,3 +1,4 @@
+using Content.Shared._WL.Combat.Components;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._WL.Combat;

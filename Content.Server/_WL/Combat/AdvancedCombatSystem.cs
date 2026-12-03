@@ -3,6 +3,7 @@ using Content.Server.NPC.Components;
 using Content.Server.NPC.Systems;
 using Content.Shared._WL.Combat;
 using Content.Shared._WL.Combat.Events;
+using Content.Shared._WL.Combat.Systems;
 using Robust.Shared.Map;
 
 namespace Content.Server._WL.Combat;

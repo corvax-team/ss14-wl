@@ -1,4 +1,5 @@
 using Content.Shared._WL.Combat;
+using Content.Shared._WL.Combat.Systems;
 using Robust.Shared.Map;
 
 namespace Content.Client._WL.Combat;

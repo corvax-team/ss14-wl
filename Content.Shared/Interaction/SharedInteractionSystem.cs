@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._WL.Combat; // WL-Changes: Combat
+using Content.Shared._WL.Combat.Components; // WL-Changes: Combat
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -268,6 +269,13 @@ namespace Content.Shared.Interaction
                 return true;
             }
 
+            //is this user trying to pull themself?
+            if (Deleted(uid))
+                return false;
+
+            if (!InRangeUnobstructed(userEntity.Value, uid, popup: true))
+                return false;
+
             // WL-Changes: Combat start
             if (userEntity is {} user)
             {
@@ -277,17 +285,10 @@ namespace Content.Shared.Interaction
                 if (ev.Handled)
                     return false;
             }
-            // WL-Changes: Combat end
 
-            //is this user trying to pull themself?
             if (userEntity.Value == uid)
                 return false;
-
-            if (Deleted(uid))
-                return false;
-
-            if (!InRangeUnobstructed(userEntity.Value, uid, popup: true))
-                return false;
+            // WL-Changes: Combat end
 
             _pullSystem.TogglePull(uid, userEntity.Value);
             return false;

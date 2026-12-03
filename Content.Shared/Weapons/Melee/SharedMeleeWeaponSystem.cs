@@ -3,7 +3,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._ES.Camera;
-using Content.Shared._WL.Combat;
+using Content.Shared._WL.Combat; // WL-Changes: Combat
+using Content.Shared._WL.Combat.Components; // WL-Changes: Combat
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
 using Content.Shared.Administration.Components;

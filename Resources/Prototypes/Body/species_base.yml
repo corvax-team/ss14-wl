@@ -181,6 +181,7 @@
       Knockdown: 0.05
     combatResist:
       Push: 0.75
+  - type: Grabber
     grabCooldowns:
       Active: 0.7
       Hard: 1
@@ -199,14 +200,17 @@
     hardGrabStages:
       - Active
       - Hard
-    hitDamage:
-      types:
-        Blunt: 8
     maxGrabDamage:
       types:
         Blunt: 3
     grabEffects:
       Hard: StatusEffectGrabMuted
+  - type: Grabbable
+  - type: CombatThrower
+  - type: CombatThrowable
+    hitDamage:
+      types:
+        Blunt: 8
   - type: DamageOtherOnHit
     damage:
       types:
