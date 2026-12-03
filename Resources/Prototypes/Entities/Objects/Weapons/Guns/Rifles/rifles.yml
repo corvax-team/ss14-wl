@@ -72,9 +72,9 @@
   # White-List components end
 
 - type: entity
-  name: AKMS
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRifle, BaseSecurityContraband] # Corvax-Contraband
   id: WeaponRifleAk
+  name: AKM
   description: A somewhat battered combat rifle of a design originating from old Earth. Favored by criminals, militias, and terrorists due to its famed reliability and easy-to-manufacture design. Feeds from .30 rifle magazines.
   components:
   - type: Sprite
@@ -137,10 +137,10 @@
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
   # WL-Changes-Start
-  - type: Clothing 
+  - type: Clothing
     sprite: _WL/Objects/Weapons/Guns/Rifles/lecter.rsi
   - type: Item
-    sprite: _WL/Objects/Weapons/Guns/Rifles/lecter.rsi 
+    sprite: _WL/Objects/Weapons/Guns/Rifles/lecter.rsi
   # WL-Changes-End
   - type: GunWieldBonus
     minAngle: -20
@@ -191,7 +191,7 @@
     sprite: _WL/Objects/Weapons/Guns/Rifles/XL8_icon_48x.rsi # WL-change
   - type: Clothing
   # WL-Changes-Start
-    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi 
+    sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi
   - type: Item
     sprite: _WL/Objects/Weapons/Guns/Rifles/XL8.rsi
    # WL-Changes-End
@@ -230,7 +230,7 @@
     sprite: _WL/Objects/Weapons/Guns/Rifles/estoc.rsi # WL-change
   - type: Gun
     minAngle: 21
-    maxAngle: 32 
+    maxAngle: 32
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/estocshot.ogg
     shotsPerBurst: 3

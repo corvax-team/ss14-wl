@@ -17,7 +17,7 @@ public sealed partial class SkillsAdminEui : BaseEui
 
     private readonly EntityUid _targetEntity;
     private readonly SharedSkillsSystem _skillsSystem;
-    private readonly PrayerSystem _prayer;
+    private readonly ServerPrayerSystem _prayer;
     private SkillsComponent? _skillsComp;
 
     public SkillsAdminEui(EntityUid targetEntity)
@@ -26,7 +26,7 @@ public sealed partial class SkillsAdminEui : BaseEui
 
         _targetEntity = targetEntity;
         _skillsSystem = _entMan.System<SharedSkillsSystem>();
-        _prayer = _entMan.System<PrayerSystem>();
+        _prayer = _entMan.System<ServerPrayerSystem>();
         _entMan.TryGetComponent(_targetEntity, out _skillsComp);
     }
 
@@ -138,4 +138,3 @@ public sealed partial class SkillsAdminEui : BaseEui
         return _entMan.GetComponent<MetaDataComponent>(entity).EntityName;
     }
 }
-

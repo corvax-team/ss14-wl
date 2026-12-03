@@ -1,5 +1,4 @@
 using Content.Server.Power.Components;
-using Content.Server._WL.PulseDemon.Components;
 using Content.Shared.Mind;
 using Content.Server._WL.Objectives.Components;
 using Content.Shared.Objectives.Components;
@@ -36,8 +35,6 @@ public sealed class HijackAPCConditionSystem : EntitySystem
             if (transform.GridUid != gridUid) continue;
 
             apcsCount += 1;
-
-            if (HasComp<HijackedByPulseDemonComponent>(uid)) hijackedApcsCount += 1;
         }
 
         return apcsCount == 0 ? 1f : hijackedApcsCount / apcsCount;
