@@ -13,7 +13,7 @@
     state: icon
 
 - type: entity
-  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticSmallBaseFull]
+  parent: [DrinkVisualsAllFilled, DrinkBottlePlasticSmall]
   id: DrinkInsulatorBottleFull
   name: insulator bottle
   description: Simple clean insulator of unknown origin. You think that maybe you dont want to know it.
