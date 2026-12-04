@@ -138,4 +138,3 @@ public abstract partial class SharedCombatIndicatorSystem : EntitySystem
         }
     }
 }
-
