@@ -657,6 +657,9 @@ binds:
   mod1: Alt
   #Corvax-WL-CombatIndicator - end
   # WL-Changes-Start
+- function: Parry
+  type: State
+  key: Space
 - function: PaperDrawingUndo
   type: State
   key: Z
