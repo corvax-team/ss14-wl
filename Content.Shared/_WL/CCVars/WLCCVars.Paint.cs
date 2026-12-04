@@ -12,7 +12,7 @@ public sealed partial class WLCVars
     ///     Also limits drawing in the client's PaperDrawingControl.
     /// </summary>
     public static readonly CVarDef<int> PaperMaxStrokes =
-        CVarDef.Create("paper.max_drawing_strokes", 512, CVar.SERVER | CVar.REPLICATED,
+        CVarDef.Create("paper.max_drawing_strokes", 2048, CVar.SERVER | CVar.REPLICATED,
             "Max number of strokes in a single paper drawing.");
 
     /// <summary>
@@ -20,6 +20,6 @@ public sealed partial class WLCVars
     ///     Also limits drawing in the client's PaperDrawingControl.
     /// </summary>
     public static readonly CVarDef<int> PaperMaxPoints =
-        CVarDef.Create("paper.max_drawing_points", 8192, CVar.SERVER | CVar.REPLICATED,
+        CVarDef.Create("paper.max_drawing_points", 32768, CVar.SERVER | CVar.REPLICATED,
             "Max total number of points in a single paper drawing.");
 }

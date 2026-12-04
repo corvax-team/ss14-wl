@@ -10,3 +10,4 @@ paper-ui-draw-eraser = Ластик
 paper-ui-draw-line = Линия
 paper-ui-draw-circle = Круг
 paper-ui-draw-pipette = Пипетка
+paper-ui-draw-counter = Штрихи: {$strokes}/{$maxStrokes}  Точки: {$points}/{$maxPoints}
