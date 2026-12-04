@@ -2,6 +2,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Chat.Systems;
+using Content.Shared._WL.Body.Events; // WL-Changes: Saturation check event
 using Content.Shared.Body.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
@@ -142,7 +143,12 @@ public sealed partial class RespiratorSystem : EntitySystem
         if (ev.Gas is null)
             return;
 
-        var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume);
+        // WL-Changes: Saturatin event start
+        var inhaleModifierEv = new InhaleModifierEvent(1f);
+        RaiseLocalEvent(entity, ref inhaleModifierEv);
+
+        var gas = ev.Gas.RemoveVolume(entity.Comp.BreathVolume * inhaleModifierEv.Modifier);
+        // WL-Changes: Saturatin event end
 
         var inhaleEv = new InhaledGasEvent(gas);
         RaiseLocalEvent(entity, ref inhaleEv);

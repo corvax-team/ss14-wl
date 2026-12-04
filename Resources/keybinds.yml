@@ -490,7 +490,7 @@ binds:
   key: F9
 - function: OpenSandboxWindow
   type: State
-  key: B
+  key: N # WL-Changes: resist
 - function: TakeScreenshot
   type: State
   key: F2
@@ -656,6 +656,11 @@ binds:
   key: F
   mod1: Alt
   #Corvax-WL-CombatIndicator - end
+  # WL-Changes: Resist start
+- function: ResistFunction
+  type: State
+  key: B
+  # WL-Changes: Resist end
   # WL-Changes-Start
 - function: PaperDrawingUndo
   type: State

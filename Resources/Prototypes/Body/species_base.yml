@@ -166,11 +166,56 @@
     - AnomalyHost
   - type: MobCollision # WL-Changes: MobCollision works for players only
   - type: OfferItem # CorvaxGoob-Offer
-  #WL-Changes: Languages start
+  #WL-Changes: start
   - type: Languages
     languages:
       Translate: Full
-  #WL-Changes: Languages end
+  - type: AdvancedCombat
+    agressiveIntents:
+      - Disarm
+      - Grab
+      - Harm
+    actions:
+      Push: 1
+      Disarm: 0.4
+      Knockdown: 0.05
+    combatResist:
+      Push: 0.75
+  - type: Grabber
+    grabCooldowns:
+      Active: 0.7
+      Hard: 1
+    grabRespiration:
+      Hard: 0
+    grabMaxDistances:
+      Active: 0.7
+      Hard: 0.5
+    grabHandsRequired:
+      Active: 1
+      Hard: 2
+    ungrabDurations:
+      Passive: 0
+      Active: 1
+    hardGrabStages:
+      - Active
+      - Hard
+    maxGrabDamage:
+      types:
+        Blunt: 3
+    grabEffects:
+      Hard: StatusEffectGrabMuted
+  - type: Grabbable
+  - type: CombatThrower
+  - type: CombatThrowable
+    hitDamage:
+      types:
+        Blunt: 8
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Structural: 10
+        Blunt: 8
+  #WL-Changes: end
 
 - type: entity
   abstract: true
