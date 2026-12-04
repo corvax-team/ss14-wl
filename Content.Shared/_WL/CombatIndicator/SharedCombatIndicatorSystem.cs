@@ -116,8 +116,6 @@ public abstract partial class SharedCombatIndicatorSystem : EntitySystem
         return true;
     }
 
-    // protected abstract void SetIndicatorVisuals(EntityUid uid, bool value, CombatIndicatorComponent? comp = null);
-
     protected void SetIndicatorVisuals(EntityUid uid, bool value, CombatIndicatorComponent? comp = null)
     {
         if (!Resolve(uid, ref comp))
@@ -128,7 +126,7 @@ public abstract partial class SharedCombatIndicatorSystem : EntitySystem
             if (comp.IndicatorEntity != null)
                 return;
 
-            var indicator = SpawnAttachedTo(comp.IndicatorProto,
+            var indicator = PredictedSpawnAttachedTo(comp.IndicatorProto,
                 new EntityCoordinates(uid, Vector2.Zero));
 
             comp.IndicatorEntity = indicator;

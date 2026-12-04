@@ -221,7 +221,10 @@ public sealed partial class SharedGrabSystem : EntitySystem
                 TryComp<GrabberComponent>(other, out var otherGrabber))
         {
             if (TryForceDecraceGrabStage(ent, target, (other, otherGrabber)))
+            {
+                _color.RaiseEffect(Color.Yellow, new List<EntityUid> { target.Owner }, Filter.Pvs(ent.Owner, entityManager: EntityManager));
                 DoLungeAnimation(ent, ent, Angle.Zero, _transform.ToMapCoordinates(Transform(target).Coordinates), 1.5f, ent.Comp.GrabAnimation);
+            }
         }
         else
         {
@@ -347,6 +350,23 @@ public sealed partial class SharedGrabSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp) || !Resolve(target, ref target.Comp))
             return false;
 
+        if (ent.Comp.GrabHandsRequired.TryGetValue(stage, out var handsReq))
+        {
+            var virtualHands = 0;
+            foreach (var held in _handsSystem.EnumerateHeld(ent.Owner))
+            {
+                if (!TryComp<VirtualItemComponent>(held, out var virtualEnumed) || virtualEnumed.BlockingEntity != target.Owner)
+                    continue;
+
+                virtualHands++;
+            }
+
+            if (virtualHands > handsReq)
+                FreeFromGrab(target);
+            else
+                handsReq -= virtualHands;
+        }
+
         switch (stage)
         {
             case GrabStage.None:
@@ -374,26 +394,17 @@ public sealed partial class SharedGrabSystem : EntitySystem
                 break;
         }
 
-        if (ent.Comp.GrabHandsRequired.TryGetValue(stage, out var handsReq))
+
+        for (; handsReq > 0; handsReq--)
         {
-            foreach (var held in _handsSystem.EnumerateHeld(ent.Owner))
-            {
-                if (!TryComp<VirtualItemComponent>(held, out var virtualEnumed) || virtualEnumed.BlockingEntity != target.Owner)
-                    continue;
+            if (!_timing.IsFirstTimePredicted)
+                break;
 
-                handsReq--;
-                if (handsReq < 0)
-                    _handsSystem.TryDrop(ent.Owner, held);
-            }
-
-            for (; handsReq > 0; handsReq--)
+            if (!_virtual.TrySpawnVirtualItemInHand(target.Owner, ent))
             {
-                if (!_virtual.TrySpawnVirtualItemInHand(target.Owner, ent))
-                {
-                    _popup.PopupCursor(Loc.GetString("grab-hands"), ent, PopupType.SmallCaution);
-                    FreeFromGrab(target.AsNullable());
-                    return false;
-                }
+                _popup.PopupCursor(Loc.GetString("grab-hands"), ent, PopupType.SmallCaution);
+                FreeFromGrab(target.AsNullable());
+                return false;
             }
         }
 
@@ -438,7 +449,7 @@ public sealed partial class SharedGrabSystem : EntitySystem
         combatGrabber = _pull.GetPuller(grabbed) ?? combatGrabber;
 
         if (combatGrabber is {} grabber &&
-                Resolve(grabber, ref grabber.Comp))
+                Resolve(grabber, ref grabber.Comp, false))
         {
             grabber.Comp.GrabStage = GrabStage.None;
 
@@ -519,6 +530,9 @@ public sealed partial class SharedGrabSystem : EntitySystem
 
         _stamina.TakeStaminaDamage(target, ent.Comp.MaxGrabStaminaDamage, source: ent);
         _damageable.ChangeDamage(target.Owner, ent.Comp.MaxGrabDamage, origin: ent);
+
+        if (_net.IsServer)
+            _audio.PlayPvs(ent.Comp.GrabSuccessSound, target, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
 
         UpdateGrabTimer(ent);
     }

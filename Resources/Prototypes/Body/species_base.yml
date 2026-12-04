@@ -186,11 +186,10 @@
       Active: 0.7
       Hard: 1
     grabRespiration:
-      Active: 0.5
       Hard: 0
     grabMaxDistances:
-      Active: 1
-      Hard: 0.7
+      Active: 0.7
+      Hard: 0.5
     grabHandsRequired:
       Active: 1
       Hard: 2
