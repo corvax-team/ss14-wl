@@ -241,6 +241,16 @@
 
 - type: entity
   parent: [ClothingOuterCoatDetective, ClothingOuterStorageFoldableBaseOpened]
+  id: ClothingOuterTrenchcoatArmoredWhiteDetective
+  name: armored white detective blazer
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/Coats/wdetective.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/Coats/wdetective.rsi
+
+- type: entity
+  parent: [ClothingOuterCoatDetective, ClothingOuterStorageFoldableBaseOpened]
   id: ClothingOuterTrenchcoatArmoredNoirDetective
   name: armored noir detective trenchcoat
   components:
