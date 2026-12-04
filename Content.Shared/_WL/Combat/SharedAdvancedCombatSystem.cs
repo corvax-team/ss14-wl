@@ -156,9 +156,14 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
     private void DoDisarmAttack(Entity<AdvancedCombatComponent> ent, Entity<AdvancedCombatComponent> target)
     {
+        if (!_net.IsServer)
+            return;
+
         var success = false;
 
         _adminLogger.Add(LogType.DisarmedAction, $"{ToPrettyString(ent):ent} used disarm on {ToPrettyString(target):ent}");
+
+        var pushChance = GetSummarizeChance(ent, target, CombatAction.Push, CombatResist.Push);
 
         if (TryComp<PhysicsComponent>(target, out var physics) &&
                 _random.Prob(GetSummarizeChance(ent, target, CombatAction.Push, CombatResist.Push)))
@@ -211,11 +216,8 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 
         _interaction.DoContactInteraction(ent, target);
 
-        if (_net.IsServer)
-        {
-            _stamina.TakeStaminaDamage(target, ent.Comp.DisarmStaminaDamage, source: ent);
-            _audio.PlayPvs(ent.Comp.DisarmSuccessSound, target, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
-        }
+        _stamina.TakeStaminaDamage(target, ent.Comp.DisarmStaminaDamage, source: ent);
+        _audio.PlayPvs(ent.Comp.DisarmSuccessSound, target, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
     }
 
     public void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation)

@@ -347,28 +347,6 @@ public sealed partial class SharedGrabSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp) || !Resolve(target, ref target.Comp))
             return false;
 
-        if (ent.Comp.GrabHandsRequired.TryGetValue(stage, out var handsReq))
-        {
-            foreach (var held in _handsSystem.EnumerateHeld(ent.Owner))
-            {
-                if (!TryComp<VirtualItemComponent>(held, out var virtualEnumed) || virtualEnumed.BlockingEntity != target.Owner)
-                    continue;
-
-                handsReq--;
-                if (handsReq < 0)
-                    _handsSystem.TryDrop(ent.Owner, held);
-            }
-
-            for (; handsReq > 0; handsReq--)
-            {
-                if (!_virtual.TrySpawnVirtualItemInHand(target.Owner, ent))
-                {
-                    _popup.PopupCursor(Loc.GetString("grab-hands"), ent, PopupType.SmallCaution);
-                    return false;
-                }
-            }
-        }
-
         switch (stage)
         {
             case GrabStage.None:
@@ -394,6 +372,29 @@ public sealed partial class SharedGrabSystem : EntitySystem
                 _alerts.ShowAlert(ent.Owner, ent.Comp.GrabAlert, 2);
                 _alerts.ShowAlert(target.Owner, target.Comp.GrabbedAlert, 1);
                 break;
+        }
+
+        if (ent.Comp.GrabHandsRequired.TryGetValue(stage, out var handsReq))
+        {
+            foreach (var held in _handsSystem.EnumerateHeld(ent.Owner))
+            {
+                if (!TryComp<VirtualItemComponent>(held, out var virtualEnumed) || virtualEnumed.BlockingEntity != target.Owner)
+                    continue;
+
+                handsReq--;
+                if (handsReq < 0)
+                    _handsSystem.TryDrop(ent.Owner, held);
+            }
+
+            for (; handsReq > 0; handsReq--)
+            {
+                if (!_virtual.TrySpawnVirtualItemInHand(target.Owner, ent))
+                {
+                    _popup.PopupCursor(Loc.GetString("grab-hands"), ent, PopupType.SmallCaution);
+                    FreeFromGrab(target.AsNullable());
+                    return false;
+                }
+            }
         }
 
         ent.Comp.GrabStage = stage;
