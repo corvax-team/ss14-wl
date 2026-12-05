@@ -7,9 +7,6 @@ ent-ClothingOuterCoatCaptainTrenchOpened = тренч капитана
 ent-ClothingOuterCoatAdjutantCC = тренч адъютанта центкома
     .desc = { ent-ClothingOuterCoatCaptainTrench.desc }
 
-ent-ClothingOuterCoatDetectiveWhite = белый тренч детектива
-    .desc = только для лучших из лучших.
-
 ent-ClothingOuterCoatLongAdjutant = китель адъютанта
     .desc = Синий китель для помощника командования. Вам хотелось бы верить, что в нём ты сможешь перестать резаться о бумагу.
 

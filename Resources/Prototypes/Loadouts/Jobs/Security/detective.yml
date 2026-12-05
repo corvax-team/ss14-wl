@@ -69,6 +69,11 @@
     outerClothing: ClothingOuterTrenchcoatArmoredLightDetective
 
 - type: loadout
+  id: DetectiveTrenchcoatArmoredWhite
+  equipment:
+    outerClothing: ClothingOuterTrenchcoatArmoredWhiteDetective
+
+- type: loadout
   id: DetectiveTrenchcoatArmoredNoir
   equipment:
     outerClothing: ClothingOuterTrenchcoatArmoredNoirDetective

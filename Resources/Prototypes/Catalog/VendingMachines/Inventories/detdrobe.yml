@@ -11,6 +11,7 @@
     startingInventory:
       ClothingOuterTrenchcoatArmoredDarkDetective: 1 # WL-change: wardrobe refresh
       ClothingOuterTrenchcoatArmoredLightDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterTrenchcoatArmoredWhiteDetective: 1 # WL-change: wardrobe refresh
       ClothingOuterTrenchcoatArmoredNoirDetective: 1 # WL-change: wardrobe refresh
       ClothingOuterTrenchcoatArmoredTanDetective: 1 # WL-change: wardrobe refresh
       ClothingOuterTrenchcoatArmoredBlueDetective: 1 # WL-change: wardrobe refresh
