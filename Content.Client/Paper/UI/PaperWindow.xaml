@@ -29,6 +29,7 @@
                     <Button Name="UndoButton" Visible="False" HorizontalExpand="True" />
                     <Button Name="RedoButton" Visible="False" HorizontalExpand="True" />
                 </BoxContainer>
+                <Label Name="DrawingCounter"/>
             </BoxContainer>
             <!-- WL-Changes-End -->
             <PanelContainer Name="PaperBackground" StyleIdentifier="PaperDefaultBorder" VerticalExpand="True" HorizontalExpand="True">

@@ -104,6 +104,7 @@ namespace Content.Client.Paper.UI
             DrawingCanvas.CanKeyboardFocus = true;
             DrawingCanvas.KeyboardFocusOnClick = true;
             DrawingCanvas.HistoryChanged += UpdateHistoryButtons;
+            DrawingCanvas.HistoryChanged += UpdateDrawingCounter;
             DrawingCanvas.OnKeyBindUp += _ => DrawingColorSelector.Color = DrawingCanvas.BrushColor != DrawingColorSelector.Color ? DrawingCanvas.BrushColor : DrawingColorSelector.Color;
 
             DrawingColorSelector.Color = Color.Black;
@@ -354,6 +355,8 @@ namespace Content.Client.Paper.UI
             if (!wasEditing || !isEditing)
                 DrawingCanvas.SetStrokes(state.Drawings);
 
+            UpdateDrawingCounter();
+
             DrawingCanvas.CanDraw = isEditing && _drawingMode;
             DrawingCanvas.Visible = _drawingMode || state.Drawings.Count > 0;
             // WL-Changes-End
@@ -473,6 +476,25 @@ namespace Content.Client.Paper.UI
         {
             UndoButton.Disabled = !DrawingCanvas.CanUndo;
             RedoButton.Disabled = !DrawingCanvas.CanRedo;
+        }
+
+        private void UpdateDrawingCounter()
+        {
+            var strokes = DrawingCanvas.StrokeCount;
+            var points = DrawingCanvas.PointCount;
+
+            var maxStrokes = DrawingCanvas.MaxStrokes;
+            var maxPoints = DrawingCanvas.MaxPoints;
+
+            DrawingCounter.Text = Loc.GetString("paper-ui-draw-counter",
+                ("strokes", strokes),
+                ("maxStrokes", maxStrokes),
+                ("points", points),
+                ("maxPoints", maxPoints));
+
+            var isFull = strokes >= maxStrokes || points >= maxPoints;
+
+            DrawingCounter.ModulateSelfOverride = isFull ? Color.Red : Color.White;
         }
         // WL-Changes-End
 
