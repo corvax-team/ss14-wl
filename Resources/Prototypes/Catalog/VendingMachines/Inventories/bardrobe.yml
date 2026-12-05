@@ -13,7 +13,7 @@
     startingInventory:
       ClothingOuterApronBar: 2
       ClothingOuterWinterBar: 2
-      ClothingOuterArmorBasicSlim: 2
+      ClothingOuterArmorBasicSlim: 1 # WL: 2 > 1
       ClothingOuterVest: 2
   - name: vending-machine-category-eyewear
     icon: { entity: ClothingEyesGlassesSunglasses }

@@ -17,6 +17,12 @@
     - id: DrinkShaker
     - id: ClothingEyesHudBeer
     - id: HandLabeler
+    # WL-start:
+    - id: CigarGold
+    - id: FlippoLighter
+    - id: Ashtray
+    - id: ClothingHandsKnuckleDustersStunBarmen
+    # WL-end.
     - id: DrinkBeerBottleFull
       amount: !type:BinomialNumberSelector
         trials: 3
