@@ -237,6 +237,9 @@
             "name": "Magistrate"
         },
         {
+            "name": "BlueShield"
+        },
+        {
             "name": "Pilot"
         }
     ]
