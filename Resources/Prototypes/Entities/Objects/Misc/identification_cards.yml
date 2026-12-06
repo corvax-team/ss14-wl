@@ -61,7 +61,7 @@
   - type: Sprite
     layers:
     - state: default
-    - sprite: &icon-rsi Interface/Misc/job_icons.rsi
+    - sprite: &icon-rsi _WL/Interface/Misc/job_icons.rsi
       offset: &icon-offset -0.09375, 0.0625 #3 pixels left, 2 pixels up # WL-Changes
       #offset: &icon-offset -0.18750, 0.03125  # Corvax-ID-sprite 6 pixels left, 1 pixels up
       state: Passenger
@@ -822,7 +822,7 @@
       # color: *color-service-top
     # - state:stripe_bottom #WL-Resprite
       # color: *color-service-bottom
-    - sprite: *icon-rsi
+    - sprite: Interface/Misc/job_icons.rsi
       offset: *icon-offset
       state: Boxer
 
@@ -838,7 +838,7 @@
       # color: *color-service-top
     # - state:stripe_bottom #WL-Resprite
       # color: *color-service-bottom
-    - sprite: *icon-rsi
+    - sprite: Interface/Misc/job_icons.rsi
       offset: *icon-offset
       state: Zookeeper
 
@@ -968,7 +968,7 @@
       # color: "#5dc574"
     # - state:stripe_bottom #WL-Resprite
       # color: "#3f9b53"
-    - sprite: *icon-rsi
+    - sprite: Interface/Misc/job_icons.rsi
       offset: *icon-offset
       state: Cluwne
   - type: IdCard
@@ -1200,7 +1200,7 @@
       color: "#38D848"
     - state: stripe_bottom
       color: "#309000"
-    - sprite: *icon-rsi
+    - sprite: Interface/Misc/job_icons.rsi
       offset: *icon-offset
       state: Ninja
   - type: Item
@@ -1221,7 +1221,7 @@
   - type: Sprite
     layers:
     - state: pirate
-    - sprite: *icon-rsi
+    - sprite: Interface/Misc/job_icons.rsi
       offset: *icon-offset
       state: Pirate
   - type: Item
@@ -1250,7 +1250,7 @@
   - type: Sprite
     layers:
     - state: wizard
-    - sprite: *icon-rsi
+    - sprite: Interface/Misc/job_icons.rsi
       offset: *icon-offset
       state: Wizard
   - type: Item
