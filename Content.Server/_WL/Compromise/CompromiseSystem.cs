@@ -31,14 +31,14 @@ public sealed partial class CompromiseSystem : SharedCompromiseSystem
             subs.Event<BoundUIOpenedEvent>(UpdateUserInterface);
             subs.Event<SelectStationRecord>(OnKeySelected);
             subs.Event<SetStationRecordFilter>(OnFiltersChanged);
-            subs.Event<PrintCompromiseRecord>(OnPrinted); // WL-Records
+            subs.Event<PrintCompromiseRecord>(OnPrinted);
         });
     }
 
     [SubscribeLocalEvent]
     private void OnGeneralRecordCreated(ref GeneralRecordCreatedEvent ev)
     {
-        if (ev.Profile.CompromiseText == string.Empty &&
+        if (string.IsNullOrWhiteSpace(ev.Profile.CompromiseText) &&
                 ev.Profile.CompromiseData.Count == 0)
             return;
 

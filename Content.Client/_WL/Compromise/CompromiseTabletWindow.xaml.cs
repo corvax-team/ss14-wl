@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
-using Content.Shared._WL.Compromise; //  WL-Records-Start
+using Content.Shared._WL.Compromise;
 using Content.Shared._WL.Languages;
 using Content.Shared.Administration;
 using Content.Shared.Dataset;
@@ -32,7 +32,6 @@ public sealed partial class CompromiseTabletWindow : FancyWindow
     public Action<StationRecordFilterType, string>? OnFiltersChanged;
     public Action<uint>? OnPrinted;
 
-    private uint _maxLength;
     private uint? _selectedKey;
     private CompromiseRecord? _selectedRecord;
 
