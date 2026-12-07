@@ -156,3 +156,6 @@
 
 - type: Tag
   id: JumpsuitAccessories
+
+- type: Tag
+  id: Wall
