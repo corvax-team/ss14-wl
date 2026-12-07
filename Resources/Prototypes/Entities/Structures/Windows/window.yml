@@ -96,6 +96,10 @@
     pylons:
     - Door
     - Firelock
+  # WL-Changes-Start
+  - type: SoundInsulation
+    rangeMultiplier: 0.7
+  # WL-Changes-End
 
 - type: entity
   parent: [ BaseWindowStructure, StructureHealthBarrier ]
@@ -237,6 +241,10 @@
   - type: Construction
     graph: WindowDirectional
     node: windowDirectional
+  # WL-Changes-Start
+  - type: SoundInsulation
+    rangeMultiplier: 0.7
+  # WL-Changes-End
 
 - type: entity
   parent: [ BaseWindowStructureDirectional, StructureHealthBarrierWeak ]

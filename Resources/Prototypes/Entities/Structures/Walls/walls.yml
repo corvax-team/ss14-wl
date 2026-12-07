@@ -51,6 +51,7 @@
   - type: BlockWeather
   - type: SunShadowCast
   - type: TrayScanReveal
+  - type: SoundInsulation # WL-Changes
 
 - type: entity
   abstract: true
@@ -530,6 +531,10 @@
   - type: Tag
     tags:
     - SmeltingImmune
+  # WL-Changes-Start
+  - type: SoundInsulation
+    rangeMultiplier: 0.2
+  # WL-Changes-End
 
 - type: entity
   parent: [ WallPlastitaniumIndestructible, StructureHealthWallStrong ]
@@ -565,6 +570,10 @@
     tags:
     - Diagonal
     - SmeltingImmune
+  # WL-Changes-Start
+  - type: SoundInsulation
+    rangeMultiplier: 0.2
+  # WL-Changes-End
 
 - type: entity
   parent: [ WallPlastitaniumDiagonalIndestructible, StructureHealthWallStrong ]
