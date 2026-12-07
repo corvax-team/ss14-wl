@@ -4,6 +4,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEar
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -15,6 +16,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarSharp
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -28,6 +30,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFade
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -41,6 +44,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarJackal
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -52,6 +56,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarTerrier
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -63,6 +68,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFennec
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -74,6 +80,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFox
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -85,6 +92,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarOtie
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -96,6 +104,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarShock
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
@@ -107,6 +116,7 @@
   parent: [ VulpBaseMarkingClamped ]
   id: VulpEarCoyote
   bodyPart: HeadTop
+  canHideUnderClothing: true # WL-changes
   groupWhitelist: [ Vulpkanin, Human, Android, Felinid ]
   sprites:
     - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
