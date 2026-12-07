@@ -79,6 +79,7 @@ public sealed class EntitySpokeEvent : EntityEventArgs
     public readonly ProtoId<LanguagePrototype>? Language;
     public LanguageMessageContext? LanguageContext; // WL-Changes
     //WL-Changes: Languages end
+    public readonly string? InlineEmote; // WL-Changes
 
     /// <summary>
     ///     If the entity was trying to speak into a radio, this was the channel they were trying to access. If a radio
@@ -86,7 +87,7 @@ public sealed class EntitySpokeEvent : EntityEventArgs
     /// </summary>
     public RadioChannelPrototype? Channel;
 
-    public EntitySpokeEvent(EntityUid source, string message, string originalMessage, RadioChannelPrototype? channel, string? obfuscatedMessage, /*WL-Changes: Languages*/string? langMessage, string? langObfusMessage, ProtoId<LanguagePrototype>? language = null/*WL-Changes: Languages*/)
+    public EntitySpokeEvent(EntityUid source, string message, string originalMessage, RadioChannelPrototype? channel, string? obfuscatedMessage, /*WL-Changes: Languages*/string? langMessage, string? langObfusMessage, ProtoId<LanguagePrototype>? language = null/*WL-Changes: Languages*/, string? inlineEmote = null) // WL-Changes
     {
         Source = source;
         Message = message;
@@ -99,6 +100,7 @@ public sealed class EntitySpokeEvent : EntityEventArgs
         LangObfusMessage = langObfusMessage;
         Language = language;
         //WL-Changes: Languages end
+        InlineEmote = inlineEmote; // WL-Changes
     }
 }
 
