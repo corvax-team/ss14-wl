@@ -202,7 +202,7 @@
   suffix: Forms
 
 - type: entity
-  parent: ClothingOuterCoatCaptainTrench
+  parent: [ ClothingOuterStorageBase, ClothingOuterStorageFoldableBase ]
   id: ClothingOuterCoatLegalDepartmentTrench
   name: legal department trench
   description: A heavy trench coat, custom-made from high-end materials.
@@ -214,5 +214,5 @@
     sprite: _WL/Forms/attorney_trenchcoat.rsi
 
 - type: entity
-  parent: [ClothingOuterCoatLegalDepartmentTrench, ClothingOuterStorageFoldableBaseOpened]
+  parent: [ ClothingOuterCoatLegalDepartmentTrench, ClothingOuterStorageFoldableBaseOpened ]
   id: ClothingOuterCoatLegalDepartmentTrenchOpened
