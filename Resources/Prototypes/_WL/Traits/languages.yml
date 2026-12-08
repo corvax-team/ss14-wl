@@ -2,7 +2,7 @@
 - type: traitCategory
   id: Languages
   name: trait-category-languages
-  maxTraitPoints: 6
+  maxTraitPoints: 10
   hidden: true
 
 - type: trait
