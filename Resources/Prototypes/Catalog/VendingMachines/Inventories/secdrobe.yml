@@ -54,6 +54,8 @@
     icon: { entity: ClothingHeadHatBeretSecurity }
     startingInventory:
       ClothingMaskNeckGaiterRed: 3
+      ClothingMaskGasSecurityAlt: 3  # WL-Changes
+      ClothingMaskGasSecurity: 3  # WL-Changes
       ClothingHeadsetSecurity: 3
       ClothingNeckScarfStripedRed: 3
       ClothingEyesBlindfold: 1

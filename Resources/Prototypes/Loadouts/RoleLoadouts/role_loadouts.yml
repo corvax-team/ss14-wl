@@ -490,6 +490,7 @@
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
+  - GasMaskSecurityHoS # WL-Changes: SecMask add
   - WLNeck # WL-Changes: Neck add
   - HOSBadges # WL-Changes
   - WLHOSGlasses # WL-Changes: Glasses add
@@ -511,6 +512,7 @@
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
+  - GasMaskSecurity # WL-Changes: SecMask add
   - WLNeck # WL-Changes: Neck add
   - WardenBadges # WL-Changes
   - WardenJobTrinkets
@@ -532,6 +534,7 @@
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
+  - GasMaskSecurity # WL-Changes: SecMask add
   - WLNeck # WL-Changes: Neck add
   - OfficerBadges # WL-Changes
   - SecurityJobTrinkets
@@ -551,6 +554,7 @@
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
+  - GasMaskSecurity # WL-Changes: SecMask add
   - WLNeck # WL-Changes: Neck add
   - DetectiveBadges # WL-Changes
   - DetectiveJobTrinkets
@@ -568,6 +572,7 @@
   - AssistiveItems
   - SurvivalSecurity
   - Trinkets
+  - GasMaskSecurity # WL-Changes: SecMask add
   #- SecurityCadetJobTrinkets
   - WLNeck # WL-Changes: Neck add
   - CadetBadges # WL-Changes
