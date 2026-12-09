@@ -121,3 +121,4 @@ marking-HumanHairShavedknot = Выбритый пучок
 marking-HumanHairPulato3 = Пулато 3
 marking-HumanHairBluntbangsAlt1 = Прямая чёлка (Альт. 2)
 marking-HumanHairBluntbangsAlt2 = Прямая чёлка (Альт. 3)
+marking-HumanHairRatTail = Крысиный хвост
