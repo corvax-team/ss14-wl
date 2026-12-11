@@ -1,0 +1,9 @@
+- type: undeterminedSet
+  id: MagnumSet
+  name: undetermined-storage-category-magnum-name
+  description: undetermined-storage-category-magnum-desc
+  sprite:
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    state: icon
+  content:
+  - WeaponEnergyMagnum

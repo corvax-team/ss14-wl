@@ -1,0 +1,18 @@
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: UndeterminedHOSCase
+  name: undetermined hos case
+  description: This is where your favorite thief's supplies lie. Try to remember which ones.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/Toolboxes/toolbox_thief.rsi
+    state: icon
+  - type: UndeterminedStorage
+    sets:
+    - MagnumSet
+  - type: ActivatableUI
+    key: enum.UndeterminedStorageUIKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.UndeterminedStorageUIKey.Key:
+        type: UndeterminedBoundUserInterface
