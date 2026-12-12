@@ -29,5 +29,5 @@ public sealed partial class JobIconGroupPrototype : IPrototype
     /// Sprite used to represent the group.
     /// </summary>
     [DataField]
-    public SpriteSpecifier Sprite = new SpriteSpecifier.Rsi(new ("/Textures/Interface/Misc/job_icons.rsi"), "Unknown");
+    public SpriteSpecifier Sprite = new SpriteSpecifier.Rsi(new ("/Textures/_WL/Interface/Misc/job_icons.rsi"), "Unknown"); // WL-Changes: Resprite
 }
