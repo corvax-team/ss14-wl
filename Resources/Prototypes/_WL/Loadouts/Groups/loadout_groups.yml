@@ -146,3 +146,42 @@
   - LawyerClipboardSkirgan
   - WristwatchGoldFreealeq
   - HeadsetTacticScience
+
+- type: loadoutGroup
+  id: GasMaskSecurity
+  name: loadout-group-security-mask
+  minLimit: 0
+  loadouts:
+  - SecurityMask
+  - SecurityMaskAlt
+  - BalaclavFabricBlack
+  - BalaclavFabricBlue
+  - BalaclavFabricGreen
+  - BalaclavFabricRed
+  - BalaclavFabricTan
+  - BalaclavSecBlackSkull
+  - BalaclavSecBlue
+  - BalaclavSecBlueSkull
+  - BalaclavSecGreen
+  - BalaclavSecRed
+  - BalaclavSecTan
+
+- type: loadoutGroup
+  id: GasMaskSecurityHoS
+  name: loadout-group-head-of-security-mask
+  minLimit: 0
+  loadouts:
+  - SecurityMask
+  - SecurityMaskAlt
+  - SecurityMaskGasSwat
+  - BalaclavFabricBlack
+  - BalaclavFabricBlue
+  - BalaclavFabricGreen
+  - BalaclavFabricRed
+  - BalaclavFabricTan
+  - BalaclavSecBlackSkull
+  - BalaclavSecBlue
+  - BalaclavSecBlueSkull
+  - BalaclavSecGreen
+  - BalaclavSecRed
+  - BalaclavSecTan
