@@ -22,7 +22,7 @@
 
   <Box>
   <GuideEntityEmbed Entity="AppearanceAndroid" Caption="Андроид"/>
-  <GuideEntityEmbed Entity="AppearanceFelinid" Caption="Феленид"/>
+  <GuideEntityEmbed Entity="AppearanceFelinid" Caption="Фелинид"/>
   <GuideEntityEmbed Entity="AppearanceMurine" Caption="Мурин"/>
   <GuideEntityEmbed Entity="AppearanceAkula" Caption="Акула"/>
   </Box>

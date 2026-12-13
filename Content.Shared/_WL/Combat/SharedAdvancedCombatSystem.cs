@@ -42,9 +42,10 @@ namespace Content.Shared._WL.Combat.Systems;
 
 public abstract partial class SharedAdvancedCombatSystem : EntitySystem
 {
+    [Dependency] protected SharedInteractionSystem Interaction = default!;
+
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -60,6 +61,7 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
 
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private INetManager _net = default!;
 
@@ -105,15 +107,17 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
         if (!TryComp<AdvancedCombatComponent>(target, out var advTarget))
             return;
 
+        _player.TryGetSessionByEntity(ent, out var session);
+
         if (target != ent.Owner)
         {
             switch (args.Intent)
             {
                 case CombatIntent.Disarm:
-                    DoDisarmAttack(ent, (target, advTarget));
+                    DoDisarmAttack(ent, (target, advTarget), session);
                     break;
                 case CombatIntent.Grab:
-                    _grab.DoGrabAttack(ent.Owner, target);
+                    _grab.DoGrabAttack(ent.Owner, target, session);
                     break;
             }
 
@@ -154,9 +158,12 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
         return GetActionChance(source, action) * (1 - GetResistChance(target, resist));
     }
 
-    private void DoDisarmAttack(Entity<AdvancedCombatComponent> ent, Entity<AdvancedCombatComponent> target)
+    private void DoDisarmAttack(Entity<AdvancedCombatComponent> ent, Entity<AdvancedCombatComponent> target, ICommonSession? session = null)
     {
         if (!_net.IsServer)
+            return;
+
+        if (!InRange(ent, target, ent.Comp.DisarmRange, session))
             return;
 
         var success = false;
@@ -214,7 +221,7 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
         if (!success)
             return;
 
-        _interaction.DoContactInteraction(ent, target);
+        Interaction.DoContactInteraction(ent, target);
 
         _stamina.TakeStaminaDamage(target, ent.Comp.DisarmStaminaDamage, source: ent);
         _audio.PlayPvs(ent.Comp.DisarmSuccessSound, target, AudioParams.Default.WithVariation(0.025f).WithVolume(5f));
@@ -258,4 +265,6 @@ public abstract partial class SharedAdvancedCombatSystem : EntitySystem
     }
 
     protected abstract bool ThrowHeldItem(EntityUid uid, EntityCoordinates coordinates);
+
+    public abstract bool InRange(EntityUid user, EntityUid target, float range, ICommonSession? session);
 }
