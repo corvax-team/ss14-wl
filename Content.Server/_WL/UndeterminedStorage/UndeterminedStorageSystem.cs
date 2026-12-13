@@ -41,11 +41,9 @@ public sealed partial class UndeterminedStorageSystem : EntitySystem
 
     private void OnApprove(Entity<UndeterminedStorageComponent> ent, ref UndeterminedStorageApproveMessage args)
     {
-        Logger.Debug("APPROVE");
         if (ent.Comp.SelectedSets.Count < 1)
             return;
 
-        Logger.Debug("APPROVE1");
         EntityUid? spawnedStorage = null;
         if (ent.Comp.SpawnedStoragePrototype is {} storageProto)
             spawnedStorage = SpawnAttachedTo(ent.Comp.SpawnedStoragePrototype, Transform(ent).Coordinates);
@@ -61,7 +59,7 @@ public sealed partial class UndeterminedStorageSystem : EntitySystem
                 if (TryComp<ItemComponent>(spawned, out var itemComponent))
                 {
                     if (spawnedStorage is {} storage)
-                        _storage.Insert(storage, ent, out _, playSound: false);
+                        _storage.Insert(storage, spawned, out _, playSound: false);
                     else
                         _transform.DropNextTo(spawned, ent.Owner);
                 }
@@ -72,6 +70,7 @@ public sealed partial class UndeterminedStorageSystem : EntitySystem
             _hands.TryPickupAnyHand(args.Actor, pickupStorage);
 
         _audio.PlayPvs(ent.Comp.ApproveSound, Transform(ent).Coordinates);
+
         QueueDel(ent);
     }
 
@@ -80,7 +79,7 @@ public sealed partial class UndeterminedStorageSystem : EntitySystem
         if (!ent.Comp.SelectedSets.Remove(args.Selected))
             ent.Comp.SelectedSets.Add(args.Selected);
 
-        var diff = ent.Comp.SelectedSets.Count - ent.Comp.MaxSets - 1;
+        var diff = ent.Comp.SelectedSets.Count - ent.Comp.MaxSets;
 
         if (diff > 0)
             ent.Comp.SelectedSets.RemoveRange(0, diff);

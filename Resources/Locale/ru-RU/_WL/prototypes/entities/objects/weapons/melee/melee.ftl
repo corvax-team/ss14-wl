@@ -1,9 +1,16 @@
 ent-EnergyKnifeBlueShield = энергетический нож офицера "Синий Щит"
     .desc = Практичный нож с горячей плазмой во внутренней ёмкости. Во включённом состоянии быстро проделает дыру в оппоненте.
 
-ent-WeaponMeleeBreachingHammer = Кувалда DT-4
+ent-WeaponMeleeBreachingHammer = кувалда DT-4
     .desc = Большая... Чёрная... Кувалда DT-4. Создана специально для выбивания дверей, стен и окон. А ещё может ломать кости.
     .suffix = Security, _WL
 
 ent-WeaponMeleeHammer = молоток
     .desc = Прекрасный способ быстро донести собеседнику свою точку зрения.
+
+ent-HOSSabre = пьезонная сабля
+    .desc = Продвинутое энергетическое оружие, имеющее несколько режимов работы.
+
+melee-weapon-mode-disabled = холодный режим
+melee-weapon-mode-laser = лазерный режим
+melee-weapon-mode-stun = нелетальный режим

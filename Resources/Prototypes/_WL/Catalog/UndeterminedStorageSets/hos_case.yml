@@ -7,3 +7,13 @@
     state: icon
   content:
   - WeaponEnergyMagnum
+
+- type: undeterminedSet
+  id: SabreSet
+  name: undetermined-storage-category-sabre-name
+  description: undetermined-storage-category-sabre-desc
+  sprite:
+    sprite: _WL/Objects/Weapons/Melee/hos_sabre.rsi
+    state: icon
+  content:
+  - ClothingBeltSheathChargerFilled

@@ -5,14 +5,62 @@
   description: This is where your favorite thief's supplies lie. Try to remember which ones.
   components:
   - type: Sprite
-    sprite: Objects/Tools/Toolboxes/toolbox_thief.rsi
+    sprite: _WL/Objects/Storage/Briefcases/hos_case.rsi
     state: icon
   - type: UndeterminedStorage
+    spawnedStoragePrototype: BriefcaseWeaponHOS
+    storageName: undetermined-hos-case-window-title
+    storageDesc: undetermined-hos-case-window-desc
     sets:
     - MagnumSet
+    - SabreSet
   - type: ActivatableUI
     key: enum.UndeterminedStorageUIKey.Key
   - type: UserInterface
     interfaces:
       enum.UndeterminedStorageUIKey.Key:
         type: UndeterminedBoundUserInterface
+  - type: StealTarget
+    stealGroup:
+    - WeaponEnergyHOS
+
+- type: entity
+  parent: [BriefcaseBase]
+  id: BriefcaseWeaponHOS
+  name: HOS weapon case
+  suffix: HOS, Empty
+  description: Useful for aspiring mercenaries, whether you're fighting for a company, a nation or anyone else. Or just making a really big omelette.
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/handling/toolbox_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/Items/toolbox_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/Items/toolbox_drop.ogg
+  - type: Storage
+    maxItemSize: Ginormous
+    grid:
+    - 0,0,3,2
+    storageOpenSound: /Audio/Items/toolbox_open.ogg
+    storageCloseSound: /Audio/Items/toolbox_close.ogg
+    storageInsertSound: /Audio/Items/toolbox_insert.ogg
+    storageRemoveSound: /Audio/Items/toolbox_remove.ogg
+  - type: Appearance
+  - type: Sprite
+    sprite: _WL/Objects/Storage/Briefcases/hos_case.rsi
+    layers:
+    - state: icon
+      map: [ base ]
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        base:
+          True: { state: icon-open }
+          False: { state: icon }
+        light:
+          True: { visible: true }
+          False: { visible: false }
+
