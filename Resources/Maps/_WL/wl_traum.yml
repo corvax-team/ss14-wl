@@ -76719,7 +76719,7 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 1232
-- proto: ClothingOuterTrenchcoatArmoredWhiteDetective
+- proto: ClothingOuterCoatDetectiveWhite
   entities:
   - uid: 1241
     components:
