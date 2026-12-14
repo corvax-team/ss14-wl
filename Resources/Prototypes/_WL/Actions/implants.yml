@@ -13,5 +13,7 @@
     sprite: Actions/Implants/implants.rsi
     layers:
     - state: explosive
+  - type: ConfirmableAction
+    popup: detonate-implanted-victim-action-popup
   - type: InstantAction
     event: !type:DetonateImplantedVictimActionEvent
