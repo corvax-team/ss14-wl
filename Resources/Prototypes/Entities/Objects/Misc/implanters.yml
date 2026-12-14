@@ -49,6 +49,7 @@
     - RadioImplant
     - ChameleonControllerImplant
     - VoiceMaskImplant
+    - RemoteDetonationImplant # WL-Changes
     deimplantFailureDamage:
       types:
         Cellular: 50
