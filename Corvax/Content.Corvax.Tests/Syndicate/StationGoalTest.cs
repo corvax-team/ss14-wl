@@ -50,7 +50,7 @@ public sealed class StationGoalTest : GameTest
     /// If <paramref name="expectNews"/> is set, also checks whether a news article is published.
     /// </summary>
     [TestCase(false, TestName = "SendsGoalToFaxWithoutNews")]
-    [TestCase(true,  TestName = "SendsGoalToFaxWithNews")]
+    // [TestCase(true,  TestName = "SendsGoalToFaxWithNews")] WL-Changes: No news in roles
     public async Task SendsGoalToFax(bool expectNews)
     {
         var pair = Pair;
