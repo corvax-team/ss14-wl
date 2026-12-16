@@ -1,0 +1,50 @@
+- type: entity
+  parent: [ClothingBeltBase, ClothingSlotBase, BaseCommandContraband]
+  id: ClothingBeltSheathCharger
+  name: sabre sheath
+  description: An ornate sheath designed to hold an officer's blade.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Belt/sheath_charger.rsi
+    layers:
+    - map: ["enum.PowerChargerVisualLayers.Base"]
+      state: empty
+    - map: ["enum.PowerChargerVisualLayers.Light"]
+      state: light-empty
+  - type: Clothing
+    sprite: _WL/Clothing/Belt/sheath_charger.rsi
+  - type: Item
+    size: Ginormous
+    shape:
+    - 0,0,1,2
+    storedOffset: 0,-2
+    storedRotation: 45
+  - type: ItemSlots
+    slots:
+      item:
+        insertSound: /Audio/Items/sheath.ogg
+        ejectSound: /Audio/Items/unsheath.ogg
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - HOSSabre
+  - type: Charger
+    slotId: item
+    portable: true
+  - type: PowerChargerVisuals
+  - type: Appearance
+  - type: ClothingItemMapper
+    mapLayers:
+      full:
+        belt:
+        - state: full-equipped-BELT
+
+- type: entity
+  parent: ClothingBeltSheathCharger
+  id: ClothingBeltSheathChargerFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - HOSSabre

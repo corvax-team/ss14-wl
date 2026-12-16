@@ -266,7 +266,7 @@
   - type: NotJobRequirement
     jobs: [ HeadOfSecurity ]
   - type: StealCondition
-    stealGroup: WeaponEnergyMagnum
+    stealGroup: WeaponEnergyHOS # WL-Changes: hos weapon
     owner: job-name-hos
 
 ## ce

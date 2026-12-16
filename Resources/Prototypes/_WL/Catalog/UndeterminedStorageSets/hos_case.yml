@@ -1,0 +1,19 @@
+- type: undeterminedSet
+  id: MagnumSet
+  name: undetermined-storage-category-magnum-name
+  description: undetermined-storage-category-magnum-desc
+  sprite:
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    state: icon
+  content:
+  - WeaponEnergyMagnum
+
+- type: undeterminedSet
+  id: SabreSet
+  name: undetermined-storage-category-sabre-name
+  description: undetermined-storage-category-sabre-desc
+  sprite:
+    sprite: _WL/Objects/Weapons/Melee/hos_sabre.rsi
+    state: icon
+  content:
+  - ClothingBeltSheathChargerFilled
