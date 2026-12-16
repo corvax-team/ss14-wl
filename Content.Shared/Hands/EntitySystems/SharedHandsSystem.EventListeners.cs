@@ -1,4 +1,5 @@
-﻿using Content.Shared.Hands.Components;
+using Content.Shared.Hands.Components;
+using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 
 namespace Content.Shared.Hands.EntitySystems;
@@ -40,6 +41,12 @@ public abstract partial class SharedHandsSystem
         if (totalHands == 0)
             args.SpeedModifier = 0f;
         else
-            args.SpeedModifier *= (float)freeHands / totalHands;
+            args.SpeedModifier *= 1f / 3f + 2f / 3f * freeHands / totalHands; // WL-Changes
+    }
+
+    [SubscribeLocalEvent]
+    private void OnAttemptedItemDrop(Entity<PreventForcedThrowComponent> ent, ref FellDownThrowAttemptEvent args)
+    {
+        args.Cancelled = true;
     }
 }

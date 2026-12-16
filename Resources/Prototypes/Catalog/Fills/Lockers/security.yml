@@ -62,6 +62,7 @@
     - id: ClothingOuterHardsuitWarden
     - id: OxygenTankFilled
     - id: ClothingMaskBreath
+    - id: ClothingShoesBootsMagSec # WL
 
 - type: entity
   id: LockerSecurityFilled
@@ -80,8 +81,6 @@
     - id: FlashlightSeclite
       prob: 0.8
     - id: WeaponDisabler
-    - id: SecurityBola
-      amount: 2
     - id: ClothingUniformJumpsuitSecGrey
       prob: 0.3
     - id: ClothingHeadHelmetBasic
@@ -129,7 +128,6 @@
     - id: WeaponDisabler
     - id: TrackingImplanter
       amount: 2
-    - id: ClothingOuterHardsuitBrigmedic
     - id: BoxSterileMask
     - id: ClothingHeadHatBeretBrigmedic
     - id: ClothingOuterCoatAMG
@@ -168,7 +166,15 @@
     - id: Defibrillator
     - id: MedkitAdvancedFilled
       # Corvax-Brigmedic-End
-    - id: ClothingBeltHolsterDSS #wl-holsters
+    # WL-delete start
+    # - id: ClothingOuterHardsuitBrigmedic
+    # WL-delete end
+    # WL-start:
+    - id: ClothingBeltHolsterDSS
+    - id: ClothingShoesBootsMagSec
+    - id: ClothingOuterHardsuitSecurityLight
+    - id: OxygenTankFilled
+    # WL-end.
 
 - type: entity
   id: LockerDetectiveFilled
@@ -192,6 +198,7 @@
     - id: FlippoEngravedLighter
     - id: FlashlightSeclite
     - id: ForensicScanner
+    - id: PhotoFilterInfo # WL-changes
     - id: LogProbeCartridge
     - id: BoxForensicPad
     - id: DrinkDetFlask
@@ -204,7 +211,11 @@
     - id: BoxTapeRecorder # DeltaV
     - id: PlushieLizardJobDetective
       prob: 0.02
+    # WL-start:
     - id: ClothingBeltHolsterDSS #wl-holsters
+    - id: ClothingOuterHardsuitSecurityLight #wl-light-hardsuit
+    - id: OxygenTankFilled #wl-light-hardsuit
+    # WL-end.
 
 - type: entity
   id: ClosetBombFilled

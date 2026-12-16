@@ -17,6 +17,12 @@
     - id: DrinkShaker
     - id: ClothingEyesHudBeer
     - id: HandLabeler
+    # WL-start:
+    - id: CigarGold
+    - id: FlippoLighter
+    - id: Ashtray
+    - id: ClothingHandsKnuckleDustersStunBarmen
+    # WL-end.
     - id: DrinkBeerBottleFull
       amount: !type:BinomialNumberSelector
         trials: 3
@@ -64,7 +70,7 @@
       - id: ReagentContainerFlour
       - id: BoxMousetrap
     - !type:AllSelector
-      rolls: 3
+      rolls: 5
       children:
       - id: FoodCondimentPacketSalt
       - id: FoodCondimentPacketPepper

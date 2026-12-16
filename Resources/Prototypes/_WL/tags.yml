@@ -162,3 +162,6 @@
 
 - type: Tag
   id: SolarTrackerUpdate
+
+- type: Tag
+  id: JumpsuitAccessories

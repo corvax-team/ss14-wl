@@ -119,9 +119,9 @@
   - type: Execution # WL-Changes
 
 - type: entity
-  id: BaseWeaponBatterySmall
-  parent: BaseWeaponBattery
   abstract: true
+  parent: BaseWeaponBatteryNoAmmoCounter
+  id: BaseWeaponBatterySmallNoAmmoCounter
   components:
   - type: Item
     size: Small
@@ -132,11 +132,18 @@
     tags:
     - Sidearm
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/taser.rsi # WL-change
     quickEquip: false
     slots:
     - Belt
     - suitStorage
+
+- type: entity
+  abstract: true
+  parent: BaseWeaponBatterySmallNoAmmoCounter
+  id: BaseWeaponBatterySmall
+  components:
+  - type: AmmoCounter
 
 - type: entity
   id: BaseWeaponPowerCellSmall
@@ -149,7 +156,7 @@
     tags:
     - Sidearm
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/taser.rsi # WL-change
     quickEquip: false
     slots:
     - Belt
@@ -213,21 +220,38 @@
     - LaserWeapon
 
 - type: entity
+  abstract: true
+  parent: BaseMinorContraband
+  id: WeaponMakeshiftLaserConstructionBase
+  components:
+  - type: Construction
+    graph: MakeshiftLaserGraph
+    containers:
+    - cell_slot
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Battery/makeshift.rsi
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+    - 0,1,0,1
+    storedOffset: 0,-4
+
+- type: entity
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, WeaponMakeshiftLaserConstructionBase, BaseWeaponPowerCell]  # Corvax-Contraband
+  id: WeaponMakeshiftLaserNoCell
+  categories: [ HideSpawnMenu ]
   name: makeshift laser pistol
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponBatterySmall, BaseMinorContraband] # Corvax-Contraband
-  id: WeaponMakeshiftLaser
+  suffix: No Cell
   description: Better pray it won't burn your hands off.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/makeshift.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-unshaded-4
       map: ["enum.GunVisualLayers.MagUnshaded"]
       shader: unshaded
-  - type: Item
-    storedOffset: 0,-4
   - type: MagazineVisuals
     magState: mag
     steps: 5
@@ -235,16 +259,47 @@
   - type: Appearance
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/makeshift.rsi
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
   - type: BatteryAmmoProvider
-    proto: RedLaser
+    proto: RedLaserMakeshift
     fireCost: 62.5
-  - type: Battery
-    maxCharge: 500
-    startingCharge: 500
+  - type: PowerCellSlot
+    fitsInCharger: false
   - type: Tag
     tags:
     - Sidearm
     - LaserWeapon
+  - type: Construction
+    node: mslaser
+
+- type: entity # for salv loot & co
+  parent: WeaponMakeshiftLaserNoCell
+  id: WeaponMakeshiftLaser
+  suffix: Medium Cell
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        startingItem: PowerCellMedium
+        locked: true
+        whitelist:
+          tags:
+          - PowerCell
+
+- type: entity
+  parent: [BaseItem, WeaponMakeshiftLaserConstructionBase]
+  id: WeaponMakeshiftLaserFrame
+  name: makeshift laser pistol frame
+  description: Only needs a bit more screwing and a doctorate in practical bluespace technology.
+  components:
+  - type: Sprite
+    state: frame
+  - type: Construction
+    node: mslaserframe
+    defaultTarget: mslaser
 
 - type: entity
   name: tesla gun
@@ -306,10 +361,10 @@
   name: pulse pistol
   parent: [BaseCorvaxContraband434DepartmentsCentralCommand, BaseWeaponBatterySmall, BaseCentcommContraband] # Corvax-Contraband
   id: WeaponPulsePistol
-  description: A state of the art energy pistol favoured as a sidearm by the NT operatives.
+  description: A state-of-the-art energy pistol favoured as a sidearm by elite Nanotrasen operatives.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_pistol.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -324,7 +379,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_pistol.rsi # WL-change
   - type: Gun
     selectedMode: SemiAuto
     availableModes:
@@ -346,12 +401,12 @@
   name: pulse carbine
   parent: [BaseCorvaxContraband434DepartmentsCentralCommand, BaseWeaponBattery, BaseGunWieldable, BaseCentcommContraband] # Corvax-Contraband
   id: WeaponPulseCarbine
-  description: A high tech energy carbine favoured by the NT-ERT operatives.
+  description: A high-tech energy carbine favoured by elite Nanotrasen operatives.
   components:
   - type: Item
     size: Large
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_carbine.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -364,7 +419,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_carbine.rsi # WL-change
   - type: Gun
     selectedMode: FullAuto
     fireRate: 3
@@ -384,14 +439,14 @@
   name: pulse rifle
   parent: [BaseCorvaxContraband434DepartmentsCentralCommand, BaseWeaponBattery, BaseGunWieldable, BaseCentcommContraband] # Corvax-Contraband
   id: WeaponPulseRifle
-  description: A weapon that is almost as infamous as its users.
+  description: A weapon almost as infamous as its users.
   components:
   - type: Item
     size: Huge
     shape:
     - 0,0,4,1
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/pulse_rifle.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_rifle.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -404,7 +459,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/pulse_rifle.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/pulse_rifle.rsi # WL-change
   - type: Gun
     fireRate: 1.5
     soundGunshot:
@@ -524,7 +579,7 @@
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse. This one has been undertuned for cadets making it mostly harmless.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/practice_disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/practice_disabler.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -534,7 +589,7 @@
   - type: Item
     storedOffset: -1,-5
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/practice_disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/practice_disabler.rsi # WL-change
     quickEquip: false
     slots:
     - Belt
@@ -550,6 +605,9 @@
     projectileSpeed: 35 # any higher and this causes issues in lag
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - type: Battery
+    maxCharge: 800
+    startingCharge: 800 # Charges in a 20W recharger at 40 seconds
   - type: BatteryAmmoProvider
     proto: BulletDisablerPractice
     fireCost: 62.5
@@ -570,7 +628,7 @@
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler.rsi # WL-change
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
@@ -578,14 +636,13 @@
         map: ["enum.GunVisualLayers.MagUnshaded"]
         shader: unshaded
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/disabler.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler.rsi # WL-change
     quickEquip: false
     slots:
       - suitStorage
       - Belt
   - type: BatteryAmmoProvider
     proto: BulletDisabler
-    fireCost: 62.5
   - type: GuideHelp
     guides:
     - Security
@@ -606,13 +663,17 @@
     tags:
       - Taser
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/disabler_smg.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler_smg.rsi # WL-change
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
       - state: mag-unshaded-0
         map: ["enum.GunVisualLayers.MagUnshaded"]
+# WL-changes start
         shader: unshaded
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Battery/disabler_smg.rsi
+# WL-changes end
   - type: Gun
     selectedMode: FullAuto
     fireRate: 4.5
@@ -622,8 +683,8 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
   - type: BatteryAmmoProvider
-    proto: BulletDisablerSmg
-    fireCost: 25
+    proto: BulletDisablerSmgSlowing
+    fireCost: 15.6 # 64 shots, 2 stamcrits, +7 miss buffer per stamcrit (256 stam damage total)
   - type: MagazineVisuals
     magState: mag
     steps: 5
@@ -644,7 +705,7 @@
     - Taser
     - Sidearm
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/taser.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/taser.rsi # WL-change
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -674,7 +735,7 @@
 
 - type: entity
   name: elite taser
-  parent: [ BaseCentcommContraband, WeaponTaser ]
+  parent: [ BaseTaskForceContraband, WeaponTaser ]
   id: WeaponTaserSuper
   suffix: ADMEME
   description: A low-capacity, energy-based stun gun used by elite security teams to disable even the toughest of targets.
@@ -727,7 +788,8 @@
   - type: StaticPrice
     price: 750
   - type: StealTarget
-    stealGroup: WeaponAntiqueLaser
+    stealGroup:
+    - WeaponAntiqueLaser
   - type: SentienceTarget # I hope this is only the captain's gun
     flavorKind: station-event-random-sentience-flavor-inanimate
     weight: 0.0002 # 5,000 times less likely than 1 regular animal
@@ -873,7 +935,7 @@
   description: A one-of-a-kind prototype energy weapon that uses various shotgun configurations. It offers the possibility of both lethal and non-lethal shots, making it a versatile weapon.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_shotgun_icon_48x.rsi # WL-change
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
@@ -886,7 +948,7 @@
     zeroVisible: false
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_shotgun.rsi # WL-change
   - type: Gun
     fireRate: 2
     soundGunshot:
@@ -903,7 +965,7 @@
       pacifismAllowedMode: true
   - type: Item
     size: Large
-    sprite: Objects/Weapons/Guns/Battery/inhands_64x.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/inhands_64x.rsi # WL-change
     heldPrefix: energy
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Battery
@@ -917,7 +979,7 @@
   description: A high powered self-charging energy pistol designed for elite security personnel. It has has three firing modes allowing for either high damage, window piercing, or non-lethal disabling.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_magnum.rsi # WL-change
     layers:
     - state: base
       map: [ "enum.GunVisualLayers.Base" ]
@@ -931,9 +993,10 @@
     zeroVisible: true
   - type: Appearance
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    sprite: _WL/Objects/Weapons/Guns/Battery/energy_magnum.rsi # WL-change
   - type: StealTarget
-    stealGroup: WeaponEnergyMagnum
+    stealGroup:
+    - WeaponEnergyMagnum
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
@@ -1006,7 +1069,7 @@
     price: 100
 
 - type: entity
-  parent: [WeaponAdvancedLaser, BaseXenoborgContraband]
+  parent: [BaseXenoborgContraband, WeaponAdvancedLaser]
   id: WeaponLaserGunXenoborg
   name: xenoborg laser gun
   components:
@@ -1021,7 +1084,7 @@
       map: [ "enum.GunVisualLayers.MagUnshaded" ]
 
 - type: entity
-  parent: [WeaponLaserCannon, BaseXenoborgContraband]
+  parent: [BaseXenoborgContraband, WeaponLaserCannon]
   id: WeaponLaserCannonXenoborg
   name: xenoborg laser cannon
   components:
@@ -1047,7 +1110,7 @@
     maxAngle: 2
 
 - type: entity
-  parent: [WeaponAdvancedLaser, BaseXenoborgContraband]
+  parent: [BaseXenoborgContraband, WeaponAdvancedLaser]
   id: WeaponBurstFireLaserXenoborg
   name: xenoborg burst fire laser
   description: An alien weapon, channelling a burst-fire laser through a prism, causing targets to burst into fire.

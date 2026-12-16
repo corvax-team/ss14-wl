@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: [ BaseShutter, StructureHealthDoorStrong ]
   id: BlastDoor
   name: blast door
@@ -62,8 +62,7 @@
   - type: WeldingSparksAnimation # Goobstation
     startingOffset: 0, 0.5
   - type: IconSmooth
-    key: walls
-    mode: NoSprite
+    key: doors
   - type: PlacementReplacement
     key: blastdoors
 

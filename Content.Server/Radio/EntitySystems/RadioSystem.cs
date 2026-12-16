@@ -4,9 +4,7 @@ using Content.Shared._WL.Languages;
 using Robust.Shared.Prototypes;
 //WL-Changes: Languages end
 using Content.Server.Administration.Logs;
-using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
-using Content.Server.Ghost;
 using Content.Server.Power.Components;
 using Content.Shared.Chat;
 using Content.Shared.Database;
@@ -31,8 +29,6 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
-    [Dependency] private IChatManager _chatManager = default!;
-    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
 
     [Dependency] private LanguagesSystem _languages = default!; //WL-Changes: Languages
@@ -51,36 +47,20 @@ public sealed partial class RadioSystem : SharedRadioSystem
     {
         if (args.Channel != null && component.Channels.Contains(args.Channel.ID))
         {
-            SendRadioMessage(uid, args.Message, args.Channel, uid);
+            SendRadioMessage(uid, args.Message, args.Channel, uid, languageContext: args.LanguageContext); // WL-Changes
             args.Channel = null; // prevent duplicate messages from other listeners.
         }
     }
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
-        if (!TryComp(uid, out ActorComponent? actor))
-            return;
-
-        var msg = args.ChatMsg;
-        if (_ghost.CanGhostWarp(actor.PlayerSession, out _))
-        {
-            msg = new MsgChatMessage
-            {
-                Message = new ChatMessage(args.ChatMsg.Message)
-                {
-                    WrappedMessage = _chatManager.PrependFollowButtonIfAppropriate(
-                        args.ChatMsg.Message.WrappedMessage,
-                        args.MessageSource,
-                        actor.PlayerSession.Channel),
-                },
-            };
-        }
-
-        _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
+        if (TryComp(uid, out ActorComponent? actor))
+            _netMan.ServerSendMessage(args.ChatMsg, actor.PlayerSession.Channel);
     }
 
     /// <inheritdoc/>
-    public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true)
+    public override void SendRadioMessage(EntityUid messageSource, string message, RadioChannelPrototype channel, EntityUid radioSource, bool escapeMarkup = true,
+        LanguageMessageContext? languageContext = null) // WL-Changes
     {
         // TODO if radios ever garble / modify messages, feedback-prevention needs to be handled better than this.
         if (!_messages.Add(message))
@@ -90,7 +70,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         RaiseLocalEvent(messageSource, evt);
 
         var name = evt.VoiceName;
-        name = FormattedMessage.EscapeText(name);
+        name = _chat.ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(messageSource)}\" color=\"{channel.Color.ToHex()}\"]" : FormattedMessage.EscapeText(name);
 
         SpeechVerbPrototype speech;
         if (evt.SpeechVerb != null && ProtoMan.Resolve(evt.SpeechVerb, out var evntProto))
@@ -108,8 +88,24 @@ public sealed partial class RadioSystem : SharedRadioSystem
         var canSend = !sendAttemptEv.Cancelled;
 
         //WL-Changes: Languages start
-        var checkLanguageEv = new RadioLanguageCheckEvent(content, radioSource);
+        if (languageContext == null)
+        {
+            if (!_languages.TryProcessLanguageMessage(messageSource, message, out var newMessage, out var language) ||
+                language is not {} languageId)
+            {
+                _messages.Remove(message);
+                return;
+            }
+
+            languageContext = new LanguageMessageContext(languageId, newMessage);
+        }
+
+        var langId = languageContext.Language;
+        content = languageContext.Message;
+
+        var checkLanguageEv = new RadioLanguageCheckEvent(content, langId);
         RaiseLocalEvent(messageSource, ref checkLanguageEv);
+
         canSend = canSend && !checkLanguageEv.Cancelled;
         content = checkLanguageEv.Message;
         //WL-Changes: Languages end
@@ -118,6 +114,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
+        var radioMessages = new Dictionary<EntityUid, string>(); // WL-Changes
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
         {
@@ -142,20 +139,30 @@ public sealed partial class RadioSystem : SharedRadioSystem
                 continue;
 
             //WL-Changes-start
+            var listener = HasComp<IntrinsicRadioReceiverComponent>(receiver) ? receiver : transform.ParentUid;
+            if (!radioMessages.TryGetValue(listener, out var listenerMessage))
+            {
+                listenerMessage = _languages.GetUnderstoodMessage(languageContext, listener);
+                if (checkLanguageEv.Passability < 1f)
+                    listenerMessage = _languages.ObfuscateMessageReadability(listenerMessage, checkLanguageEv.Passability);
+
+                radioMessages.Add(listener, listenerMessage);
+            }
             var wrappedMsg = _languages.GetRadioWrappedMessageFor(
                 content,
-                messageSource,
-                transform.ParentUid,
+                langId,
+                listener,
                 name,
                 speech,
-                channel);
+                channel,
+                listenerMessage: escapeMarkup ? FormattedMessage.EscapeText(listenerMessage) : listenerMessage);
 
             if (string.IsNullOrEmpty(wrappedMsg))
                 continue;
 
             var chatMsg = new ChatMessage(
                 ChatChannel.Radio,
-                message,
+                listenerMessage,
                 wrappedMsg,
                 NetEntity.Invalid,
                 null);
@@ -167,7 +174,6 @@ public sealed partial class RadioSystem : SharedRadioSystem
                 channel,
                 radioSource,
                 chatMsgEv);
-
 
             RaiseLocalEvent(receiver, ref ev);
             // WL-Changes-end

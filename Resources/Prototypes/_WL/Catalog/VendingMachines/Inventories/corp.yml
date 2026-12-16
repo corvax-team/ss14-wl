@@ -1,104 +1,118 @@
 - type: vendingMachineInventory
   id: CorpDrobeInventory
-  startingInventory:
-    # Neck
-    ClothingNeckTieRed: 4
-    ClothingNeckTieDet: 4
-    ClothingNeckTieGray: 4
-    ClothingNeckTieBlue: 4
-    ClothingNeckTieGreen: 4
-    ClothingNeckTieLightBlue: 4
-    ClothingNeckTieOrange: 4
-    ClothingNeckTiePink: 4
-    ClothingNeckTieRainbow: 4
-    ClothingNeckTiePurple: 4
-    ClothingNeckTieWhite: 4
-    ClothingNeckTieYellow: 4
-    ClothingNeckBtTieBlack: 4
-    ClothingNeckBtTieBlue: 4
-    ClothingNeckBtTieFriendship: 4
-    ClothingNeckBtTieGray: 4
-    ClothingNeckBtTieGreen: 4
-    ClothingNeckBtTieLightBlue: 4
-    ClothingNeckBtTieLong: 4
-    ClothingNeckBtTieOrange: 4
-    ClothingNeckBtTiePink: 4
-    ClothingNeckBtTiePurple: 4
-    ClothingNeckBtTieRed: 4
-    ClothingNeckBtTieWhite: 4
-    ClothingNeckBtTieYellow: 4
-    # Hands
-    ClothingHandsGlovesColorWhite: 3
-    ClothingHandsGlovesColorGray: 3
-    ClothingHandsGlovesColorBlack: 3
-    ClothingHandsGlovesColorRed: 3
-    ClothingHandsGlovesColorBlue: 3
-    # Head
-    ClothingHeadHatBowlerHat: 3
-    ClothingHeadHatOutlawHat: 3
-    ClothingHeadHatTophat: 3
-    ClothingHeadHatFedoraBrown: 3
-    ClothingHeadHatFedoraGrey: 3
-    # Uniform
-    ClothingUniformJumpsuitClassicBlackShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicBlackShirtBluePants: 3
-    ClothingUniformJumpsuitClassicBlackShirtDarkPants: 3
-    ClothingUniformJumpsuitClassicBlackShirtDarkgreenPants: 3
-    ClothingUniformJumpsuitClassicBlackShirtGreyPants: 3
-    ClothingUniformJumpsuitClassicBlackShirtRedPants: 3
-    ClothingUniformJumpsuitClassicBlackShirtTanPants: 3
-    ClothingUniformJumpsuitClassicBlueShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicBlueShirtDarkPants: 3
-    ClothingUniformJumpsuitClassicBlueShirtGreyPants: 3
-    ClothingUniformJumpsuitClassicBlueShirtRedPants: 3
-    ClothingUniformJumpsuitClassicGreyShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicGreyShirtBluePants: 3
-    ClothingUniformJumpsuitClassicGreyShirtDarkgreenPants: 3
-    ClothingUniformJumpsuitClassicGreyShirtDarkwhitePants: 3
-    ClothingUniformJumpsuitClassicLightblueShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicLightblueShirtDarkwhitePants: 3
-    ClothingUniformJumpsuitClassicLightblueShirtTanPants: 3
-    ClothingUniformJumpsuitClassicLightblueShirtWhitePants: 3
-    ClothingUniformJumpsuitClassicLightgreenShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicLightgreenShirtBluePants: 3
-    ClothingUniformJumpsuitClassicLightgreenShirtDarkPants: 3
-    ClothingUniformJumpsuitClassicLightgreenShirtTanPants: 3
-    ClothingUniformJumpsuitClassicRedShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicRedShirtBluePants: 3
-    ClothingUniformJumpsuitClassicRedShirtWhitePants: 3
-    ClothingUniformJumpsuitClassicTanShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicTanShirtBluePants: 3
-    ClothingUniformJumpsuitClassicTanShirtDarkPants: 3
-    ClothingUniformJumpsuitClassicTanShirtDarkgreenPants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtBlackPants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtBluePants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtDarkPants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtDarkgreenPants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtDarkwhitePants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtGreyPants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtRedPants: 3
-    ClothingUniformJumpsuitClassicWhiteShirtTanPants: 3
-    ClothingOuterBlazerClassicWhite: 3
-    ClothingOuterBlazerClassicBlue: 3
-    ClothingOuterBlazerClassicDark: 3
-    ClothingOuterBlazerClassicDarkgreen: 3
-    ClothingOuterBlazerClassicDarkwhite: 3
-    ClothingOuterBlazerClassicGrey: 3
-    ClothingOuterBlazerClassicLeatherRegular: 3
-    ClothingOuterBlazerClassicLightblue: 3
-    ClothingOuterBlazerClassicNoir: 3
-    ClothingOuterBlazerClassicRed: 3
-    ClothingOuterBlazerClassicTan: 3
-    ClothingOuterTrenchDark: 3
-    ClothingOuterTrenchLight: 3
-    ClothingOuterTrenchNoir: 3
-    # Shoes
-    ClothingShoesBootsLaceup: 3
-    # Wallets
-    Wallet: 2
-    WalletBlack: 2
-    WalletWhite: 2
-    WalletTanned: 2
-    WalletNanotrasen: 2
-  contrabandInventory:
-    ToyFigurineLawyer: 1
+  categories:
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitClassicWhiteShirtBlackPants }
+    startingInventory:
+      ClothingUniformJumpsuitClassicBlackShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicBlackShirtBluePants: 3
+      ClothingUniformJumpsuitClassicBlackShirtDarkPants: 3
+      ClothingUniformJumpsuitClassicBlackShirtDarkgreenPants: 3
+      ClothingUniformJumpsuitClassicBlackShirtGreyPants: 3
+      ClothingUniformJumpsuitClassicBlackShirtRedPants: 3
+      ClothingUniformJumpsuitClassicBlackShirtTanPants: 3
+      ClothingUniformJumpsuitClassicBlueShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicBlueShirtDarkPants: 3
+      ClothingUniformJumpsuitClassicBlueShirtGreyPants: 3
+      ClothingUniformJumpsuitClassicBlueShirtRedPants: 3
+      ClothingUniformJumpsuitClassicGreyShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicGreyShirtBluePants: 3
+      ClothingUniformJumpsuitClassicGreyShirtDarkgreenPants: 3
+      ClothingUniformJumpsuitClassicGreyShirtDarkwhitePants: 3
+      ClothingUniformJumpsuitClassicLightblueShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicLightblueShirtDarkwhitePants: 3
+      ClothingUniformJumpsuitClassicLightblueShirtTanPants: 3
+      ClothingUniformJumpsuitClassicLightblueShirtWhitePants: 3
+      ClothingUniformJumpsuitClassicLightgreenShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicLightgreenShirtBluePants: 3
+      ClothingUniformJumpsuitClassicLightgreenShirtDarkPants: 3
+      ClothingUniformJumpsuitClassicLightgreenShirtTanPants: 3
+      ClothingUniformJumpsuitClassicRedShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicRedShirtBluePants: 3
+      ClothingUniformJumpsuitClassicRedShirtWhitePants: 3
+      ClothingUniformJumpsuitClassicTanShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicTanShirtBluePants: 3
+      ClothingUniformJumpsuitClassicTanShirtDarkPants: 3
+      ClothingUniformJumpsuitClassicTanShirtDarkgreenPants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtBlackPants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtBluePants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtDarkPants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtDarkgreenPants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtDarkwhitePants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtGreyPants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtRedPants: 3
+      ClothingUniformJumpsuitClassicWhiteShirtTanPants: 3
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterBlazerClassicNoir }
+    startingInventory:
+      ClothingOuterBlazerClassicWhite: 3
+      ClothingOuterBlazerClassicBlue: 3
+      ClothingOuterBlazerClassicDark: 3
+      ClothingOuterBlazerClassicDarkgreen: 3
+      ClothingOuterBlazerClassicDarkwhite: 3
+      ClothingOuterBlazerClassicGrey: 3
+      ClothingOuterBlazerClassicLeatherRegular: 3
+      ClothingOuterBlazerClassicLightblue: 3
+      ClothingOuterBlazerClassicNoir: 3
+      ClothingOuterBlazerClassicRed: 3
+      ClothingOuterBlazerClassicTan: 3
+      ClothingOuterTrenchDark: 3
+      ClothingOuterTrenchLight: 3
+      ClothingOuterTrenchNoir: 3
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatTophat }
+    startingInventory:
+      ClothingHeadHatBowlerHat: 3
+      ClothingHeadHatOutlawHat: 3
+      ClothingHeadHatTophat: 3
+      ClothingHeadHatFedoraBrown: 3
+      ClothingHeadHatFedoraGrey: 3
+  - name: vending-machine-category-gloves
+    icon: { entity: ClothingHandsGlovesColorBlack }
+    startingInventory:
+      ClothingHandsGlovesColorWhite: 3
+      ClothingHandsGlovesColorGray: 3
+      ClothingHandsGlovesColorBlack: 3
+      ClothingHandsGlovesColorRed: 3
+      ClothingHandsGlovesColorBlue: 3
+  - name: vending-machine-category-footwear
+    icon: { entity: ClothingShoesBootsLaceup }
+    startingInventory:
+      ClothingShoesBootsLaceup: 3
+  - name: vending-machine-category-accessories
+    icon: { entity: ClothingNeckTieRed }
+    startingInventory:
+      # Neck
+      ClothingNeckTieRed: 4
+      ClothingNeckTieDet: 4
+      ClothingNeckTieGray: 4
+      ClothingNeckTieBlue: 4
+      ClothingNeckTieGreen: 4
+      ClothingNeckTieLightBlue: 4
+      ClothingNeckTieOrange: 4
+      ClothingNeckTiePink: 4
+      ClothingNeckTieRainbow: 4
+      ClothingNeckTiePurple: 4
+      ClothingNeckTieWhite: 4
+      ClothingNeckTieYellow: 4
+      ClothingNeckBtTieBlack: 4
+      ClothingNeckBtTieBlue: 4
+      ClothingNeckBtTieFriendship: 4
+      ClothingNeckBtTieGray: 4
+      ClothingNeckBtTieGreen: 4
+      ClothingNeckBtTieLightBlue: 4
+      ClothingNeckBtTieLong: 4
+      ClothingNeckBtTieOrange: 4
+      ClothingNeckBtTiePink: 4
+      ClothingNeckBtTiePurple: 4
+      ClothingNeckBtTieRed: 4
+      ClothingNeckBtTieWhite: 4
+      ClothingNeckBtTieYellow: 4
+      # Wallets
+      Wallet: 2
+      WalletBlack: 2
+      WalletWhite: 2
+      WalletTanned: 2
+      WalletNanotrasen: 2
+    contrabandInventory:
+      ToyFigurineLawyer: 1

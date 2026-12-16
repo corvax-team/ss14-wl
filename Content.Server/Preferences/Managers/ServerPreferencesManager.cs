@@ -7,6 +7,7 @@ using Content.Server.Afk;
 using Content.Corvax.Interfaces.Shared;
 using Content.Server.Database;
 using Content.Shared.Body;
+using Content.Shared.Chat.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Humanoid;
@@ -110,7 +111,9 @@ namespace Content.Server.Preferences.Managers
 
             var jobs = profile.Jobs.ToDictionary(j => new ProtoId<JobPrototype>(j.JobName), j => (JobPriority) j.Priority);
             var antags = profile.Antags.Select(a => new ProtoId<AntagPrototype>(a.AntagName));
-            var traits = profile.Traits.Select(t => new ProtoId<TraitPrototype>(t.TraitName));
+            var traits = profile.Traits.Select(t => new ProtoId<TraitPrototype>(t.TraitName)).ToHashSet();
+
+            var languageLevels = profile.Traits.Where(t => t.LanguageLevel > 0).ToDictionary(t => new ProtoId<TraitPrototype>(t.TraitName), t => t.LanguageLevel);
 
             var sex = Sex.Male;
             if (Enum.TryParse<Sex>(profile.Sex, true, out var sexVal))
@@ -139,7 +142,7 @@ namespace Content.Server.Preferences.Managers
             }
 
             var voice = profile.Voice ?? speciesPrototype.DefaultSoundsBySex[(int)sex];
-            if (!_prototypeManager.HasIndex(voice))
+            if (!_prototypeManager.HasIndex<EmoteSoundsPrototype>(voice))
                 voice = speciesPrototype.DefaultSoundsBySex[(int)sex];
 
             if (profile.OrganMarkings?.RootElement is { } element)
@@ -219,7 +222,7 @@ namespace Content.Server.Preferences.Managers
                 jobSubnames,
                 antags.ToHashSet(),
                 traits.ToHashSet(),
-                new Dictionary<ProtoId<TraitPrototype>, int>(),
+                languageLevels,
                 loadouts,
                 jobUnblockings,
                 profile.MedicalRecord, // WL-Records

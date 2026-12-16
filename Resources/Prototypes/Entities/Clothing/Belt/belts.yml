@@ -36,6 +36,13 @@
           tags:
           - CaptainSabre
   - type: Appearance
+  # WL-changes-Start
+  - type: ClothingItemMapper
+    mapLayers:
+      sheath-sabre:
+        belt:
+        - state: sheath-sabre-equipped-BELT
+  # WL-changes-End
 
 - type: entity
   parent: ClothingBeltStorageBase
@@ -269,7 +276,7 @@
     sprite: Clothing/Belt/militarywebbingmed.rsi
 
 - type: entity
-  parent: [ BaseCentcommContraband, ClothingBeltMilitaryWebbing ]
+  parent: [ BaseTaskForceContraband, ClothingBeltMilitaryWebbing ]
   id: ClothingBeltMilitaryWebbingERT
   name: ERT chest rig
   description: A set of tactical webbing worn by Emergency Response Team operatives.

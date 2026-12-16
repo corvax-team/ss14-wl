@@ -1,0 +1,29 @@
+- type: alert
+  id: Grab
+  category: Grab
+  icons:
+  - sprite: /Textures/_WL/Interface/Alerts/grab.rsi
+    state: grab0
+  - sprite: /Textures/_WL/Interface/Alerts/grab.rsi
+    state: grab1
+  - sprite: /Textures/_WL/Interface/Alerts/grab.rsi
+    state: grab2
+  clickEvent: !type:GrabAlertEvent
+  name: alerts-grab-name
+  description: alerts-grab-desc
+  minSeverity: 0
+  maxSeverity: 2
+
+- type: alert
+  id: Grabbed
+  category: Grab
+  icons:
+  - sprite: /Textures/_WL/Interface/Alerts/grabbed.rsi
+    state: grab0
+  - sprite: /Textures/_WL/Interface/Alerts/grabbed.rsi
+    state: grab1
+  clickEvent: !type:GrabbedAlertEvent
+  name: alerts-grabbed-name
+  description: alerts-grabbed-desc
+  minSeverity: 0
+  maxSeverity: 1

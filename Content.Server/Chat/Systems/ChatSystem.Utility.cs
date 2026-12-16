@@ -1,11 +1,19 @@
 using System.Linq;
+using System.Numerics; // WL-Changes
 using System.Text;
+using Content.Server._WL.Languages;
+using Content.Shared._WL.Chat.Components; // WL-Changes
+using Content.Shared._WL.Languages;
+using Content.Shared._WL.Languages.Components;
 using Content.Shared.Chat;
 using Content.Shared.Ghost.Components;
+using Content.Shared.Physics; // WL-Changes
 using Content.Shared.Players;
 using Content.Shared.Speech.Prototypes;
 using Robust.Shared.Console;
 using Robust.Shared.Network;
+using Robust.Shared.Map; // WL-Changes
+using Robust.Shared.Physics; // WL-Changes
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -62,41 +70,51 @@ public sealed partial class ChatSystem
     }
 
     // WL-Changes: Lang X Chat start
-    private void SendInVoiceRangeObfuscated(ChatChannel channel, string message, string wrappedMessage, ChatChannel obfuscatedChannel, string obfuscatedMessage, string obfuscatedWrapMessage, EntityUid source, ChatTransmitRange range, NetUserId? author = null, InGameICChatType chatType = InGameICChatType.Speak) // WL-Languages
+    private void SendInVoiceRangeObfuscated(ChatChannel channel, string message, string wrappedMessage, ChatChannel obfuscatedChannel, EntityUid source, ChatTransmitRange range, ProtoId<LanguagePrototype> langId, string senderName, LanguageMessageContext languageContext, float passability, NetUserId? author = null, InGameICChatType chatType = InGameICChatType.Speak)
     {
-        foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType)) // WL-Languages
+        var speechMessages = new Dictionary<EntityUid, string>();
+        foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType))
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
                 continue;
             var entHideChat = entRange == MessageRangeCheckResult.HideChat;
 
-            if (session.AttachedEntity is not { Valid: true } listener) // WL-Languages
+            if (session.AttachedEntity is not { Valid: true } listener)
                 continue;
 
-            //WL-Changes-Start Language
-            if (!_languages.CanUnderstand(source, listener, message))
+            var canColor = _languages.CanUnderstand(langId, listener, LanguageLevel.Low);
+
+            var language = ProtoMan.Index(langId);
+            var understood = _languages.GetUnderstoodMessage(languageContext, listener);
+            if (passability < 1f)
+                understood = _languages.ObfuscateMessageReadability(understood, passability);
+
+            if (!_languages.CanUnderstand(langId, listener))
             {
                 var listenerMessage =
-                    _languages.ObfuscateMessageFromSource(message, source, listener);
+                    understood;
+                speechMessages[listener] = listenerMessage;
 
                 var listenerWrappedMessage =
-                    _languages.IsObfusEmoting(source, message)
-                        ? _languages.GetEmoteWrappedMessage(listenerMessage, source, Name(source))
-                        : _languages.GetWrappedMessage(listenerMessage, source, Name(source), GetSpeechVerb(source, message), false);
+                    language.Emoting
+                        ? _languages.GetEmoteWrappedMessage(listenerMessage, source, senderName)
+                        : _languages.GetWrappedMessage(listenerMessage, langId, senderName, GetSpeechVerb(source, message), canColor);
 
                 _chatManager.ChatMessageToOne(obfuscatedChannel, listenerMessage, listenerWrappedMessage, source, entHideChat, session.Channel, author: author);
             }
             else
             {
-                _chatManager.ChatMessageToOne(channel, message, wrappedMessage, source, entHideChat, session.Channel, author: author);
+                speechMessages[listener] = understood;
+                var listenerWrappedMessage = _languages.GetWrappedMessage(understood, langId, senderName, GetSpeechVerb(source, message), canColor, listener);
+                _chatManager.ChatMessageToOne(channel, understood, listenerWrappedMessage, source, entHideChat, session.Channel, author: author);
             }
-            //WL-Changes-End Language
         }
 
+        RaiseLocalEvent(source, new LanguageSpeechEvent(langId, speechMessages));
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
     }
-    // WL-Changes: Lang X Chat start
+    // WL-Changes: Lang X Chat end
 
     /// <summary>
     ///     Sends a chat message to the given players in range of the source entity.
@@ -109,7 +127,9 @@ public sealed partial class ChatSystem
         NetUserId? author = null,
         InGameICChatType chatType = InGameICChatType.Speak)
     {
-        foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType)) // Wl-Changes Chat Type
+        var insulate = channel != ChatChannel.LOOC && channel != ChatChannel.Emotes;// WL-Changes
+
+        foreach (var (session, data) in GetRecipients(source, VoiceRange, chatType, insulate)) // Wl-Changes
         {
             var entRange = MessageRangeCheck(session, data, range);
             if (entRange == MessageRangeCheckResult.Disallowed)
@@ -229,7 +249,7 @@ public sealed partial class ChatSystem
     /// <summary>
     ///     Returns list of players and ranges for all players withing some range. Also returns observers with a range of -1.
     /// </summary>
-    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange, InGameICChatType chatType = InGameICChatType.Speak) // Wl-Changes Chat Type
+    private Dictionary<ICommonSession, ICChatRecipientData> GetRecipients(EntityUid source, float voiceGetRange, InGameICChatType chatType = InGameICChatType.Speak, bool insulate = true) // Wl-Changes
     {
         // TODO proper speech occlusion
 
@@ -254,8 +274,21 @@ public sealed partial class ChatSystem
             // even if they are a ghost hearer, in some situations we still need the range
             if (sourceCoords.TryDistance(EntityManager, transformEntity.Coordinates, out var distance) && distance < voiceGetRange)
             {
-                recipients.Add(player, new ICChatRecipientData(distance, observer));
-                continue;
+                if (!insulate || observer) // WL-Changes
+                {
+                    recipients.Add(player, new ICChatRecipientData(distance, observer));
+                    continue;
+                }
+
+                // WL-Changes-Start
+                var effective = GetEffectiveDistance(source, playerEntity);
+
+                if (effective < voiceGetRange)
+                {
+                    recipients.Add(player, new ICChatRecipientData(effective, observer));
+                    continue;
+                }
+                // WL-Changes-End
             }
 
             if (observer)
@@ -299,4 +332,90 @@ public sealed partial class ChatSystem
         }
         return sb.ToString();
     }
+
+    // WL-Changes-Start
+    private float GetEffectiveDistance(EntityUid source, EntityUid listener)
+    {
+        var src = _transformSystem.GetMapCoordinates(source);
+        var lst = _transformSystem.GetMapCoordinates(listener);
+
+        if (src.MapId != lst.MapId)
+            return float.PositiveInfinity;
+
+        var a = src.Position;
+        var b = lst.Position;
+        var length = (b - a).Length();
+        var direct = SegmentEffective(src.MapId, a, b, source, listener, 1f, out _, out var firstHit);
+
+        if (length < 0.01f || firstHit < 0f)
+            return direct;
+
+        var dir = (b - a) / length;
+        var normal = new Vector2(-dir.Y, dir.X);
+        var hitPoint = a + dir * firstHit;
+        var best = direct;
+
+        foreach (var sign in new[] { 1f, -1f })
+        {
+            var waypoint = hitPoint + normal * sign;
+
+            var first = SegmentEffective(src.MapId, a, waypoint, source, listener, 1f, out var mult, out _);
+            var second = SegmentEffective(src.MapId, waypoint, b, source, listener, mult, out _, out _);
+
+            best = MathF.Min(best, first + second);
+        }
+
+        return best;
+    }
+
+    private float SegmentEffective(
+        MapId mapId, Vector2 from, Vector2 to,
+        EntityUid source, EntityUid listener,
+        float startMultiplier,
+        out float endMultiplier,
+        out float firstHit)
+    {
+        firstHit = -1f;
+        endMultiplier = startMultiplier;
+
+        var delta = to - from;
+        var distance = delta.Length();
+
+        if (distance < 0.01f)
+            return distance / startMultiplier;
+
+        var ray = new CollisionRay(from, delta / distance, (int)CollisionGroup.InteractImpassable);
+        var hits = _physicsSystem.IntersectRay(mapId, ray, distance, source, false).OrderBy(h => h.Distance);
+
+        var counted = new HashSet<EntityUid>();
+        var effective = 0f;
+        var prev = 0f;
+        var multiplier = startMultiplier;
+
+        foreach (var hit in hits)
+        {
+            if (hit.HitEntity == listener || !counted.Add(hit.HitEntity))
+                continue;
+
+            if (!TryComp<SoundInsulationComponent>(hit.HitEntity, out var ins))
+                continue;
+
+            if (firstHit < 0f)
+                firstHit = hit.Distance;
+
+            effective += (hit.Distance - prev) / multiplier;
+            prev = hit.Distance;
+            multiplier *= ins.RangeMultiplier;
+
+            if (multiplier <= 0.0001f)
+            {
+                endMultiplier = 0f;
+                return float.PositiveInfinity;
+            }
+        }
+
+        endMultiplier = multiplier;
+        return effective + (distance - prev) / multiplier;
+    }
+    // WL-Changes-End
 }

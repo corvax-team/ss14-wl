@@ -1,5 +1,6 @@
 using JetBrains.Annotations;
-using Robust.Client.UserInterface;
+using Content.Shared._WL.Drawing.Components;
+using Robust.Client.UserInterface; // WL-Changes
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
 using Content.Shared.Paper;
@@ -8,7 +9,7 @@ using static Content.Shared.Paper.PaperComponent;
 namespace Content.Client.Paper.UI;
 
 [UsedImplicitly]
-public sealed class PaperBoundUserInterface : BoundUserInterface
+public sealed partial class PaperBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
     private PaperWindow? _window;
@@ -23,6 +24,11 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindow<PaperWindow>();
         _window.OnSaved += InputOnTextEntered;
+        // WL-Changes: Alt Typing Indicators Start
+        _window.Typing += OnTyping;
+        _window.SubmitPressed += OnSubmit;
+        _window.OnClose += OnSubmit;
+        // WL-Changes: Alt Typing Indicators End
 
         if (EntMan.TryGetComponent<PaperComponent>(Owner, out var paper))
         {
@@ -42,7 +48,7 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
 
     private void InputOnTextEntered(string text)
     {
-        SendMessage(new PaperInputTextMessage(text));
+        SendMessage(new PaperInputTextMessage(text, _window?.DrawingCanvas.GetStrokes() ?? new List<PaperStroke>())); // WL-Changes
 
         if (_window != null)
         {

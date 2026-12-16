@@ -3,10 +3,10 @@
   onlyGroupWhitelisted: true
   limits:
     enum.HumanoidVisualLayers.Hair:
-      limit: 1
+      limit: 2 # WL-changes
       required: false
     enum.HumanoidVisualLayers.FacialHair:
-      limit: 1
+      limit: 2 # WL-changes
       required: false
     enum.HumanoidVisualLayers.Chest:
       limit: 2
@@ -75,6 +75,8 @@
   id: MobSkeletonPerson
   name: Urist McBones
   components:
+  - type: Swimmer #WL
+    swimSpeedModifier: 0.6
   - type: Damageable
     damageModifierSet: Skeleton
   - type: Injurable
@@ -124,8 +126,9 @@
     groups:
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
+      Acidic: [ Touch ]
     reactions:
-    - reagents: [ Water, SpaceCleaner ]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
@@ -193,13 +196,6 @@
     messagePerceivedByOthers: hugging-success-generic-others
   - type: InitialSkills # WL-Skills
     randomizeAllSkills: true # WL-Skills
-  #WL-Changes: Languages start
-  - type: Languages
-    list:
-    - language: Translate
-      languageLevel: 4
-    specieLanguage: Translate
-  #WL-Changes: Languages end
 
 - type: entity
   parent: OrganBaseOrganic

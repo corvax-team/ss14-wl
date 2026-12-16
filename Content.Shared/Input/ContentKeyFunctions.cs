@@ -48,7 +48,6 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction TryPullObject = "TryPullObject";
         public static readonly BoundKeyFunction MovePulledObject = "MovePulledObject";
         public static readonly BoundKeyFunction ReleasePulledObject = "ReleasePulledObject";
-        public static readonly BoundKeyFunction MouseMiddle = "MouseMiddle";
         public static readonly BoundKeyFunction RotateObjectClockwise = "RotateObjectClockwise";
         public static readonly BoundKeyFunction RotateObjectCounterclockwise = "RotateObjectCounterclockwise";
         public static readonly BoundKeyFunction FlipObject = "FlipObject";
@@ -67,6 +66,9 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction ZoomIn = "ZoomIn";
         public static readonly BoundKeyFunction ResetZoom = "ResetZoom";
         public static readonly BoundKeyFunction CombatIndicator = "CombatIndicator"; //Corvax-Wl-indicator
+        public static readonly BoundKeyFunction ResistFunction = "ResistFunction"; // WL-Changes: Resist
+        public static readonly BoundKeyFunction PaperDrawingUndo = "PaperDrawingUndo"; // WL-Changes
+        public static readonly BoundKeyFunction PaperDrawingRedo = "PaperDrawingRedo"; // WL-Changes
 
         public static readonly BoundKeyFunction ArcadeUp = "ArcadeUp";
         public static readonly BoundKeyFunction ArcadeDown = "ArcadeDown";

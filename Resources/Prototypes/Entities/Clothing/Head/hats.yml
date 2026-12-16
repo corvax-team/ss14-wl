@@ -545,9 +545,9 @@
   description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/redwizard.rsi
+    sprite: _WL/Clothing/Head/Hats/redwizard.rsi #WL-changes: Emo Update 3
   - type: Clothing
-    sprite: Clothing/Head/Hats/redwizard.rsi
+    sprite: _WL/Clothing/Head/Hats/redwizard.rsi #WL-changes: Emo Update 3
   - type: Tag
     tags:
     - PetWearable
@@ -748,9 +748,9 @@
   description: A strange-looking violet hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/violetwizard.rsi
+    sprite: _WL/Clothing/Head/Hats/violetwizard.rsi #WL-changes: Emo Update 3
   - type: Clothing
-    sprite: Clothing/Head/Hats/violetwizard.rsi
+    sprite: _WL/Clothing/Head/Hats/violetwizard.rsi #WL-changes: Emo Update 3
   - type: Tag
     tags:
     - PetWearable
@@ -769,7 +769,8 @@
   - type: Clothing
     sprite: Clothing/Head/Hats/warden.rsi
   - type: StealTarget
-    stealGroup: ClothingHeadHatWarden
+    stealGroup:
+    - ClothingHeadHatWarden
   - type: Tag
     tags:
     - PetWearable
@@ -798,22 +799,6 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
-  id: ClothingHeadHatWizardFake
-  name: fake wizard hat
-  description: It has "WIZZARD" written across it in garish sequins. Comes with a cool beard.
-  components:
-  - type: Sprite
-    sprite: Clothing/Head/Hats/wizard_fake.rsi
-  - type: Clothing
-    sprite: Clothing/Head/Hats/wizard_fake.rsi
-  - type: HideLayerClothing
-    layers:
-      Hair: HEAD
-      HeadTop : HEAD
-      HeadSide : HEAD
-
-- type: entity
   abstract: true
   parent: [ ClothingHeadBase, BaseMagicalContraband ]
   id: ClothingHeadHatWizardBase
@@ -822,14 +807,30 @@
 
 - type: entity
   parent: ClothingHeadHatWizardBase
-  id: ClothingHeadHatWizard
-  name: wizard hat
+  id: ClothingHeadHatWizardAbyss
+  name: abyss wizard hat
+  description: A strange looking red-trimmed hat that most certainly belongs to a powerful magic-user.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/wizard_abyss.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/wizard_abyss.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHatWizardBase
+  id: ClothingHeadHatWizardBlue
+  name: blue wizard hat
   description: A strange-looking blue hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/wizardhat.rsi
+    sprite: Clothing/Head/Hats/wizard_blue.rsi
   - type: Clothing
-    sprite: Clothing/Head/Hats/wizardhat.rsi
+    sprite: Clothing/Head/Hats/wizard_blue.rsi
   - type: Tag
     tags:
     - PetWearable
@@ -837,6 +838,57 @@
     - ClothMade
     - Recyclable
     - HamsterWearable
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatWizardFake
+  name: fake wizard hat
+  description: It has "WIZZARD" written across it in garish sequins. Comes with a cool beard.
+  components:
+  #WL-changes-start: Emo Update 3
+  - type: Sprite
+    sprite: _WL/Clothing/Head/Hats/wizard_fake.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Head/Hats/wizard_fake.rsi
+
+  #- type: HideLayerClothing
+  #  layers:
+  #    Hair: HEAD
+  #    HeadTop : HEAD
+  #    HeadSide : HEAD
+  #WL-changes-end: Emo Update 3
+
+- type: entity
+  parent: ClothingHeadHatWizardBase
+  id: ClothingHeadHatWizardRed
+  name: red wizard hat
+  description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/wizard_red.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/wizard_red.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHatWizardBase
+  id: ClothingHeadHatWizardViolet
+  name: violet wizard hat
+  description: A strange-looking violet hat that most certainly belongs to a powerful magic-user.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Head/Hats/wizardhat.rsi #WL-changes: Emo Update 3
+  - type: Clothing
+    sprite: _WL/Clothing/Head/Hats/wizardhat.rsi #WL-changes: Emo Update 3
+  - type: Tag
+    tags:
+    - PetWearable
+    - ClothMade
     - WhitelistChameleon
     - FireResistant # WL-Changes
 

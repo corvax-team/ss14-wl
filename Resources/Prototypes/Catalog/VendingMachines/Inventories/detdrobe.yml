@@ -1,24 +1,39 @@
 - type: vendingMachineInventory
   id: DetDrobeInventory
-  startingInventory:
-    ClothingUniformJumpsuitClassicWhiteShirtBlackPants: 2 # WL-change: wardrobe refresh
-    ClothingUniformJumpsuitClassicWhiteShirtDarkPants: 2 # WL-change: wardrobe refresh
-    ClothingShoesColorBrown: 2
-    ClothingOuterTrenchcoatArmoredDarkDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterTrenchcoatArmoredLightDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterTrenchcoatArmoredNoirDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterTrenchcoatArmoredTanDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterTrenchcoatArmoredBlueDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterTrenchcoatArmoredKhakiDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterBlazerArmoredDarkDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterBlazerArmoredLightDetective: 1 # WL-change: wardrobe refresh
-    ClothingOuterBlazerArmoredNoirDetective: 1 # WL-change: wardrobe refresh
-    ClothingHeadHatFedoraBrown: 2
-    ClothingOuterVestDetective: 2
-    ClothingNeckTieDet: 2
-    ClothingHeadHatFedoraGrey: 2
-    ClothingHandsGlovesColorBlack: 2
-    ClothingHandsGlovesLatex: 2
-    ClothingHeadsetSecurity: 2
-  contrabandInventory:
-    ToyFigurineDetective: 1
+  categories:
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitClassicWhiteShirtBlackPants }
+    startingInventory:
+      ClothingUniformJumpsuitClassicWhiteShirtBlackPants: 2 # WL-change: wardrobe refresh
+      ClothingUniformJumpsuitClassicWhiteShirtDarkPants: 2 # WL-change: wardrobe refresh
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterTrenchcoatArmoredDarkDetective }
+    startingInventory:
+      ClothingOuterTrenchcoatArmoredDarkDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterTrenchcoatArmoredLightDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterTrenchcoatArmoredNoirDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterTrenchcoatArmoredTanDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterTrenchcoatArmoredBlueDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterTrenchcoatArmoredKhakiDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterBlazerArmoredDarkDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterBlazerArmoredLightDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterBlazerArmoredNoirDetective: 1 # WL-change: wardrobe refresh
+      ClothingOuterVestDetective: 2
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatFedoraBrown }
+    startingInventory:
+      ClothingHeadHatFedoraBrown: 2
+      ClothingHeadHatFedoraGrey: 2
+  - name: vending-machine-category-gloves
+    icon: { entity: ClothingHandsGlovesColorBlack }
+    startingInventory:
+      ClothingHandsGlovesColorBlack: 2
+      ClothingHandsGlovesLatex: 2
+  - name: vending-machine-category-accessories
+    icon: { entity: ClothingNeckTieDet }
+    startingInventory:
+      ClothingShoesColorBrown: 2
+      ClothingNeckTieDet: 2
+      ClothingHeadsetSecurity: 2
+    contrabandInventory:
+      ToyFigurineDetective: 1

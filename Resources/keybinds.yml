@@ -289,10 +289,6 @@ binds:
   type: State
   key: c
   mod1: Alt
-- function: MouseMiddle
-  type: State
-  key: MouseMiddle
-  canFocus: true
 - function: RotateObjectClockwise
   type: State
   key: R
@@ -494,7 +490,7 @@ binds:
   key: F9
 - function: OpenSandboxWindow
   type: State
-  key: B
+  key: N # WL-Changes: resist
 - function: TakeScreenshot
   type: State
   key: F2
@@ -660,3 +656,20 @@ binds:
   key: F
   mod1: Alt
   #Corvax-WL-CombatIndicator - end
+  # WL-Changes: Resist start
+- function: ResistFunction
+  type: State
+  key: B
+  # WL-Changes: Resist end
+  # WL-Changes-Start
+- function: PaperDrawingUndo
+  type: State
+  key: Z
+  mod1: Control
+  canFocus: true
+- function: PaperDrawingRedo
+  type: State
+  key: Y
+  mod1: Control
+  canFocus: true
+  # WL-Changes-End

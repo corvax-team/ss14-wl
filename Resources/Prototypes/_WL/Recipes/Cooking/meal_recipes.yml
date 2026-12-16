@@ -1,6 +1,5 @@
 - type: microwaveMealRecipe
   id: RecipeChickenTabaka
-  name: "char-grilled chicken"
   group: Meat
   result: FoodChickenTabaka
   time: 30
@@ -11,7 +10,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeCutletCischi
-  name: "cischan cutlet"
   group: Meat
   result: FoodCutletCischi
   time: 15
@@ -24,7 +22,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeOnionSliceCischi
-  name: "onion rings"
   result: FoodOnionSliceCischi
   time: 15
   group: Other
@@ -37,7 +34,6 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodPemmican
-  name: "pemmican"
   result: FoodPemmican
   time: 30
   group: Other
@@ -47,11 +43,9 @@
 
 #- type: microwaveMealRecipe
 #  id: RecipeEchpochmak
-#  name: echpochmak recipe
 #  result: FoodEchpochmak
 #  time: 5
 #  solids:
 #    FoodMeatMeatball: 1
 #    FoodDough: 1
 #    FoodOnionSlice: 1
-

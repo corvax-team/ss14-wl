@@ -3,10 +3,10 @@
   id: Cischi
   limits:
     enum.HumanoidVisualLayers.Hair:
-      limit: 1
+      limit: 2 # WL-changes
       required: false
     enum.HumanoidVisualLayers.FacialHair:
-      limit: 1
+      limit: 2 # WL-changes
       required: false
     enum.HumanoidVisualLayers.Head:
       limit: 3
@@ -86,35 +86,40 @@
 #     species: Cischi
 
   - type: Inventory
-    speciesId: reptilian
+    templateId: cischi
+#WL-Changes: delete speciesId: reptilian
 #Corvax-Vulp_Port start
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
           32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
             state: jumpsuit-female
       shoes:
         sizeMaps:
           32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
-            state: shoes
-
-    displacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
-            state: jumpsuit
-      shoes:
-        sizeMaps:
-          32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
             state: shoes
       outerClothing:
         sizeMaps:
           32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
+            state: outerclothing
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
+            state: jumpsuit
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
+            state: shoes
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
             state: outerclothing
 
 - type: entity
@@ -124,37 +129,12 @@
   - BaseSpeciesMobOrganic
   id: MobCischi
   components:
+  - type: Swimmer
+    swimSpeedModifier: 0.8
   - type: Damageable
     damageModifierSet: Cischi
   - type: CuffedMeleeWeapon
     weaponId: CuffedHumanAttack
-
-  - type: Inventory
-    templateId: cischi
-    speciesId: reptilian
-    femaleDisplacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
-            state: jumpsuit-female
-      shoes:
-        sizeMaps:
-          32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
-            state: shoes
-    displacements:
-      jumpsuit:
-        sizeMaps:
-          32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
-            state: jumpsuit
-      shoes:
-        sizeMaps:
-          32:
-            sprite: Corvax/Mobs/Species/displacement.rsi
-            state: shoes
-
   - type: Bloodstream
     bloodReferenceSolution:
         reagents:
@@ -168,18 +148,9 @@
       types:
         Bloodloss:
           -1.0
-#   - type: SolutionRegeneration
-#     solution: chemicals
-#     generated:
-#       reagents:
-#       - ReagentId: Cryoxadone
-#         Quantity: 0.1
-
   - type: Temperature
-    specificHeat: 42
-
   - type: TemperatureDamage
-    heatDamageThreshold: 295.15
+    heatDamageThreshold: 306.15 # TODO: Verify Cischi temperature balance; raised from 295.15 K to tolerate station temperatures.
     coldDamageThreshold: 233.15
     coldDamage:
       types:
@@ -187,21 +158,18 @@
     heatDamage:
       types:
         Heat: 1.5
-
   - type: ThermalRegulator
     metabolismHeat:  800
     radiatedHeat: 100
     implicitHeatRegulation: 500
     sweatHeatRegulation: 2000
     shiveringHeatRegulation: 2000
-    normalBodyTemperature: 283.15
+    normalBodyTemperature: 295.15 # TODO: Verify Cischi thermoregulation; raised from 283.15 K alongside the heat damage threshold.
     thermalRegulationTemperatureThreshold: 5
-
   - type: Barotrauma
     damage:
       types:
         Blunt: 0.3
-
   - type: Respirator
     damage:
       types:
@@ -209,33 +177,20 @@
     damageRecovery:
       types:
         Asphyxiation: -1.0
-
   - type: PointLight
     energy: 1
     radius: 2
     color: "#10ad83"
-
   - type: CischiAccent
-
   - type: ReplacementAccent
     accent: cischi
-
   - type: FootstepModifier
     footstepSoundCollection:
       collection: BareFootCischi
       params:
         variation: 0.2
         volume: -14
-
   - type: NoSlip
-
-  #WL-Changes: Languages start
-  - type: Languages
-    list:
-    - language: Translate
-      languageLevel: 4
-    specieLanguage: Translate
-  #WL-Changes: Languages end
 
 - type: entity
   parent: OrganBase
@@ -280,6 +235,14 @@
 - type: entity
   parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganCischiExternal ]
   id: OrganCischiTorso
+  components:
+  - type: VisualOrganMarkings
+    markingsDisplacement:
+      UndergarmentBottom:
+        sizeMaps:
+          32:
+            sprite: _WL/Mobs/Species/Cischi/displacement.rsi
+            state: jumpsuit
 
 - type: entity
   parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganCischiExternal ]

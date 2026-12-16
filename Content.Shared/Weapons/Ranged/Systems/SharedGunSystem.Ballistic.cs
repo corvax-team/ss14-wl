@@ -3,6 +3,7 @@ using Content.Shared.Emp;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Power;
 using Content.Shared.Stacks;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Components;
@@ -264,9 +265,6 @@ public abstract partial class SharedGunSystem
 
                 var existingEnt = ent.Comp.Entities[^1];
 
-                if (!TryComp<CartridgeAmmoComponent>(existingEnt, out var cartridge))
-                    return;
-
                 if (ent.Comp.AutoCycle) //WL - if autocycle=false don't remove spent ammo from the gun
                 {
                     ent.Comp.Entities.RemoveAt(ent.Comp.Entities.Count - 1);
@@ -274,7 +272,7 @@ public abstract partial class SharedGunSystem
                     Containers.Remove(existingEnt, ent.Comp.Container);
                     ammoEntity = existingEnt;
                 }
-                else if (cartridge.Spent)
+                else if (!TryComp<CartridgeAmmoComponent>(existingEnt, out var cartridge) || cartridge.Spent)
                     break;
                 else
                 {
@@ -287,7 +285,7 @@ public abstract partial class SharedGunSystem
             {
                 ent.Comp.UnspawnedCount--;
                 DirtyField(ent.AsNullable(), nameof(BallisticAmmoProviderComponent.UnspawnedCount));
-                ammoEntity = Spawn(ent.Comp.Proto, args.Coordinates);
+                ammoEntity = PredictedSpawnAttachedTo(ent.Comp.Proto, args.Coordinates);
                 //WL - if autocycle=false put spent ammo back in the gun
                 if (!ent.Comp.AutoCycle)
                 {
@@ -457,6 +455,9 @@ public abstract partial class SharedGunSystem
         if (!refiller.AutoRefill || IsFull(entity))
             return;
 
+        if (refiller.PowerConsumption > 0 && _battery.GetCharge(entity).Charge < refiller.PowerConsumption)
+            return;
+
         if (refiller.AmmoProto is not { } refillerAmmoProto)
         {
             // No ammo proto on the refiller, so just increment the unspawned count on the provider
@@ -479,14 +480,19 @@ public abstract partial class SharedGunSystem
         {
             // Can't use unspawned ammo, so spawn an entity and try to insert it.
             var ammoEntity = PredictedSpawnAttachedTo(refiller.AmmoProto, Transform(entity).Coordinates);
-            var insertSucceeded = TryBallisticInsert(entity, ammoEntity, null, suppressInsertionSound: true);
-            if (!insertSucceeded)
+            if (!TryBallisticInsert(entity, ammoEntity, null, suppressInsertionSound: true))
             {
-                PredictedQueueDel(ammoEntity);
+                QueueDel(ammoEntity);
                 Log.Error(
                     $"Failed to insert ammo {ammoEntity} into non-full {entity}. This is a configuration error. Is the {nameof(BallisticAmmoSelfRefillerComponent)}'s {nameof(BallisticAmmoSelfRefillerComponent.AmmoProto)} incorrect for the {nameof(BallisticAmmoProviderComponent)}'s {nameof(BallisticAmmoProviderComponent.Whitelist)}?");
+                return;
             }
         }
+
+        Audio.PlayPredicted(entity.Comp2.RechargeSound, entity, entity);
+
+        if (refiller.PowerConsumption > 0)
+            TakeCharge(entity, refiller.PowerConsumption);
     }
 }
 

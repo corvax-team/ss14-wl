@@ -72,6 +72,8 @@
   id: MobDiona
   name: Urist McPlants
   components:
+  - type: Swimmer #WL
+    swimSpeedModifier: 0.8
   - type: Respirator
     damage:
       types:
@@ -109,7 +111,7 @@
       Extinguish: [ Touch ]
       Acidic: [Touch, Ingestion]
     reactions:
-    - reagents: [Water, SpaceCleaner]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [Touch]
       effects:
       - !type:WashCreamPie
@@ -170,13 +172,6 @@
     allowedStates:
     - Dead
   - type: Rootable
-  #WL-Changes: Languages start
-  - type: Languages
-    list:
-    - language: Translate
-      languageLevel: 4
-    specieLanguage: Translate
-  #WL-Changes: Languages end
 
 - type: entity
   parent: OrganBaseOrganic
@@ -270,6 +265,9 @@
     data:
       sprite: Mobs/Customization/eyes.rsi
       state: diona
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Diona/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseLungs, OrganDionaInternal, OrganDionaMetabolizer ]

@@ -1,10 +1,11 @@
 using System.Linq;
+using Content.Server._WL.Languages; // WL-Changes
 using Content.Shared.Chat;
-using Content.Server.Chat.Systems; // Wl-Changes Chat Type
 using Content.Shared.Database;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Radio;
 using Content.Shared._WL.Languages;
+using Content.Shared._WL.Languages.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -50,22 +51,21 @@ public sealed partial class ChatSystem
                 speech = proto;
         }
 
-        name = FormattedMessage.EscapeText(name);
+        var messageName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
         // WL-Change: Lang X Chat Start
-        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange, chatType))
-        {
-            EntityUid listener;
+        if (!_languages.TryProcessLanguageMessage(source, message, out var newMessage, out var langId))
+            return;
 
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
-                continue;
-            listener = session.AttachedEntity.Value;
+        if (langId is not {} language)
+            return;
 
-            _languages.ObfuscateMessageFromSource(message, source, listener);
-        }
+        message = newMessage;
 
-        var pressureCheckEv = new PressureLanguageCheckEvent(message, source);
+        var languageContext = new LanguageMessageContext(language, message);
+        var pressureCheckEv = new PressureLanguageCheckEvent(language, message);
         RaiseLocalEvent(source, ref pressureCheckEv);
+
         if (pressureCheckEv.Cancelled)
             return;
         else if (pressureCheckEv.ForceWhisper)
@@ -73,25 +73,27 @@ public sealed partial class ChatSystem
             SendEntityWhisper(source, originalMessage, range, null, nameOverride, chatType: InGameICChatType.Whisper); // Wl-Changes Chat Type
             return;
         }
+
         message = pressureCheckEv.Message;
 
-        var wrappedMessage = _languages.GetWrappedMessage(message, source, name, speech);
+        var wrappedMessage = _languages.GetWrappedMessage(message, language, messageName, speech);
+
         if (wrappedMessage.Length == 0)
             return;
-        var obfuscatedMessage = _languages.ObfuscateMessageFromSource(message, source);
 
-        var isEmoting = _languages.IsObfusEmoting(source, message);
+        var obfuscatedMessage = _languages.ObfuscateMessageForLevel(message, language, LanguageLevel.Full);
 
-        var obfusWrappedMessage = isEmoting ? _languages.GetEmoteWrappedMessage(obfuscatedMessage, source, name)
-            : _languages.GetWrappedMessage(obfuscatedMessage, source, name, speech, false);
+        if (!ProtoMan.TryIndex(language, out var langProto))
+            return;
 
-        var obfuscationChannel = isEmoting ? ChatChannel.Emotes
+        var obfuscationChannel = langProto.Emoting ? ChatChannel.Emotes
             : ChatChannel.Local;
 
-        SendInVoiceRangeObfuscated(ChatChannel.Local, message, wrappedMessage, obfuscationChannel, obfuscatedMessage, obfusWrappedMessage, source, range, chatType: chatType); // Wl-Changes Chat Type
+        SendInVoiceRangeObfuscated(ChatChannel.Local, message, wrappedMessage, obfuscationChannel, source, range, language, messageName, languageContext, pressureCheckEv.Passability, chatType: chatType); // Wl-Changes Chat Type
         // WL-Change: Lang X Chat End
 
-        var ev = new EntitySpokeEvent(source, message, originalMessage, null, null, /*WL-Changes: Languages*/obfuscatedMessage, null/*WL-Changes: Languages*/);
+        var ev = new EntitySpokeEvent(source, message, originalMessage, null, null, /*WL-Changes: Languages*/obfuscatedMessage, null, language/*WL-Changes: Languages*/);
+        ev.LanguageContext = languageContext; // WL-Changes
         RaiseLocalEvent(source, ev, true);
 
         // To avoid logging any messages sent by entities that are not players, like vendors, cloning, etc.
@@ -136,8 +138,6 @@ public sealed partial class ChatSystem
         if (message.Length == 0)
             return;
 
-        var obfuscatedMessage = ObfuscateMessageReadability(message, 0.2f);
-
         // get the entity's name by visual identity (if no override provided).
         string nameIdentity = FormattedMessage.EscapeText(nameOverride ?? Identity.Name(source, EntityManager));
         // get the entity's name by voice (if no override provided).
@@ -152,34 +152,35 @@ public sealed partial class ChatSystem
             RaiseLocalEvent(source, nameEv);
             name = nameEv.VoiceName;
         }
-        name = FormattedMessage.EscapeText(name);
+        name = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" entitynamecolor=\"true\"]" : FormattedMessage.EscapeText(name);
 
-                //WL-Changes: Languages start
-        var wrappedMessage = _languages.GetWhisperWrappedMessage(message, source, nameIdentity);
+        //WL-Changes: Languages start
+        if (!_languages.TryProcessLanguageMessage(source, message, out var newMessage, out var language))
+            return;
+
+        if (language is not {} langId ||
+                !ProtoMan.TryIndex(langId, out var langProto))
+            return;
+
+        var languageContext = new LanguageMessageContext(langId, newMessage);
+        var pressureCheckEv = new PressureLanguageCheckEvent(langId, newMessage) { IgnorePressure = true };
+        RaiseLocalEvent(source, ref pressureCheckEv);
+
+        if (pressureCheckEv.Cancelled)
+            return;
+
+        message = pressureCheckEv.Message;
+        var obfuscatedMessage = ObfuscateMessageReadability(message, 0.2f);
+
+        var wrappedMessage = _languages.GetWhisperWrappedMessage(message, langId, nameIdentity);
         if (wrappedMessage.Length == 0)
             return;
 
-        var wrappedObfuscatedMessage = _languages.GetWhisperWrappedMessage(obfuscatedMessage, source, nameIdentity, false);
-
-        var wrappedUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
-            ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
-
-        var langObfuscatedMessage = _languages.ObfuscateMessageFromSource(message, source);
-
-        string obfusWrappedMessage;
-
-        if (_languages.IsObfusEmoting(source, message))
-            obfusWrappedMessage = _languages.GetEmoteWrappedMessage(langObfuscatedMessage, source, nameIdentity);
-        else
-            obfusWrappedMessage = _languages.GetWhisperWrappedMessage(langObfuscatedMessage, source, nameIdentity, false);
-
-        var fullObfuscatedMessage = ObfuscateMessageReadability(langObfuscatedMessage, 0.2f);
-        var wrappedFullObfuscatedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message",
-            ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(fullObfuscatedMessage)));
-        var obfusUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
-            ("message", FormattedMessage.EscapeText(fullObfuscatedMessage)));
+        var selfLangMessage = _languages.ObfuscateMessageForLevel(message, langId, LanguageLevel.Full);
+        var selfFullObfuscatedMessage = ObfuscateMessageReadability(selfLangMessage, 0.2f);
         //WL-Changes: Languages end
 
+        var speechMessages = new Dictionary<EntityUid, string>(); // WL-Changes
         foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange, chatType)) // Wl-Changes Chat Type
         {
             EntityUid listener;
@@ -189,29 +190,55 @@ public sealed partial class ChatSystem
             listener = session.AttachedEntity.Value;
 
             //WL-Changes: Languages start
-            var afterMessage = message;
-            var afterObfusMessage = obfuscatedMessage;
-            var afterWrappedMessage = wrappedMessage;
-            var afterWrappedObfuscatedMessage = wrappedObfuscatedMessage;
-            var afterUnknownMessage = wrappedUnknownMessage;
-            if (!_languages.CanUnderstand(source, listener, message))
+            var afterMessage = _languages.GetUnderstoodMessage(languageContext, listener);
+            if (pressureCheckEv.Passability < 1f)
+                afterMessage = _languages.ObfuscateMessageReadability(afterMessage, pressureCheckEv.Passability);
+
+            var afterObfusMessage = ObfuscateMessageReadability(afterMessage, 0.2f);
+            var afterWrappedMessage = _languages.GetWhisperWrappedMessage(afterMessage, langId, nameIdentity);
+            var afterWrappedObfuscatedMessage = _languages.GetWhisperWrappedMessage(afterObfusMessage, langId, nameIdentity, false);
+            var afterUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
+                ("message", FormattedMessage.EscapeText(afterObfusMessage)));
+            if (!_languages.CanUnderstand(langId, listener))
             {
-                afterMessage = langObfuscatedMessage;
-                afterObfusMessage = fullObfuscatedMessage;
-                afterWrappedMessage = obfusWrappedMessage;
-                afterWrappedObfuscatedMessage = wrappedFullObfuscatedMessage;
-                afterUnknownMessage = obfusUnknownMessage;
-                if (_languages.IsObfusEmoting(source, message))
+                var listenerLangMessage = afterMessage;
+
+                if (string.IsNullOrWhiteSpace(listenerLangMessage))
+                    continue;
+
+                var listenerFullObfuscatedMessage = afterObfusMessage;
+
+                afterMessage = listenerLangMessage;
+                afterObfusMessage = listenerFullObfuscatedMessage;
+
+                if (langProto.Emoting)
                 {
+                    afterWrappedMessage = _languages.GetEmoteWrappedMessage(listenerLangMessage, source, nameIdentity);
+                    if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
+                        continue;
+
+                    speechMessages[listener] = afterMessage;
                     _chatManager.ChatMessageToOne(ChatChannel.Emotes, afterMessage, afterWrappedMessage, source, false, session.Channel);
                     continue;
                 }
+
+                var listenerColor = _languages.GetColor(langProto, false);
+
+                afterWrappedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message-lang", ("entityName", name), ("message", FormattedMessage.EscapeText(listenerLangMessage)), ("langColor", listenerColor));
+                afterWrappedObfuscatedMessage = Loc.GetString("chat-manager-entity-whisper-wrap-message", ("entityName", nameIdentity), ("message", FormattedMessage.EscapeText(listenerFullObfuscatedMessage)));
+                afterUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message", ("message", FormattedMessage.EscapeText(listenerFullObfuscatedMessage)));
             }
             //WL-Changes: Languages end
 
 
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
+
+            // WL-Changes-start
+            speechMessages[listener] = data.Range <= WhisperClearRange || data.Observer
+                ? afterMessage
+                : afterObfusMessage;
+            // WL-Changes-end
 
             if (data.Range <= WhisperClearRange || data.Observer)
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, /*WL-Changes: Languages*/afterMessage, afterWrappedMessage/*WL-Changes: Languages*/, source, false, session.Channel);
@@ -224,9 +251,11 @@ public sealed partial class ChatSystem
 
         }
 
+        RaiseLocalEvent(source, new LanguageSpeechEvent(langId, speechMessages, whisper: true)); // WL-Changes
         _replay.RecordServerMessage(new ChatMessage(ChatChannel.Whisper, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
 
-        var ev = new EntitySpokeEvent(source, message, originalMessage, channel, obfuscatedMessage, /*WL-Changes: Languages*/fullObfuscatedMessage, langObfuscatedMessage/*WL-Changes: Languages*/);
+        var ev = new EntitySpokeEvent(source, message, originalMessage, channel, obfuscatedMessage, selfFullObfuscatedMessage, selfLangMessage, langId);
+        ev.LanguageContext = languageContext; // WL-Changes
         RaiseLocalEvent(source, ev, true);
         if (!hideLog)
             if (originalMessage == message)
@@ -288,7 +317,7 @@ public sealed partial class ChatSystem
     private void SendLOOC(EntityUid source, ICommonSession player, string message, bool hideChat)
     {
         var name = FormattedMessage.EscapeText(Identity.Name(source, EntityManager));
-
+        name = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(name)}\" entity=\"{GetNetEntity(source)}\" color=\"{ChatChannel.LOOC.TextColor().ToHex()}\"]": FormattedMessage.EscapeText(name);
         if (_adminManager.IsAdmin(player))
         {
             if (!_adminLoocEnabled) return;
@@ -313,18 +342,19 @@ public sealed partial class ChatSystem
             return;
 
         var clients = GetDeadChatClients();
-        var playerName = Name(source);
         string wrappedMessage;
         if (_adminManager.IsAdmin(player))
         {
+            var userName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(player.Channel.UserName)}\" entity=\"{GetNetEntity(source)}\" color=\"{ChatChannel.Dead.TextColor().ToHex()}\"]" : FormattedMessage.EscapeText(player.Channel.UserName);
             wrappedMessage = Loc.GetString("chat-manager-send-admin-dead-chat-wrap-message",
                 ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
-                ("userName", player.Channel.UserName),
+                ("userName", (userName)),
                 ("message", FormattedMessage.EscapeText(message)));
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Admin dead chat from {source}: {message}");
         }
         else
         {
+            var playerName = ChatNameLinks ? $"[textlink=\"{FormattedMessage.EscapeStringParameter(Name(source))}\" entity=\"{GetNetEntity(source)}\" color=\"{ChatChannel.Dead.TextColor().ToHex()}\"]" : FormattedMessage.EscapeText(Name(source));
             wrappedMessage = Loc.GetString("chat-manager-send-dead-chat-wrap-message",
                 ("deadChannelName", Loc.GetString("chat-manager-dead-channel-name")),
                 ("playerName", (playerName)),

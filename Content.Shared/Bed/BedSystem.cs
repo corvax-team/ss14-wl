@@ -31,30 +31,16 @@ public sealed partial class BedSystem : EntitySystem
     [Dependency] private SleepingSystem _sleepingSystem = default!;
     [Dependency] private StandingStateSystem _standing = default!; // WL-Changes: fix: lying down after sleep on bed
 
-    [Dependency] private EntityQuery<SleepingComponent> _sleepingQuery = default!;
+    [Dependency] private EntityQuery<SleepingComponent> _sleepingQuery;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HealOnBuckleComponent, MapInitEvent>(OnHealMapInit);
-        SubscribeLocalEvent<HealOnBuckleComponent, StrappedEvent>(OnStrapped);
-        SubscribeLocalEvent<HealOnBuckleComponent, UnstrappedEvent>(OnUnstrapped);
-        SubscribeLocalEvent<HealOnBuckleComponent, UnstrapAttemptEvent>(OnUnstrapAttempt); // WL-Changes: fix: lying down after sleep on bed
-
-        SubscribeLocalEvent<StasisBedComponent, StrappedEvent>(OnStasisStrapped);
-        SubscribeLocalEvent<StasisBedComponent, UnstrappedEvent>(OnStasisUnstrapped);
-        SubscribeLocalEvent<StasisBedComponent, GotEmaggedEvent>(OnStasisEmagged);
-        SubscribeLocalEvent<StasisBedComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<StasisBedBuckledComponent, GetMetabolicMultiplierEvent>(OnStasisGetMetabolicMultiplier);
-    }
-
+    [SubscribeLocalEvent]
     private void OnHealMapInit(Entity<HealOnBuckleComponent> ent, ref MapInitEvent args)
     {
         _actConts.EnsureAction(ent.Owner, ref ent.Comp.SleepAction, SleepingSystem.SleepActionId);
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnStrapped(Entity<HealOnBuckleComponent> bed, ref StrappedEvent args)
     {
         EnsureComp<HealOnBuckleHealingComponent>(bed);
@@ -66,6 +52,7 @@ public sealed partial class BedSystem : EntitySystem
         DebugTools.AssertEqual(args.Strap.Comp.BuckledEntities.Count, 1);
     }
 
+    [SubscribeLocalEvent]
     private void OnUnstrapped(Entity<HealOnBuckleComponent> bed, ref UnstrappedEvent args)
     {
         // If the entity being unbuckled is terminating, we shouldn't try to act upon it, as some components may be gone
@@ -89,24 +76,28 @@ public sealed partial class BedSystem : EntitySystem
     }
 
     // WL-Changes-start: fix: lying down after sleep on bed
+    [SubscribeLocalEvent]
     private void OnUnstrapAttempt(Entity<HealOnBuckleComponent> ent, ref UnstrapAttemptEvent args)
     {
         ent.Comp.User = args.User;
     }
     // WL-Changes-end
 
+    [SubscribeLocalEvent]
     private void OnStasisStrapped(Entity<StasisBedComponent> ent, ref StrappedEvent args)
     {
         EnsureComp<StasisBedBuckledComponent>(args.Buckle);
         _metabolizer.UpdateMetabolicMultiplier(args.Buckle);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisUnstrapped(Entity<StasisBedComponent> ent, ref UnstrappedEvent args)
     {
-        RemComp<StasisBedBuckledComponent>(ent);
+        RemComp<StasisBedBuckledComponent>(args.Buckle);
         _metabolizer.UpdateMetabolicMultiplier(args.Buckle);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisEmagged(Entity<StasisBedComponent> ent, ref GotEmaggedEvent args)
     {
         if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
@@ -122,11 +113,13 @@ public sealed partial class BedSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<StasisBedComponent> ent, ref PowerChangedEvent args)
     {
         UpdateMetabolisms(ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisGetMetabolicMultiplier(Entity<StasisBedBuckledComponent> ent, ref GetMetabolicMultiplierEvent args)
     {
         if (!TryComp<BuckleComponent>(ent, out var buckle) || buckle.BuckledTo is not { } buckledTo)
@@ -138,7 +131,7 @@ public sealed partial class BedSystem : EntitySystem
         if (!_powerReceiver.IsPowered(buckledTo))
             return;
 
-        args.Multiplier *= stasis.Multiplier;
+        args.Multiply(stasis.Multiplier);
     }
 
     private void UpdateMetabolisms(Entity<StrapComponent?> ent)
