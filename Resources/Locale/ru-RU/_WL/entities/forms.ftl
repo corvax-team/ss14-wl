@@ -55,3 +55,6 @@ ent-ClothingOuterCoatLegalDepartmentTrench = тренч юридического
 
 ent-ClothingOuterCoatLegalDepartmentTrenchOpened = { ent-ClothingOuterCoatLegalDepartmentTrench }
     .desc = { ent-ClothingOuterCoatLegalDepartmentTrench.desc }
+
+ent-ClothingHeadsetTacticMinerDrabb = шумоподавляющие наушники
+    .desc = Слегка модифицированные наушники. На корпусе имеются некоторые "кустарные" модификации а так же запайки и алюминиевое покрытие по краям корпуса. Справа имеются три порта под ключи шифрования.
