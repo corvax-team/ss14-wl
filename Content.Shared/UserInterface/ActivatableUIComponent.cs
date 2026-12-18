@@ -4,13 +4,13 @@ using Robust.Shared.GameStates;
 namespace Content.Shared.UserInterface;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(ActivatableUISystem))]
+// [Access(typeof(ActivatableUISystem))] WL-Changes: Research need access to this
 public sealed partial class ActivatableUIComponent : Component
 {
     /// <summary>
     /// The UiKey on which the UI will be shown.
     /// </summary>
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField] // WL-Changes: Research AutoNetworkedField
     public Enum Key;
 
     /// <summary>

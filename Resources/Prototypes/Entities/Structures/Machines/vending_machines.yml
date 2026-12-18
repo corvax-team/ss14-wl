@@ -117,6 +117,13 @@
   - type: Input
     context: "human"
   - type: Examiner
+# WL-Changes: BS start
+  - type: SimpleSource
+    id: Vending
+    points:
+      points:
+        Mech: 200
+# WL-Changes: BS end
 
 - type: entity
   id: VendingMachine
