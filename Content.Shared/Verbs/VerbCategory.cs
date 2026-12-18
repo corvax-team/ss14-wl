@@ -93,7 +93,11 @@ namespace Content.Shared.Verbs
             new("verb-categories-select-target", "/Textures/Interface/VerbIcons/group.svg.192dpi.png");
 
         // WL-Changes: Birdscience start
-        public static readonly VerbCategory Programs = new("verb-categories-programs", "/Textures/Interface/VerbIcons/settings.svg.192dpi.png");
+        public static readonly VerbCategory Programs =
+            new("verb-categories-programs", "/Textures/Interface/VerbIcons/settings.svg.192dpi.png");
+
+        public static readonly VerbCategory Extract =
+            new("verb-categories-extract", "/Textures/Interface/VerbIcons/screwdriver.png");
         // WL-Changes: Birdscience end
     }
 }

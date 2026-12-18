@@ -99,7 +99,7 @@ public sealed partial class TechnologyTreeControl : LayoutContainer
         // handle.DrawRect(box, Color.White);
 
         if (_rootResearch is not null)
-            RecursyDrawPoints(handle, _rootResearch.Value, 0f, MathHelper.TwoPi, 0, 1, offsetVec);
+            RecursyDrawPoints(handle, _rootResearch.Value, 0f, MathF.PI*2, 0, 1, offsetVec);
 
         if (_hoveredResearch is { } hovered)
         {
@@ -247,7 +247,7 @@ public sealed partial class TechnologyTreeControl : LayoutContainer
         return new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * radius;
     }
 
-    private void DrawCircle(DrawingHandleScreen handle, Vector2 position, float radius, Color color, float start = 0f, float end = MathHelper.TwoPi, bool filled = true)
+    private void DrawCircle(DrawingHandleScreen handle, Vector2 position, float radius, Color color, float start = 0f, float end = MathF.PI*2, bool filled = true)
     {
         const int segments = 256;
         var buffer = new Span<Vector2>(new Vector2[segments + 1]);

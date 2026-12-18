@@ -164,7 +164,9 @@
     color: "#b211b2"
   - type: LitOnPowered
   - type: ResearchClientNew
-  - type: ComputeServer
+  - type: ModulesContainer
+    extractTool: Screwing
+    canActivate: true
   - type: ApcPowerReceiver
     powerLoad: 200
   - type: ExtensionCableReceiver
@@ -204,24 +206,12 @@
     interfaces:
       enum.ResearchClientUiKey.Key:
         type: ResearchClientBoundUserInterface
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
         ents: []
   - type: ActivatableUI
     key: enum.ResearchClientUiKey.Key
-  - type: Storage
-    grid:
-      - 0,0,2,1
-    whitelist:
-      components:
-        - ComputeBoard
-    storageOpenSound: /Audio/Machines/screwdriveropen.ogg
-    storageCloseSound: /Audio/Machines/screwdriverclose.ogg
-    storageInsertSound: /Audio/Items/crowbar.ogg
-    storageRemoveSound: /Audio/Items/crowbar.ogg
   - type: Sprite
     sprite: Structures/Machines/server.rsi
     snapCardinals: true

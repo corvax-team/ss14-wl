@@ -123,8 +123,9 @@
   name: check check
   suffix: Machine Board
   components:
-    - type: ComputeBoard
+    - type: ResearchModule
       name: Сасать америка
+      status: Disabled
     - type: MachineBoard
       prototype: ImpCoffeeMachineEmpty
       stackRequirements:

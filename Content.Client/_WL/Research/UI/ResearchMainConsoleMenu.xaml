@@ -61,7 +61,7 @@
                                                   SizeFlagsStretchRatio="2"
                                                   Margin="0 2 10 2" />
                                 </BoxContainer>
-                                <customControls:VSeparator/>
+                                <controls:Separator/>
                                 <BoxContainer Orientation="Vertical"
                                               HorizontalExpand="True"
                                               VerticalExpand="True"
