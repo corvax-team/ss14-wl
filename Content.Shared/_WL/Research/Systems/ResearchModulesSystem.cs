@@ -42,18 +42,22 @@ public sealed partial class ResearchModulesSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnInserted(Entity<ModulesContainerComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    private void OnInserted(Entity<ModulesContainerComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (args.Container.ID != ModulesContainerComponent.ContainerName ||
                 !TryComp<ResearchModuleComponent>(args.Entity, out var moduleComp))
             return;
 
         EntityManager.AddComponents(ent, moduleComp.Components);
+
+        var ev = new ModuleInsertedEvent(args.Entity);
+        RaiseLocalEvent(ent, ref ev);
+
         Dirty(ent);
     }
 
     [SubscribeLocalEvent]
-    private void OnRemoved(Entity<ModulesContainerComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    private void OnRemoved(Entity<ModulesContainerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ModulesContainerComponent.ContainerName ||
                 !TryComp<ResearchModuleComponent>(args.Entity, out var moduleComp))
@@ -63,6 +67,10 @@ public sealed partial class ResearchModulesSystem : EntitySystem
             DisableModule(ent, ent.Comp);
 
         EntityManager.RemoveComponents(ent, moduleComp.Components);
+
+        var ev = new ModuleRemovedEvent(args.Entity);
+        RaiseLocalEvent(ent, ref ev);
+
         Dirty(ent);
     }
 
@@ -147,7 +155,7 @@ public sealed partial class ResearchModulesSystem : EntitySystem
                                 ent,
                                 ent.Comp.ExtractDelay,
                                 tool.Value.Comp.Qualities,
-                                new TryExtractModuleEvent(module)
+                                new TryExtractModuleEvent(GetNetEntity(module))
                             );
                     },
                     Text = moduleName,
@@ -279,12 +287,14 @@ public sealed partial class ResearchModulesSystem : EntitySystem
         if (args.Cancelled)
             return;
 
+        var module = GetEntity(args.Module);
+
         if (!TryAccessModules(ent, args.User, ent.Comp))
             return;
 
-        TryExtractModule(ent, args.Module, args.User, ent.Comp);
+        TryExtractModule(ent, module, args.User, ent.Comp);
 
-        _hands.PickupOrDrop(args.User, args.Module, dropNear: true);
+        _hands.PickupOrDrop(args.User, module, dropNear: true);
 
         _popup.PopupEntity(Loc.GetString("module-container-extracted"), ent, args.User);
     }

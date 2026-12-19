@@ -9,8 +9,8 @@ using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared._WL.Research.Components;
 
@@ -64,12 +64,19 @@ public enum ColdStartState
     Invalid = 3
 }
 
+[Serializable, NetSerializable]
 public sealed partial class TryExtractModuleEvent : SimpleDoAfterEvent
 {
-    public EntityUid Module;
+    public NetEntity Module;
 
-    public TryExtractModuleEvent(EntityUid module)
+    public TryExtractModuleEvent(NetEntity module)
     {
         Module = module;
     }
 }
+
+[ByRefEvent]
+public record struct ModuleInsertedEvent(EntityUid Module);
+
+[ByRefEvent]
+public record struct ModuleRemovedEvent(EntityUid Module);

@@ -17,5 +17,5 @@ module-container-successfully-installed = Вы успешно устанавли
 module-container-slots-already-full = Не хватает места для ещё одного ключа.
 module-container-extracted = Вы извлекаете модуль.
 module-container-no-keys = В этом устройстве нет ключей шифрования!
-module-container-are-locked = Ячейка ключей шифрования заблокирована.
+module-container-are-locked = Отсек модулей заблокирован.
 module-container-panel-locked = Сначала откройте техническую панель.
