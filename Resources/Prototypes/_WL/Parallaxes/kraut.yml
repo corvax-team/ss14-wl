@@ -60,15 +60,23 @@
       worldHomePosition: "0, 0"
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/XenoParallaxNeb.png"
-      slowness: 0.9
-      scale: "2, 2"
-    - texture:
-        !type:ImageParallaxTextureSource
         path: "/Textures/_WL/Parallaxes/asteroidsnew.png"
       slowness: 0.875
       scale: "1, 1"
       worldHomePosition: "0, 0"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_WL/Parallaxes/clouds.png"
+      slowness: 0.98
+      scale: "1, 1"
+      scrolling: "0.05, 0.05"
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_WL/Parallaxes/cloudssec.png"
+      slowness: 0.9
+      scale: "1, 1"
+      worldHomePosition: "0, 0"
+      scrolling: "-0.1, 0.1"
   layersLQ:
     - texture:
         !type:GeneratedParallaxTextureSource
