@@ -10,3 +10,7 @@
   license: "CC-BY-NC-SA-3.0"
   copyright: "Repainted by mofkkol1(github). Original(land.png) generated from https://cpetry.github.io/TextureGenerator-Online/"
   source: "https://github.com/corvax-team/ss14-wl/blob/246bb1af58d8c6d26a8dd581977e4a217920f768/Resources/Textures/_WL/Parallaxes/redland.png"
+- files: ["AlphaNew.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Repainted by osirisik(ds)"
+  source: "https://github.com/corvax-team/ss14-wl/blob/246bb1af58d8c6d26a8dd581977e4a217920f768/Resources/Textures/_WL/Parallaxes/AlphaNew.png"
