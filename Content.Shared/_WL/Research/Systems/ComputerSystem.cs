@@ -34,8 +34,6 @@ public sealed partial class SharedComputerSystem : EntitySystem
         {
             InitProgram(ent, programId, ent.Comp);
         }
-
-        OpenProgram(ent, ent.Comp.MenuProgram, ent.Comp);
     }
 
     private void InitProgram(EntityUid uid, ProtoId<ProgramPrototype> programId, UniversalComputerComponent? computer = null)
@@ -83,7 +81,7 @@ public sealed partial class SharedComputerSystem : EntitySystem
         if (!ProtoMan.TryIndex<ProgramPrototype>(args.Program, out var program))
             return;
 
-        OpenProgram(ent, program, ent.Comp);
+        OpenProgram(ent, program, ent.Comp, args.Actor);
     }
 
     /*
@@ -109,25 +107,19 @@ public sealed partial class SharedComputerSystem : EntitySystem
         if (!Resolve(uid, ref computer) || HasComp<EmpDisabledComponent>(uid))
             return;
 
-        var prevProgram = ProtoMan.Index(computer.CurrentProgram);
+        // var prevProgram = ProtoMan.Index(computer.CurrentProgram);
 
         var program = ProtoMan.Index(programId);
-
-        if (TryComp<ActivatableUIComponent>(uid, out var activatable))
-        {
-            activatable.Key = program.UIKey;
-            Dirty(uid, activatable);
-        }
 
         if (TryComp<UniversalComputerVisualsComponent>(uid, out var _))
             _appearance.SetData(uid, UniversalComputerVisuals.ProgramPrototype, programId);
 
-        computer.CurrentProgram = programId;
+        // computer.CurrentProgram = programId;
         computer.InMenu = computer.MenuProgram == programId;
 
         UpdateComputerInterface(uid, computer);
 
-        _ui.CloseUi(uid, prevProgram.UIKey);
+        // _ui.CloseUi(uid, prevProgram.UIKey);
         _ui.OpenUi(uid, program.UIKey, actor, true);
 
         Dirty(uid, computer);
