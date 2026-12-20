@@ -31,7 +31,7 @@
         path: "/Textures/_WL/Parallaxes/AlphaNew.png"
       slowness: 0.95
       scale: "1, 1"
-      worldHomePosition: "-900, 0"
+      worldHomePosition: "0, 0"
       tiled: false
   layersLQ:
     - texture:
