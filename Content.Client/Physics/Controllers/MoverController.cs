@@ -22,6 +22,7 @@ public sealed partial class MoverController : SharedMoverController
     public override void Initialize()
     {
         base.Initialize();
+        Subs.CVar(_cfg, CCVars.InvertWalk, OnInvertWalkChanged); // WL
         SubscribeLocalEvent<RelayInputMoverComponent, LocalPlayerAttachedEvent>(OnRelayPlayerAttached);
         SubscribeLocalEvent<RelayInputMoverComponent, LocalPlayerDetachedEvent>(OnRelayPlayerDetached);
         SubscribeLocalEvent<InputMoverComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
@@ -78,7 +79,23 @@ public sealed partial class MoverController : SharedMoverController
     private void OnPlayerAttached(Entity<InputMoverComponent> entity, ref LocalPlayerAttachedEvent args)
     {
         SetMoveInput(entity, MoveButtons.None);
+        // WL-start:
+        if (_cfg.GetCVar(CCVars.InvertWalk))
+            OnInvertWalkChanged(true);
+        // WL-end.
     }
+
+    // WL-start:
+    private void OnInvertWalkChanged(bool enabled)
+    {
+        if (_playerManager.LocalEntity is not { } uid || !MoverQuery.TryGetComponent(uid, out var mover))
+            return;
+
+        RaiseNetworkEvent(new SetInvertWalkEvent(enabled));
+        mover.InvertWalk = enabled;
+        UpdateWalkingAlert((uid, mover));
+    }
+    // WL-end.
 
     private void OnPlayerDetached(Entity<InputMoverComponent> entity, ref LocalPlayerDetachedEvent args)
     {
@@ -119,9 +136,17 @@ public sealed partial class MoverController : SharedMoverController
         // Logger.Info($"[{_gameTiming.CurTick}/{subTick}] Sprint: {enabled}");
         base.SetSprinting(entity, subTick, walking);
 
-        if (walking && _cfg.GetCVar(CCVars.ToggleWalk))
+        // if (walking && _cfg.GetCVar(CCVars.ToggleWalk)) // Commented by WL
+        UpdateWalkingAlert(entity); // WL
+    }
+
+    // WL-start:
+    private void UpdateWalkingAlert(Entity<InputMoverComponent> entity)
+    {
+        if (!entity.Comp.Sprinting && _cfg.GetCVar(CCVars.ToggleWalk))
             _alerts.ShowAlert(entity.Owner, WalkingAlert, showCooldown: false, autoRemove: false);
         else
             _alerts.ClearAlert(entity.Owner, WalkingAlert);
     }
+    // WL-end.
 }

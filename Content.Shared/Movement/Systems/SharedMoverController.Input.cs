@@ -26,6 +26,14 @@ namespace Content.Shared.Movement.Systems
 
         public static ProtoId<AlertPrototype> WalkingAlert = "Walking";
 
+        // WL-start:
+        [Serializable, NetSerializable]
+        public sealed class SetInvertWalkEvent(bool enabled) : EntityEventArgs
+        {
+            public readonly bool Enabled = enabled;
+        }
+        // WL-end.
+
         private void InitializeInput()
         {
             var moveUpCmdHandler = new MoverDirInputCmdHandler(this, Direction.North);
@@ -113,6 +121,7 @@ namespace Content.Shared.Movement.Systems
             entity.Comp.RelativeRotation = state.RelativeRotation;
             entity.Comp.TargetRelativeRotation = state.TargetRelativeRotation;
             entity.Comp.CanMove = state.CanMove;
+            entity.Comp.InvertWalk = state.InvertWalk; // WL
             entity.Comp.RelativeEntity = EnsureEntity<InputMoverComponent>(state.RelativeEntity, entity.Owner);
 
             // Reset
@@ -135,6 +144,7 @@ namespace Content.Shared.Movement.Systems
             args.State = new InputMoverComponentState()
             {
                 CanMove = entity.Comp.CanMove,
+                InvertWalk = entity.Comp.InvertWalk, // WL
                 RelativeEntity = GetNetEntity(entity.Comp.RelativeEntity),
                 LerpTarget = entity.Comp.LerpTarget,
                 HeldMoveButtons = entity.Comp.HeldMoveButtons,

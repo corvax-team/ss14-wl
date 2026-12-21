@@ -169,6 +169,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(EngineKeyFunctions.MoveRight);
             AddButton(EngineKeyFunctions.Walk);
             AddCheckBox("ui-options-hotkey-toggle-walk", _cfg.GetCVar(CCVars.ToggleWalk), HandleToggleWalk);
+            AddToggleCvarCheckBox("ui-options-hotkey-invert-walk", CCVars.InvertWalk); // WL
             InitToggleWalk();
             AddButton(ContentKeyFunctions.ToggleKnockdown);
 
