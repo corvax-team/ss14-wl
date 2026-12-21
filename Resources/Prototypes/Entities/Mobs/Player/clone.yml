@@ -22,6 +22,7 @@
   # - LegsParalyzed (you get healed)
   - PermanentBlindness
   - Snoring
+  - Unblinking # WL
   - Unrevivable
 
 - type: cloningSettings

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client.DisplacementMap;
+using Content.Shared._WL.Traits.Assorted; // WL
 using Content.Shared.Body;
 using Content.Shared.DisplacementMap;
 using Content.Shared.Eye.Blinking;
@@ -338,6 +339,11 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
 
             if (!_spriteQuery.TryComp(comp.Body, out var sprite))
                 continue;
+
+            // WL-start:
+            if (!comp.BlinkInProgress && HasComp<UnblinkingComponent>(comp.Body.Value))
+                continue;
+            // WL-end.
 
             // If a blink is currently in progress, check the scheduled times for each eyelid and update their states accordingly.
             if (comp.BlinkInProgress)
