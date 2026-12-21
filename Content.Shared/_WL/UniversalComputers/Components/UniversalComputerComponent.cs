@@ -1,10 +1,11 @@
-using Content.Shared._WL.Research.Prototypes;
+using Content.Shared._WL.UComputers.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+using System.Numerics;
 
-namespace Content.Shared._WL.Research.Components;
+namespace Content.Shared._WL.UComputers.Components;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class UniversalComputerComponent : Component
@@ -16,13 +17,13 @@ public sealed partial class UniversalComputerComponent : Component
     public List<ProtoId<ProgramPrototype>> Programs = new();
 
     [DataField, AutoNetworkedField]
-    public ProtoId<ProgramPrototype> MenuProgram = "MenuProgram";
-
-    [DataField, AutoNetworkedField]
     public ProtoId<ProgramPrototype> CurrentProgram = "MenuProgram";
 
-    [AutoNetworkedField]
-    public bool InMenu = true;
+    [DataField("themes"), AutoNetworkedField]
+    public List<ProtoId<UThemePrototype>> AvalibleThemes = new();
+
+    [DataField, AutoNetworkedField]
+    public ProtoId<UThemePrototype> CurrentTheme = "Bliss";
 }
 
 [RegisterComponent]
@@ -47,7 +48,18 @@ public sealed class ProgramOpenMessage(string program) : BoundUserInterfaceMessa
 }
 
 [Serializable, NetSerializable]
-public sealed class UniversalComputerBoundInterfaceState(List<ProtoId<ProgramPrototype>> programs) : BoundUserInterfaceState
+public sealed class ThemeSelectedMessage(string theme) : BoundUserInterfaceMessage
+{
+    public string Theme = theme;
+}
+
+[Serializable, NetSerializable]
+public sealed class UniversalComputerBoundInterfaceState(
+        List<ProtoId<ProgramPrototype>> programs,
+        ProtoId<UThemePrototype> theme,
+        List<ProtoId<UThemePrototype>> themes) : BoundUserInterfaceState
 {
     public List<ProtoId<ProgramPrototype>> Programs = programs;
+    public ProtoId<UThemePrototype> Theme = theme;
+    public List<ProtoId<UThemePrototype>> Themes = themes;
 }

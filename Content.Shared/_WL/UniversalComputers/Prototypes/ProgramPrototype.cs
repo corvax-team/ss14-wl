@@ -1,11 +1,7 @@
-using Content.Shared.Research.Prototypes;
-using Content.Shared._WL.Research.Prototypes;
-using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._WL.Research.Prototypes;
+namespace Content.Shared._WL.UComputers.Prototypes;
 
 [Prototype]
 public sealed partial class ProgramPrototype : IPrototype

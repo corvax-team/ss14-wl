@@ -2,16 +2,16 @@ using System.Linq;
 using Content.Shared.Emp;
 using Content.Shared.Verbs;
 using Content.Shared.UserInterface;
-using Content.Shared._WL.Research.Prototypes;
-using Content.Shared._WL.Research.Components;
+using Content.Shared._WL.UComputers.Prototypes;
+using Content.Shared._WL.UComputers.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._WL.Research.Systems;
+namespace Content.Shared._WL.UComputers.Systems;
 
-public sealed partial class SharedComputerSystem : EntitySystem
+public sealed partial class SharedUComputerSystem : EntitySystem
 {
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -24,6 +24,7 @@ public sealed partial class SharedComputerSystem : EntitySystem
             subs =>
         {
             subs.Event<ProgramOpenMessage>(OnProgramOpenMessage);
+            subs.Event<ThemeSelectedMessage>(OnThemeSelectMessage);
         });
     }
 
@@ -34,6 +35,15 @@ public sealed partial class SharedComputerSystem : EntitySystem
         {
             InitProgram(ent, programId, ent.Comp);
         }
+
+        UpdateComputerInterface(ent, ent.Comp);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBoundUIAttempt(Entity<UniversalComputerComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (HasComp<EmpDisabledComponent>(ent))
+            args.Cancel();
     }
 
     private void InitProgram(EntityUid uid, ProtoId<ProgramPrototype> programId, UniversalComputerComponent? computer = null)
@@ -48,40 +58,34 @@ public sealed partial class SharedComputerSystem : EntitySystem
         EntityManager.AddComponents(uid, program.Components);
     }
 
-    [SubscribeLocalEvent]
-    private void GetVerb(Entity<UniversalComputerComponent> ent, ref GetVerbsEvent<Verb> args)
-    {
-        if (ent.Comp.InMenu)// || !ShouldAddVerb(uid, component, args))
-            return;
-
-        args.Verbs.Add(new ActivationVerb
-        {
-            Act = () => OpenProgram(ent, ent.Comp.MenuProgram, ent.Comp),
-            Text = Loc.GetString(ent.Comp.VerbText),
-            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/close.svg.192dpi.png")),
-        });
-    }
-
-    [SubscribeLocalEvent]
-    private void GetActivationVerb(Entity<UniversalComputerComponent> ent, ref GetVerbsEvent<ActivationVerb> args)
-    {
-        if (ent.Comp.InMenu)// || !ShouldAddVerb(uid, component, args))
-            return;
-
-        args.Verbs.Add(new ActivationVerb
-        {
-            Act = () => OpenProgram(ent, ent.Comp.MenuProgram, ent.Comp),
-            Text = Loc.GetString(ent.Comp.VerbText),
-            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/close.svg.192dpi.png")),
-        });
-    }
-
     private void OnProgramOpenMessage(Entity<UniversalComputerComponent> ent, ref ProgramOpenMessage args)
     {
         if (!ProtoMan.TryIndex<ProgramPrototype>(args.Program, out var program))
             return;
 
         OpenProgram(ent, program, ent.Comp, args.Actor);
+    }
+
+    private void OnThemeSelectMessage(Entity<UniversalComputerComponent> ent, ref ThemeSelectedMessage args)
+    {
+        if (!ProtoMan.TryIndex<UThemePrototype>(args.Theme, out var theme))
+            return;
+
+        if (args.Theme == ent.Comp.CurrentTheme)
+            return;
+
+        if (GetAvalibleThemes(ent.Comp).Contains(args.Theme))
+        {
+            ent.Comp.CurrentTheme = args.Theme;
+            Dirty(ent, ent.Comp);
+        }
+
+        UpdateComputerInterface(ent, ent.Comp);
+    }
+
+    private List<ProtoId<UThemePrototype>> GetAvalibleThemes(UniversalComputerComponent computer)
+    {
+        return computer.AvalibleThemes;
     }
 
     /*
@@ -94,12 +98,6 @@ public sealed partial class SharedComputerSystem : EntitySystem
         args.Affected = true;
         args.Disabled = true;
     }
-
-    private void OnBoundUIAttempt(Entity<BarSignComponent> ent, ref BoundUserInterfaceMessageAttempt args)
-    {
-        if (HasComp<EmpDisabledComponent>(ent))
-            args.Cancel();
-    }
     */
 
     public void OpenProgram(EntityUid uid, ProtoId<ProgramPrototype> programId, UniversalComputerComponent? computer = null, EntityUid? actor = null)
@@ -107,20 +105,15 @@ public sealed partial class SharedComputerSystem : EntitySystem
         if (!Resolve(uid, ref computer) || HasComp<EmpDisabledComponent>(uid))
             return;
 
-        // var prevProgram = ProtoMan.Index(computer.CurrentProgram);
-
         var program = ProtoMan.Index(programId);
 
         if (TryComp<UniversalComputerVisualsComponent>(uid, out var _))
             _appearance.SetData(uid, UniversalComputerVisuals.ProgramPrototype, programId);
 
-        // computer.CurrentProgram = programId;
-        computer.InMenu = computer.MenuProgram == programId;
+        computer.CurrentProgram = programId;
 
         UpdateComputerInterface(uid, computer);
-
-        // _ui.CloseUi(uid, prevProgram.UIKey);
-        _ui.OpenUi(uid, program.UIKey, actor, true);
+        _ui.OpenUi(uid, program.UIKey, actor);
 
         Dirty(uid, computer);
     }
@@ -130,7 +123,7 @@ public sealed partial class SharedComputerSystem : EntitySystem
         if (!Resolve(uid, ref computer, false))
             return;
 
-        var state = new UniversalComputerBoundInterfaceState(computer.Programs);
+        var state = new UniversalComputerBoundInterfaceState(computer.Programs, computer.CurrentTheme, computer.AvalibleThemes);
 
         _ui.SetUiState(uid, UCMenuUiKey.Key, state);
     }

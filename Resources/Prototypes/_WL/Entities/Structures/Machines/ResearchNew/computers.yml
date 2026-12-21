@@ -112,10 +112,16 @@
     - state: computer
     - state: generic_keyboard
     - state: rd_key
+    - state: error
+      map: [ "enum.UniversalComputerVisuals.ProgramPrototype" ]
+      visible: true
   - type: UniversalComputer
-    menuProgram: MenuProgram
     programs:
       - StaticProgram
+    themes:
+      - Bliss
+      - BlissOld
+      - GrayTide
   - type: UniversalComputerVisuals
   - type: ActivatableUI
     key: enum.UCMenuUiKey.Key
