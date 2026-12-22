@@ -23,6 +23,6 @@ public sealed partial class JukeboxPrototype : IPrototype
     public string Name { get; set; } = string.Empty;
     // WL-Changes-end
 
-    [DataField(required: true)]
+    [DataField(required: true), AllowStereo]
     public SoundPathSpecifier Path = default!;
 }

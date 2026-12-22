@@ -164,10 +164,23 @@ public sealed partial class MarkingManager
                     var missingColors = Enumerable.Repeat(lastColor, numMissingColors);
                     markings[i] = new Marking(marking.ID, existingColors.Concat(missingColors)) { Emissive = markings[i].Emissive }; // WL-Changes
                 }
+
                 // WL-Changes-Start
                 // If there are more colors than sprites, drop the extras
                 else if (existingColors.Count > markingColorCount)
                     markings[i] = new Marking(marking.ID, existingColors.Take(markingColorCount)) { Emissive = markings[i].Emissive };
+
+                // Ensure the colors are clamped properly
+                if (marking.Strategy != null)
+                {
+                    var clampedColors = new List<Color>();
+                    foreach (var color in markings[i].MarkingColors)
+                    {
+                        clampedColors.Add(marking.Strategy.EnsureVerified(color));
+                    }
+
+                    markings[i] = new Marking(marking.ID, clampedColors) { Emissive = markings[i].Emissive };
+                }
 
                 if (!marking.CanBeEmissive)
                     markings[i] = markings[i] with { Emissive = false };

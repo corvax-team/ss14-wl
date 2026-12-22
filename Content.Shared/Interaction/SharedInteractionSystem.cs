@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._WL.Combat; // WL-Changes: Combat
+using Content.Shared._WL.Combat.Components; // WL-Changes: Combat
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -181,7 +183,7 @@ namespace Content.Shared.Interaction
                 return;
 
             // Key shouldn't ever be null.
-            if (!aUiComp.Key.Equals(ev.UiKey))
+            if (!ev.UiKey.Equals(aUiComp.Key))
                 return;
 
             if (aUiComp.SingleUser && aUiComp.CurrentSingleUser != null && aUiComp.CurrentSingleUser != ev.Actor)
@@ -267,11 +269,22 @@ namespace Content.Shared.Interaction
                 return true;
             }
 
-            //is this user trying to pull themself?
-            if (userEntity.Value == uid)
+            if (Deleted(uid))
                 return false;
 
-            if (Deleted(uid))
+            // WL-Changes: Combat start
+            if (userEntity is {} user)
+            {
+                var ev = new CombatActionEvent(userEntity.Value, uid, CombatIntent.Grab);
+                RaiseLocalEvent(userEntity.Value, ev);
+
+                if (ev.Handled)
+                    return false;
+            }
+            // WL-Changes: Combat end
+
+            //is this user trying to pull themself?
+            if (userEntity.Value == uid)
                 return false;
 
             if (!InRangeUnobstructed(userEntity.Value, uid, popup: true))

@@ -16,7 +16,6 @@ public abstract partial class SharedCombatModeSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedNPCSystem _npc = default!;
-    [Dependency] private CombatIndicatorSystem _combatIndicator = default!; // WL-Changes
 
     public override void Initialize()
     {
@@ -33,7 +32,7 @@ public abstract partial class SharedCombatModeSystem : EntitySystem
         Dirty(uid, component);
     }
 
-    private void OnShutdown(EntityUid uid, CombatModeComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, CombatModeComponent component, ref ComponentShutdown args)
     {
         _actionsSystem.RemoveAction(uid, component.CombatToggleActionEntity);
 
@@ -51,23 +50,6 @@ public abstract partial class SharedCombatModeSystem : EntitySystem
         var msg = component.IsInCombatMode ? "action-popup-combat-enabled" : "action-popup-combat-disabled";
         _popup.PopupEntity(Loc.GetString(msg), args.Performer, args.Performer);
     }
-
-    // WL-Changes-Start
-    [SubscribeNetworkEvent]
-    private void OnCombatIndicatorAutoEnableChanged(SetCombatIndicatorAutoEnableEvent ev, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession.AttachedEntity is not { } entity)
-            return;
-
-        if (!ev.Enabled)
-        {
-            RemComp<CombatIndicatorAutoEnableComponent>(entity);
-            return;
-        }
-
-        EnsureComp<CombatIndicatorAutoEnableComponent>(entity);
-    }
-    // WL-Changes-End
 
     public void SetCanDisarm(EntityUid entity, bool canDisarm, CombatModeComponent? component = null)
     {
@@ -97,8 +79,8 @@ public abstract partial class SharedCombatModeSystem : EntitySystem
             _actionsSystem.SetToggled(component.CombatToggleActionEntity, component.IsInCombatMode);
 
         // WL-Changes-Start
-        if (HasComp<CombatIndicatorAutoEnableComponent>(entity))
-            _combatIndicator.TrySetEnabled(entity, value, false);
+        var ev = new CombatModeChangedEvent(value);
+        RaiseLocalEvent(entity, ref ev);
         // WL-Changes-End
 
         // Change mouse rotator comps if flag is set

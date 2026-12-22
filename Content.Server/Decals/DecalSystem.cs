@@ -99,7 +99,11 @@ public sealed partial class DecalSystem : SharedDecalSystem
         foreach (var tile in _mapSystem.GetAllTiles(ev.Grid, grid))
         {
             var tilePos = (Vector2)tile.GridIndices;
-            var bounds = new Box2(tilePos - BoundsMinExpansion, tilePos + BoundsMaxExpansion);
+            // WL-Changes-Start
+            //var bounds = new Box2(tilePos - BoundsMinExpansion, tilePos + BoundsMaxExpansion);
+            var oldTilePos = _transform.WithEntityId(new EntityCoordinates(ev.Grid, tilePos), ev.OldGrid).Position;
+            var bounds = new Box2(oldTilePos - BoundsMinExpansion, oldTilePos + BoundsMaxExpansion);
+            // WL-Changes-End
 
             foreach (var (id, decal) in GetDecalsIntersecting(ev.OldGrid, bounds))
             {
@@ -110,8 +114,9 @@ public sealed partial class DecalSystem : SharedDecalSystem
 
         foreach (var (id, decal) in toMove)
         {
+            var coords = _transform.WithEntityId(new EntityCoordinates(ev.OldGrid, decal.Coordinates), ev.Grid); // WL-Changes
             RemoveDecal(ev.OldGrid, id);
-            TryAddDecal(decal, new EntityCoordinates(ev.Grid, decal.Coordinates), out _);
+            TryAddDecal(decal.WithCoordinates(coords.Position), coords, out _); // WL-Changes
         }
     }
 

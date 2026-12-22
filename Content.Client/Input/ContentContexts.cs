@@ -116,7 +116,7 @@ namespace Content.Client.Input
                 ContentKeyFunctions.OfferItem, // CorvaxGoob-OfferItem
                 ContentKeyFunctions.CombatIndicator,//Corvax-Wl-indicator
                 ContentKeyFunctions.Parry, // WL-Changes
-
+                ContentKeyFunctions.ResistFunction, // WL-Changes: Resist
             ];
 
             foreach (var keyFunction in sharedKeyFunctions)

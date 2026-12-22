@@ -44,16 +44,17 @@ public sealed partial class PaperDrawingControl : Control
     private bool _activeIsDeferred;
     private int _lockedStrokeCount;
 
-    private int MaxStrokes => _configurationManager.GetCVar(WLCVars.PaperMaxStrokes);
-    private int MaxPoints => _configurationManager.GetCVar(WLCVars.PaperMaxPoints);
-
     private static readonly ProtoId<ShaderPrototype> EraserShaderId = "PaintEraser";
+
+    public int MaxStrokes => _configurationManager.GetCVar(WLCVars.PaperMaxStrokes);
+    public int MaxPoints => _configurationManager.GetCVar(WLCVars.PaperMaxPoints);
 
     public event Action? HistoryChanged;
     public bool CanUndo => _activeStroke == null && _strokes.Count > _lockedStrokeCount;
     public bool CanRedo => _activeStroke == null && _redoStrokes.Count > 0;
 
     public int StrokeCount => _strokes.Count;
+    public int PointCount => _pointCount;
 
     public bool CanDraw
     {
@@ -318,6 +319,7 @@ public sealed partial class PaperDrawingControl : Control
             _pointCount += delta;
             _lastPoint = point;
             _activeStroke.UpdateLineGeometry(PixelWidth, PixelHeight, UIScale);
+            HistoryChanged?.Invoke();
 
             return;
         }
@@ -330,6 +332,7 @@ public sealed partial class PaperDrawingControl : Control
         _lastPoint = point;
         _activeStroke.AddPoint(ToControlPoint(point, new Vector2(PixelWidth, PixelHeight)), PixelWidth, PixelHeight, UIScale);
         _hasPendingVertices = true;
+        HistoryChanged?.Invoke();
     }
 
     protected override void Draw(DrawingHandleScreen handle)

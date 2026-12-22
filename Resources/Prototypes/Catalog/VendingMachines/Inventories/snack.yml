@@ -1,25 +1,28 @@
 - type: vendingMachineInventory
   id: GetmoreChocolateCorpInventory
-  startingInventory:
-    FoodSnackRaisins: 3
-    FoodSnackChocolate: 3
-    FoodSnackCnDs: 3
-    FoodSnackPistachios: 3
-    FoodSnackSus: 3
-    FoodSnackSemki: 3
-    # WL-Changes-start
-    FoodSnackWhiteChocolate: 3
-    FoodSweetsMintStickBox: 2
-    FoodSweetsGumBox: 2
-    FoodSweetsGummiesBox: 2
-    FoodSweetsChupachupsBlue: 2
-    FoodSweetsChupachupsLime: 2
-    FoodSweetsChupachupsOrange: 2
-    FoodSweetsChupachupsPink: 2
-    FoodSweetsChupachupsPurple: 2
-    FoodSweetsChupachupsYellow: 2
-    FoodSnackWaterNut: 2
-    # WL-Changes-end
-  contrabandInventory:
-    FoodSnackSwirlLollipop: 2
-    FoodSnackSyndi: 3
+  categories:
+  - name: vending-machine-category-snacks
+    icon: { entity: FoodSnackChocolate }
+    startingInventory:
+      FoodSnackRaisins: 3
+      FoodSnackChocolate: 3
+      FoodSnackCnDs: 3
+      FoodSnackPistachios: 3
+      FoodSnackSus: 3
+      FoodSnackSemki: 3
+      # WL-Changes-start
+      FoodSnackWhiteChocolate: 3
+      FoodSweetsMintStickBox: 2
+      FoodSweetsGumBox: 2
+      FoodSweetsGummiesBox: 2
+      FoodSweetsChupachupsBlue: 2
+      FoodSweetsChupachupsLime: 2
+      FoodSweetsChupachupsOrange: 2
+      FoodSweetsChupachupsPink: 2
+      FoodSweetsChupachupsPurple: 2
+      FoodSweetsChupachupsYellow: 2
+      FoodSnackWaterNut: 2
+      # WL-Changes-end
+    contrabandInventory:
+      FoodSnackSwirlLollipop: 2
+      FoodSnackSyndi: 3

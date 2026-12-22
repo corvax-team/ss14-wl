@@ -13,6 +13,7 @@
     - alertType: Ensnared
     - category: Buckled
     - alertType: Pulling
+    - category: Grab # WL-Changes: Combat
     - alertType: Walking
     - category: Piloting
     - alertType: Corporeal

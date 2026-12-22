@@ -519,3 +519,10 @@
   sprites:
     - sprite: _WL/Mobs/Customization/human_hair.rsi
       state: bluntbangsalt
+
+- type: marking
+  id: HumanHairRatTail
+  bodyPart: Hair
+  sprites:
+    - sprite: _WL/Mobs/Customization/human_hair.rsi
+      state: rattail

@@ -3,6 +3,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._ES.Camera;
+using Content.Shared._WL.Combat; // WL-Changes: Combat
+using Content.Shared._WL.Combat.Components; // WL-Changes: Combat
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions.Events;
 using Content.Shared.Administration.Components;
@@ -22,6 +24,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -73,6 +76,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     [Dependency] private ESScreenshakeSystem _shake = default!;
     // ES END
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
 
     [Dependency] private EntityQuery<DamageableComponent> _damageQuery = default!;
 
@@ -151,10 +155,19 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var damageSpec = GetDamage(uid, args.User, component);
 
+        float? stamina = null;
+        if (TryComp<StaminaDamageOnHitComponent>(uid, out var comp))
+        {
+            var attempt = new StaminaDamageOnHitAttemptEvent();
+            RaiseLocalEvent(uid, ref attempt);
+            if (!attempt.Cancelled)
+                stamina = comp.Damage;
+        }
+
         if (damageSpec.Empty)
             return;
 
-        _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), Loc.GetString("damage-melee"));
+        _damageExamine.AddDamageExamine(args.Message, Damageable.ApplyUniversalAllModifiers(damageSpec), Loc.GetString("damage-melee"), stamina);
     }
     private void OnMeleeSelected(EntityUid uid, MeleeWeaponComponent component, HandSelectedEvent args)
     {
@@ -766,7 +779,6 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var userPos = TransformSystem.GetWorldPosition(userXform);
         var direction = targetMap.Position - userPos;
-        var distance = Math.Min(component.Range, direction.Length());
 
         var damage = GetDamage(meleeUid, user, component);
         var resistanceBypass = GetResistanceBypass(meleeUid, user, component);
@@ -807,7 +819,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                                         userPos,
                                         direction.ToWorldAngle(),
                                         component.Angle,
-                                        distance,
+                                        component.Range,
                                         userXform.MapID,
                                         user,
                                         session));
@@ -1061,12 +1073,19 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     {
         var target = GetEntity(ev.Target);
 
+        // WL-Changes: AdvCombat start
+        var combatAttackEv = new CombatActionEvent(meleeUid, target, CombatIntent.Disarm);
+        RaiseLocalEvent(user, combatAttackEv);
+
+        if (combatAttackEv.Handled)
+            return true;
+        // WL-Changes: AdvCombat end
+
         if (Deleted(target) ||
             user == target)
         {
             return false;
         }
-
 
         if (MobState.IsIncapacitated(target.Value))
         {

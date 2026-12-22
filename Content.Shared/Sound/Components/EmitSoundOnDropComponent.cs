@@ -6,4 +6,10 @@ namespace Content.Shared.Sound.Components;
 /// Simple sound emitter that emits sound on entity drop
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class EmitSoundOnDropComponent : BaseEmitSoundComponent;
+public sealed partial class EmitSoundOnDropComponent : BaseEmitSoundComponent
+{
+    // WL-Changes-Start
+    [DataField, AutoNetworkedField]
+    public bool PlayWhenStealthy = false;
+    // WL-Changes-End
+}

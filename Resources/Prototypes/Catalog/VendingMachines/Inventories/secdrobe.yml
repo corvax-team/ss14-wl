@@ -1,41 +1,65 @@
 - type: vendingMachineInventory
   id: SecDrobeInventory
-  startingInventory:
-    ClothingBackpackSecurity: 3
-    ClothingBackpackSatchelSecurity: 3
-    ClothingBackpackDuffelSecurity: 3
-    ClothingUniformJumpsuitSec: 3
-    ClothingUniformJumpsuitDSS: 3 # Corvax WL
-    ClothingShoesBootsJack: 3
-    ClothingShoesBootsJackToeless: 3 # WL-Changes
-    ClothingHeadHatBeretSecurity: 3
-    ClothingHeadHatBeretDSS: 3 # Corvax WL
-    ClothingHeadHatDSSSoft: 3 # Corvax WL
-    ClothingHeadHatSecsoft: 3
-    ClothingHeadBandRed: 3
-    ClothingEyesBallisticSecurity: 6 # WL-Changes: Ballistic glasses
-    ClothingMaskNeckGaiterRed: 3
-    ClothingHandsGlovesColorBlack: 3
-    ClothingHandsGlovesFingerless: 3
-    ClothingUniformJumpskirtSec: 3
-    ClothingUniformJumpsuitSecGrey: 3
-    ClothingUniformJumpskirtSecGrey: 3
-    # ClothingUniformJumpsuitSecBlue: 3 # WL-Changes: Clothing migration
-    ClothingHeadsetSecurity: 3
-    ClothingOuterWinterSec: 2
-    ClothingOuterArmorBasic: 2
-    ClothingOuterVestArmorSec: 2 # Corvax WL
-    ClothingNeckScarfStripedRed: 3
-    # ClothingOuterArmorBasicSlim: 2 # WL-Changes-RemovingSlimArmorFromSec
-    ClothingEyesBlindfold: 1
-    ClothingShoesBootsCombat: 1
-    ClothingShoesBootsWinterSec: 2
-    ClothingShoesBootsCowboyBlack: 1
-    ClothingHeadHatCowboyBlack: 1
-    ClothingHeadHelmetJustice: 1
-  contrabandInventory:
-    ClothingMaskClownSecurity: 1
-    ClothingMaskMimeSecurity: 1
-    ToyFigurineSecurity: 1
-    ToyFigurineWarden: 1
-    ToyFigurineHeadOfSecurity: 1
+  categories:
+  - name: vending-machine-category-bags
+    icon: { entity: ClothingBackpackSecurity }
+    startingInventory:
+      ClothingBackpackSecurity: 3
+      ClothingBackpackSatchelSecurity: 3
+      ClothingBackpackDuffelSecurity: 3
+  - name: vending-machine-category-uniforms
+    icon: { entity: ClothingUniformJumpsuitSec }
+    startingInventory:
+      ClothingUniformJumpsuitSec: 3
+      ClothingUniformJumpsuitDSS: 3 # Corvax WL
+      ClothingUniformJumpskirtSec: 3
+      ClothingUniformJumpsuitSecGrey: 3
+      ClothingUniformJumpskirtSecGrey: 3
+      # ClothingUniformJumpsuitSecBlue: 3 # WL-Changes: Clothing migration
+  - name: vending-machine-category-outerwear
+    icon: { entity: ClothingOuterArmorBasic }
+    startingInventory:
+      ClothingOuterWinterSec: 2
+      ClothingOuterArmorBasic: 2
+      ClothingOuterVestArmorSec: 2 # Corvax WL
+      # ClothingOuterArmorBasicSlim: 2 # WL-Changes-RemovingSlimArmorFromSec
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatBeretSecurity }
+    startingInventory:
+      ClothingHeadHatBeretSecurity: 3
+      ClothingHeadHatBeretDSS: 3 # Corvax WL
+      ClothingHeadHatDSSSoft: 3 # Corvax WL
+      ClothingHeadHatSecsoft: 3
+      ClothingHeadBandRed: 3
+      ClothingHeadHatCowboyBlack: 1
+      ClothingHeadHelmetJustice: 1
+  - name: vending-machine-category-eyewear # WL-Changes
+    icon: { entity: ClothingEyesBallisticSecurity }
+    startingInventory:
+      ClothingEyesBallisticSecurity: 6 # WL-Changes: Ballistic glasses
+  - name: vending-machine-category-gloves
+    icon: { entity: ClothingHandsGlovesColorBlack }
+    startingInventory:
+      ClothingHandsGlovesColorBlack: 3
+      ClothingHandsGlovesFingerless: 3
+  - name: vending-machine-category-footwear
+    icon: { entity: ClothingShoesBootsJack }
+    startingInventory:
+      ClothingShoesBootsJack: 3
+      ClothingShoesBootsJackToeless: 3 # WL-Changes
+      ClothingShoesBootsCombat: 1
+      ClothingShoesBootsWinterSec: 2
+      ClothingShoesBootsCowboyBlack: 1
+  - name: vending-machine-category-equipment
+    icon: { entity: ClothingHeadHatBeretSecurity }
+    startingInventory:
+      ClothingMaskNeckGaiterRed: 3
+      ClothingHeadsetSecurity: 3
+      ClothingNeckScarfStripedRed: 3
+      ClothingEyesBlindfold: 1
+    contrabandInventory:
+      ClothingMaskClownSecurity: 1
+      ClothingMaskMimeSecurity: 1
+      ToyFigurineSecurity: 1
+      ToyFigurineWarden: 1
+      ToyFigurineHeadOfSecurity: 1
