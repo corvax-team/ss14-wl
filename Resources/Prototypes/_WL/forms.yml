@@ -230,3 +230,6 @@
       - EncryptionKeyCargo
       - EncryptionKeyCommon
 
+- type: entity
+  parent: ClothingUniformJumpsuitWarden
+  id: ClothingUniformJumpsuitWardenUnique

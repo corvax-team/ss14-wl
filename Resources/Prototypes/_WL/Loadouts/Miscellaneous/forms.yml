@@ -175,3 +175,10 @@
     back:
     - ClothingHeadsetTacticMinerDrabb
 
+- type: loadout
+  id: SecurityJumpsuitUnique
+  effects:
+  - !type:CkeyRequirementLoadoutEffect
+    ckey: Daxim
+  equipment:
+    innerClothing: ClothingUniformJumpsuitWardenUnique
