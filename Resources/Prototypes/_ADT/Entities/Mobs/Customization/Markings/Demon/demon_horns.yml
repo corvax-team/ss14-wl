@@ -41,7 +41,7 @@
 - type: marking
   id: DemonHornsDevilOne
   bodyPart: HeadTop
-  groupWhitelist: [Human, Demon]
+  groupWhitelist: [Human, Felinid, Android]
   sprites:
   - sprite: _ADT/Mobs/Customization/Demon/demon_horns.rsi
     state: horns_devil_one

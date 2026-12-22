@@ -8,10 +8,6 @@
     "copyright": "Created by discord:JayJacobs#1187: durak, horn1, horn2, horn3, horn4, horn5, hor6, lord, oldpain, tavrhorn, telehorn, vampirehorn. Created by discord:lunalita: other",
     "states": [
         {
-            "name": "durak",
-            "directions": 4
-        },
-        {
             "name": "horn1",
             "directions": 4
         },
