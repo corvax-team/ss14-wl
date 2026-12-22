@@ -11,6 +11,7 @@
   - TargetSyndicate
   - Zipties
   - SecurityBola
+  - SecurityTripwireAlarm # WL-Changes
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack

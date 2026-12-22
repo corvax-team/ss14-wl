@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseItem
+  id: SecurityTripwireAlarm
+  name: security tripwire alarm
+  description: A compact signaling device that, when triggered, transmits its approximate location via a security system channel.
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/fire-alarm.rsi
+    layers:
+    - state: base
+    - state: alarm
+  - type: Item
+    size: Small
+  - type: RadioMessageOnTrigger
+    radioChannel: Security
+    message: security-tripwire-alarm-message
+  - type: EmitSoundOnTrigger
+    sound:
+      path: /Audio/Machines/alarm.ogg
+      params:
+        volume: -4
+        maxDistance: 8
+  - type: StaticPrice
+    price: 250
+  - type: Sticky
+    whitelist:
+      tags:
+      - Wall
+    stickDelay: 1.5
+    unstickDelay: 1.5
+  - type: StickyVisualizer
+  - type: TripwireTrigger
+    throwOnTrigger: false
+    unstickOnTrigger: false
+    disposable: false
