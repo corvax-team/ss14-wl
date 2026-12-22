@@ -17,4 +17,3 @@ public enum ParryWeaponLevel : byte
     Middle,
     Heavy
 }
-

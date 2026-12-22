@@ -17,7 +17,12 @@ public sealed partial class ActiveParryComponent : Component
 }
 
 [Serializable, NetSerializable]
-public sealed class ParryStartEvent : EntityEventArgs;
+public sealed class ParryInputEvent : EntityEventArgs
+{
+    public bool IsPressed;
 
-[Serializable, NetSerializable]
-public sealed class ParryStopEvent : EntityEventArgs;
+    public ParryInputEvent(bool isPressed)
+    {
+        IsPressed = isPressed;
+    }
+}

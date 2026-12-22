@@ -55,8 +55,7 @@ public abstract partial class SharedParrySystem : EntitySystem
 
         InitializeParryStatusEffects();
 
-        SubscribeAllEvent<ParryStartEvent>(OnParryStart);
-        SubscribeAllEvent<ParryStopEvent>(OnParryStop);
+        SubscribeAllEvent<ParryInputEvent>(OnParryInput);
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _pending.Clear());
     }
@@ -85,8 +84,15 @@ public abstract partial class SharedParrySystem : EntitySystem
     }
 
     #region Input
+    private void OnParryInput(ParryInputEvent ev, EntitySessionEventArgs args)
+    {
+        if (ev.IsPressed)
+            OnParryStart(args);
+        else
+            OnParryStop(args);
+    }
 
-    private void OnParryStart(ParryStartEvent ev, EntitySessionEventArgs args)
+    private void OnParryStart(EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } user)
             return;
@@ -104,7 +110,7 @@ public abstract partial class SharedParrySystem : EntitySystem
             ResolvePendingHits((user, active));
     }
 
-    private void OnParryStop(ParryStopEvent ev, EntitySessionEventArgs args)
+    private void OnParryStop(EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } user)
             return;

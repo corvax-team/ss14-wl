@@ -22,14 +22,14 @@ public sealed partial class ParrySystem : SharedParrySystem
                     if (!_gameTiming.IsFirstTimePredicted)
                         return;
 
-                    RaisePredictiveEvent(new ParryStartEvent());
+                    RaisePredictiveEvent(new ParryInputEvent(true));
                 },
                 disabled: _ =>
                 {
                     if (!_gameTiming.IsFirstTimePredicted)
                         return;
 
-                    RaisePredictiveEvent(new ParryStopEvent());
+                    RaisePredictiveEvent(new ParryInputEvent(false));
                 },
                 handle: false,
                 outsidePrediction: true))
