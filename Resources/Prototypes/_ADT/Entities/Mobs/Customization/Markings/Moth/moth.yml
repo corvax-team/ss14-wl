@@ -1,0 +1,15 @@
+- type: marking
+  id: MothEyesR
+  bodyPart: Eyes
+  groupWhitelist: [Moth]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Moth/custom.rsi
+    state: eyes_r
+
+- type: marking
+  id: MothEyesL
+  bodyPart: Eyes
+  groupWhitelist: [Moth]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Moth/custom.rsi
+    state: eyes_l
