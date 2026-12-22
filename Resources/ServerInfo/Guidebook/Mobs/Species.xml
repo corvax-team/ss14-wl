@@ -8,13 +8,13 @@
   <GuideEntityEmbed Entity="AppearanceDiona" Caption="Диона"/>
   <GuideEntityEmbed Entity="AppearanceDwarf" Caption="Дворф"/>
   <GuideEntityEmbed Entity="AppearanceHuman" Caption="Человек"/>
-    <GuideEntityEmbed Entity="AppearanceMoth" Caption="Moth Person"/>
+    <GuideEntityEmbed Entity="AppearanceMoth" Caption="Ниан"/>
   </Box>
   <Box>
   <GuideEntityEmbed Entity="AppearanceReptilian" Caption="Унатх"/>
-  <GuideEntityEmbed Entity="AppearanceSlimePerson" Caption="Слаймалюд"/>
+  <GuideEntityEmbed Entity="AppearanceSlimePerson" Caption="Слаймолюд"/>
   <GuideEntityEmbed Entity="AppearanceVox" Caption="Вокс"/>
-    <GuideEntityEmbed Entity="AppearanceVulpkanin" Caption="Vulpkanin"/>
+    <GuideEntityEmbed Entity="AppearanceVulpkanin" Caption="Вульпканин"/>
   </Box>
 
   # Расы WhiteList
@@ -22,7 +22,7 @@
 
   <Box>
   <GuideEntityEmbed Entity="AppearanceAndroid" Caption="Андроид"/>
-  <GuideEntityEmbed Entity="AppearanceFelinid" Caption="Феленид"/>
+  <GuideEntityEmbed Entity="AppearanceFelinid" Caption="Фелинид"/>
   <GuideEntityEmbed Entity="AppearanceMurine" Caption="Мурин"/>
   <GuideEntityEmbed Entity="AppearanceAkula" Caption="Акула"/>
   </Box>

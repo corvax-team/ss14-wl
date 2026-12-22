@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._WL.Combat.Events; // WL-Changes: Combat
 using Content.Shared.CCVar;
 using Content.Shared.Movement.Components;
 using Robust.Shared;
@@ -253,6 +254,12 @@ public abstract partial class SharedMobCollisionSystem : EntitySystem
             if (targetEv.Cancelled)
                 continue;
 
+            // WL-Changes: Combat start
+            var modifierEv = new MobModifierCollideEvent(1f);
+
+            RaiseLocalEvent(other, ref modifierEv);
+            // WL-Changes: Combat end
+
             // TODO: More robust overlap detection.
             var otherTransform = Physics.GetPhysicsTransform(other);
             var diff = ourTransform.Position - otherTransform.Position;
@@ -279,7 +286,7 @@ public abstract partial class SharedMobCollisionSystem : EntitySystem
                     1f / _massDiffCap,
                     _massDiffCap);
 
-                mobMovement *= modifier;
+                mobMovement *= modifier * modifierEv.Modifier; // WL-Changes: Combat
 
                 var speedReduction = 1f - entity.Comp1.MinimumSpeedModifier;
                 speedReduction /= _penCap / penDepth;

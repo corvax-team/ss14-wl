@@ -25,6 +25,7 @@ using Robust.Shared.Console;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
+using Robust.Server.GameObjects;
 
 namespace Content.Server.Chat.Systems;
 
@@ -54,6 +55,8 @@ public sealed partial class ChatSystem : SharedChatSystem
     // WL-Changes: Lang X Chat system start
     [Dependency] private LanguagesSystem _languages = default!;
     [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] private PhysicsSystem _physicsSystem = default!;
+    [Dependency] private TransformSystem _transformSystem = default!;
     // WL-Changes: Lang X Chat system start
     // Corvax-TTS-Start: Moved from Server to Shared
     // public const int VoiceRange = 10; // how far voice goes in world units

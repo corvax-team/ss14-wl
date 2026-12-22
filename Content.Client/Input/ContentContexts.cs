@@ -41,6 +41,10 @@ namespace Content.Client.Input
             common.AddFunction(ContentKeyFunctions.InspectServerComponent);
             common.AddFunction(ContentKeyFunctions.InspectClientComponent);
             common.AddFunction(ContentKeyFunctions.ToggleRoundEndSummaryWindow);
+            // WL-Changes-Start
+            common.AddFunction(ContentKeyFunctions.PaperDrawingUndo);
+            common.AddFunction(ContentKeyFunctions.PaperDrawingRedo);
+            // WL-Changes-End
 
             // Not in engine, because engine cannot check for sanbox/admin status before starting placement.
             common.AddFunction(ContentKeyFunctions.EditorCopyObject);
@@ -111,6 +115,7 @@ namespace Content.Client.Input
                 ContentKeyFunctions.LanguageChoose, //WL-Changes: Languages
                 ContentKeyFunctions.OfferItem, // CorvaxGoob-OfferItem
                 ContentKeyFunctions.CombatIndicator,//Corvax-Wl-indicator
+                ContentKeyFunctions.ResistFunction, // WL-Changes: Resist
             ];
 
             foreach (var keyFunction in sharedKeyFunctions)
