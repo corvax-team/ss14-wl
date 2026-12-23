@@ -1,0 +1,8 @@
+- type: marking
+  id: AndroidNose
+  bodyPart: Snout
+  forcedColoring: false
+  groupWhitelist: [Android]
+  sprites:
+  - sprite: _WL/Mobs/Customization/noses.rsi
+    state: nose
