@@ -68,7 +68,7 @@
     contrabandInventory:
       DrinkBottleOfNothingFull: 1
       # WL-Changes-start
-- name: vending-machine-category-soft-drinks
+  - name: vending-machine-category-soft-drinks
     icon: { entity: DrinkEnergyDrinkCan }
     startingInventory:
       DrinkEnergyDrinkCanSmall: 8
