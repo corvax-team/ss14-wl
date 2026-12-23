@@ -5,16 +5,42 @@
     icon: { entity: DrinkPwrGameCan }
     startingInventory:
       DrinkPwrGameCan: 4
-      DrinkEnergyDrinkCan: 4
-      DrinkGrapeCan: 2
-      DrinkRootBeerCan: 2
-      DrinkIcedTeaCan: 2
-      DrinkSolDryCan: 2
-      DrinkLemonLimeCan: 2
-      DrinkLemonLimeCranberryCan: 2
-      DrinkFourteenLokoCan: 2
+      # WL-Changes-start
+      # DrinkChangelingStingCan: 2
+      # DrinkEnergyDrinkCan: 4
+      # DrinkGrapeCan: 2
+      # DrinkRootBeerCan: 2
+      # DrinkIcedTeaCan: 2
+      # DrinkSolDryCan: 2
+      # DrinkLemonLimeCan: 2
+      # DrinkLemonLimeCranberryCan: 2
+      # DrinkFourteenLokoCan: 2
+      DrinkPwrGameCanLarge: 3
+      DrinkPwrGameSpicyEnergyCan: 4
+      DrinkPwrGameSpicyEnergyCanLarge: 3
+      DrinkPwrGameColaEnergyCan: 3
+      DrinkPwrGameColaEnergyCanLarge: 2
+      DrinkPwrGameBlackEnergyCan: 4
+      DrinkPwrGameBlackEnergyCanLarge: 3
+  - name: vending-machine-category-soft-drinks
+    icon: { entity: DrinkEnergyDrinkCan }
+    startingInventory:
+      DrinkEnergyDrinkCanSmall: 4
+      DrinkEnergyDrinkCan: 3
+      DrinkEnergyDrinkCanSmallWinter: 3
+      DrinkEnergyDrinkCanWinter: 2
+      DrinkEnergyDrinkCanSmallSpring: 3
+      DrinkEnergyDrinkCanSpring: 2
+      DrinkEnergyDrinkCanSmallAutumn: 3
+      DrinkEnergyDrinkCanAutumn: 2
+      DrinkEnergyDrinkCanSmallMint: 3
+      DrinkEnergyDrinkCanMint: 2
+      DrinkEnergyDrinkCanSmallSugarless: 4
+      DrinkEnergyDrinkCanSugarless: 3
     contrabandInventory:
       DrinkDrGibbCan: 3
       DrinkChangelingStingCan: 2
+      DrinkFourteenLokoCan: 4
+      # WL-Changes-end
     emaggedInventory:
       DrinkNukieCan: 2

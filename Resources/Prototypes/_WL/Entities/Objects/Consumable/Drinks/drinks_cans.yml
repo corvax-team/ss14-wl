@@ -1,0 +1,287 @@
+- type: entity
+  parent: DrinkCanBaseFull
+  id: DrinkPwrGameCanLarge
+  name: large PWR Game can
+  description: The only drink with the PWR that true gamers crave. When a gamer talks about gamerfuel, this is what they're literally referring to. Now in extra quantity!
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PwrGame
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large.rsi
+
+- type: entity
+  parent: DrinkCanBaseFull
+  id: DrinkEnergyDrinkCanSmall
+  name: small Red Bool can
+  description: A small can of Red Bool, with enough caffeine to kill a horse.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrink
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL\Objects\Consumable\Drinks\energy_drink_small.rsi
+  - type: Item
+    sprite: _WL\Objects\Consumable\Drinks\energy_drink_small.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSugarless
+  name: sugarless Red Bool can
+  description: A can of Red Bool, with enough caffeine to kill a horse. Now sugar free!
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkSugarless
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_sugarfree.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_sugarfree.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSmallSugarless
+  name: small sugarless Red Bool can
+  description: A small can of Red Bool, with enough caffeine to kill a horse. Now sugar free!
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkSugarless
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_sugarfree.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_sugarfree.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanMint
+  name: summer Red Bool can
+  description: A can of mint Red Bool, with enough caffeine to kill a horse. 
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkGreen
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_mint.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_mint.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSmallMint
+  name: small summer Red Bool can
+  description: A small can of mint Red Bool, with enough caffeine to kill a horse.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkGreen
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_mint.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_mint.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanAutumn
+  name: autumn Red Bool can
+  description: A can of tropical Red Bool, with enough caffeine to kill a horse. 
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkYellow
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_autumn.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_autumn.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSmallAutumn
+  name: small autumn Red Bool can
+  description: A small can of tropical Red Bool, with enough caffeine to kill a horse.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkYellow
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_autumn.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_autumn.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSpring
+  name: spring Red Bool can
+  description: A can of peach Red Bool, with enough caffeine to kill a horse. 
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkPink
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_pink.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_pink.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSmallSpring
+  name: small spring Red Bool can
+  description: A small can of peach Red Bool, with enough caffeine to kill a horse.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkPink
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_pink.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_pink.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanWinter
+  name: winter Red Bool can
+  description: A can of coconut Red Bool, with enough caffeine to kill a horse. 
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkBlue
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_winter.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_large_winter.rsi
+
+- type: entity
+  id: DrinkEnergyDrinkCanSmallWinter
+  name: small winter Red Bool can
+  description: A small can of coconut Red Bool, with enough caffeine to kill a horse.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkBlue
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_winter.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/energy_drink_small_winter.rsi
+
+- type: entity
+  id: DrinkPwrGameBlackEnergyCan
+  name: elite PWR Game can
+  description: The elite energy drink for the PWR that true gamers crave. Ironically, this is the cheapest energy drink there is.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkBlack
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_small_black.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_small_black.rsi
+
+- type: entity
+  id: DrinkPwrGameBlackEnergyCanLarge
+  name: large elite PWR Game can
+  description: The elite energy drink for the PWR that true gamers crave. Ironically, this is the cheapest energy drink there is. Now in extra quantity!
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkBlack
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large_black.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large_black.rsi
+
+- type: entity
+  id: DrinkPwrGameColaEnergyCan
+  name: special PWR Game can
+  description: The special crossover with space cola and energy drink flavor by PWR Game.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkCola
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_small_cola.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_small_cola.rsi
+
+- type: entity
+  id: DrinkPwrGameColaEnergyCanLarge
+  name: special large PWR Game can
+  description: The special crossover with space cola and energy drink flavor by PWR Game. Now in extra quantity!
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkCola
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large_cola.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large_cola.rsi
+
+- type: entity
+  id: DrinkPwrGameSpicyEnergyCan
+  name: spicy PWR Game can
+  description: Either the worst or the best energy drink there is - PWR Game the spicy energy. It probably was not a great idea.
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkSpicy
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_small_spicy.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_small_spicy.rsi
+
+- type: entity
+  id: DrinkPwrGameSpicyEnergyCanLarge
+  name: special PWR Game can
+  description: Either the worst or the best energy drink there is - PWR Game the spicy energy. It probably was not a great idea. Now in extra quantity!
+  parent: DrinkCanBaseFull
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: EnergyDrinkSpicy
+        Quantity: 40
+  - type: Sprite
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large_spicy.rsi
+  - type: Item
+    sprite: _WL/Objects/Consumable/Drinks/pwrgame_large_spicy.rsi

@@ -1,0 +1,335 @@
+- type: reagent
+  id: EnergyDrinkSugarless
+  name: reagent-name-energy-drink-sugarless
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-sugarless
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: energysugarless
+  color: "#cbcdd1"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkSugarless
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkSugarless
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkYellow
+  name: reagent-name-energy-drink-yellow
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-yellow
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: autumnenergy
+  color: "#a98d6c"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkYellow
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkYellow
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkPink
+  name: reagent-name-energy-drink-pink
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-pink
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: springenergy
+  color: "#e79586"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkPink
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkPink
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkBlue
+  name: reagent-name-energy-drink-blue
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-blue
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: winterenergy
+  color: "#cbcdd1"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkBlue
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkBlue
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkGreen
+  name: reagent-name-energy-drink-green
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-green
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: summerenergy
+  color: "#6ca64e"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkGreen
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkGreen
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkBlack
+  name: reagent-name-energy-drink-pwrgame
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-pwrgame
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: pwrgameblack
+  color: "#ffffbf"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkBlack
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkBlack
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkSpicy
+  name: reagent-name-energy-drink-spicy
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-spicy
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: energyspicy
+  color: "#bc5a5b"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkSpicy
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkSpicy
+          min: 10
+# WL android species end
+  fizziness: 0.4
+
+- type: reagent
+  id: EnergyDrinkCola
+  name: reagent-name-energy-drink-cola
+  parent: BaseSoda
+  desc: reagent-desc-energy-drink-cola
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: energycola
+  color: "#46464d"
+  metabolisms:
+    Digestion:
+      metabolites:
+        Theobromine: 0.2
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 2
+        type: Remove
+# WL android species start
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: EnergyDrinkSpicy
+          min: 10
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        damage:
+          types:
+            Shock: 1
+      - !type:Electrocute
+        probability: 0.1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Biorobotic ]
+        - !type:ReagentCondition
+          reagent: EnergyDrinkCola
+          min: 10
+# WL android species end
+  fizziness: 0.4

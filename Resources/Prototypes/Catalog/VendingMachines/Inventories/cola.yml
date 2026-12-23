@@ -15,5 +15,9 @@
     contrabandInventory:
       DrinkColaBottleFull: 2
       DrinkChangelingStingCan: 2
+      # WL-Changes-start
+      DrinkPwrGameColaEnergyCan: 3
+      DrinkPwrGameColaEnergyCanLarge: 2
+      # WL-Changes-end
     emaggedInventory:
       DrinkNukieCan: 2

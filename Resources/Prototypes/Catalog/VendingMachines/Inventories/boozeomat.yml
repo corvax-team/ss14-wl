@@ -51,7 +51,7 @@
     startingInventory:
       DrinkCoconutWaterCarton: 3
       DrinkColaBottleFull: 4
-      DrinkEnergyDrinkCan: 8
+      # DrinkEnergyDrinkCan: 8 # WL-changes
       DrinkMilkCarton: 2
       DrinkCreamCarton: 5
       DrinkGrenadineBottleFull: 2
@@ -67,3 +67,31 @@
       DrinkTonicWaterCan: 8
     contrabandInventory:
       DrinkBottleOfNothingFull: 1
+      # WL-Changes-start
+- name: vending-machine-category-soft-drinks
+    icon: { entity: DrinkEnergyDrinkCan }
+    startingInventory:
+      DrinkEnergyDrinkCanSmall: 8
+      DrinkEnergyDrinkCan: 6
+      DrinkEnergyDrinkCanSmallWinter: 8
+      DrinkEnergyDrinkCanWinter: 6
+      DrinkEnergyDrinkCanSmallSpring: 8
+      DrinkEnergyDrinkCanSpring: 6
+      DrinkEnergyDrinkCanSmallAutumn: 8
+      DrinkEnergyDrinkCanAutumn: 6
+      DrinkEnergyDrinkCanSmallMint: 8
+      DrinkEnergyDrinkCanMint: 6
+      DrinkEnergyDrinkCanSmallSugarless: 8
+      DrinkEnergyDrinkCanSugarless: 6
+- name: vending-machine-category-soft-drinks
+    icon: { entity: DrinkPwrGameCan }
+    startingInventory:
+      DrinkPwrGameCan: 8
+      DrinkPwrGameCanLarge: 6
+      DrinkPwrGameSpicyEnergyCan: 8
+      DrinkPwrGameSpicyEnergyCanLarge: 6
+      DrinkPwrGameColaEnergyCan: 6
+      DrinkPwrGameColaEnergyCanLarge: 4
+      DrinkPwrGameBlackEnergyCan: 8
+      DrinkPwrGameBlackEnergyCanLarge: 6
+      # WL-Changes-end

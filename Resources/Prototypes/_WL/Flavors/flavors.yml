@@ -37,3 +37,43 @@
   id: chocoshake
   flavorType: Base
   description: как шоколадный милкшейк
+
+- type: flavor
+  id: energysugarless
+  flavorType: Complex
+  description: flavor-complex-energysugarless
+
+- type: flavor
+  id: autumnenergy
+  flavorType: Complex
+  description: flavor-complex-autumnenergy
+
+- type: flavor
+  id: springenergy
+  flavorType: Complex
+  description: flavor-complex-springenergy
+
+- type: flavor
+  id: winterenergy
+  flavorType: Complex
+  description: flavor-complex-winterenergy
+
+- type: flavor
+  id: summerenergy
+  flavorType: Complex
+  description: flavor-complex-summerenergy
+
+- type: flavor
+  id: pwrgameblack
+  flavorType: Complex
+  description: flavor-complex-pwrgameblack
+
+- type: flavor
+  id: energyspicy
+  flavorType: Complex
+  description: flavor-complex-energyspicy
+
+- type: flavor
+  id: energycola
+  flavorType: Complex
+  description: flavor-complex-energycola

@@ -14,5 +14,9 @@
       DrinkFourteenLokoCan: 2
     contrabandInventory:
       DrinkChangelingStingCan: 2
+      # WL-Changes-start
+      DrinkPwrGameBlackEnergyCan: 4
+      DrinkPwrGameBlackEnergyCanLarge: 3
+      # WL-Changes-end
     emaggedInventory:
       DrinkNukieCan: 2
