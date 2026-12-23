@@ -165,3 +165,20 @@
     ckey: Skirgan
   equipment:
     outerClothing: ClothingOuterCoatLegalDepartmentTrench
+
+- type: loadout
+  id: HeadsetTacticCargo
+  effects:
+  - !type:CkeyRequirementLoadoutEffect
+    ckey: Drabbor
+  storage:
+    back:
+    - ClothingHeadsetTacticMinerDrabb
+
+- type: loadout
+  id: SecurityJumpsuitUnique
+  effects:
+  - !type:CkeyRequirementLoadoutEffect
+    ckey: Daxim
+  equipment:
+    innerClothing: ClothingUniformJumpsuitWardenUnique
