@@ -2,8 +2,7 @@
 - type: marking
   id: ADTFoxTail
   bodyPart: Tail
-  groupWhitelist: [Human, Felinid]
-  #sponsorOnly: false # AdventureTime-Sponsors
+  groupWhitelist: [Human, Felinid, Android]
   coloring:
     default:
       type:
@@ -24,7 +23,7 @@
 - type: marking
   id: ADTMilkyTail
   bodyPart: Tail
-  groupWhitelist: [Human]
+  groupWhitelist: [Human, Felinid, Android]
   sprites:
   - sprite: _ADT/Mobs/Customization/Human/demon.rsi
     state: milky_tail
@@ -34,7 +33,7 @@
 - type: marking
   id: ADTMilkyEars
   bodyPart: HeadSide
-  groupWhitelist: [Human]
+  groupWhitelist: [Human, Felinid, Android]
   sprites:
   - sprite: _ADT/Mobs/Customization/Human/demon.rsi
     state: milky_ears
@@ -42,7 +41,7 @@
 - type: marking
   id: ADTMilkyHorns
   bodyPart: HeadTop
-  groupWhitelist: [Human]
+  groupWhitelist: [Human, Felinid, Android]
   sprites:
   - sprite: _ADT/Mobs/Customization/Human/demon.rsi
     state: milky_horns
@@ -52,7 +51,7 @@
 - type: marking
   id: ADTHorseEars
   bodyPart: HeadTop
-  groupWhitelist: [Human]
+  groupWhitelist: [Human, Felinid, Android]
   coloring:
     default:
       type:
@@ -80,7 +79,7 @@
 - type: marking
   id: ADTHorseTail
   bodyPart: Tail
-  groupWhitelist: [Human]
+  groupWhitelist: [Human, Felinid, Android]
   coloring:
     default:
       type:
