@@ -51,6 +51,9 @@
             "name": "Chemist"
         },
         {
+            "name": "RDChemist"
+        },
+        {
             "name": "ChiefEngineer"
         },
         {
