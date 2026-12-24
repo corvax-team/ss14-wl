@@ -26,14 +26,6 @@ namespace Content.Shared.Movement.Systems
 
         public static ProtoId<AlertPrototype> WalkingAlert = "Walking";
 
-        // WL-start:
-        [Serializable, NetSerializable]
-        public sealed class SetInvertWalkEvent(bool enabled) : EntityEventArgs
-        {
-            public readonly bool Enabled = enabled;
-        }
-        // WL-end.
-
         private void InitializeInput()
         {
             var moveUpCmdHandler = new MoverDirInputCmdHandler(this, Direction.North);

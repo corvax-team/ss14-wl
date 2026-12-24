@@ -1,4 +1,5 @@
 using Content.Shared.Alert;
+using Content.Shared._WL.CCVars; // WL
 using Content.Shared.CCVar;
 using Content.Shared.Friction;
 using Content.Shared.Movement.Components;
@@ -22,7 +23,7 @@ public sealed partial class MoverController : SharedMoverController
     public override void Initialize()
     {
         base.Initialize();
-        Subs.CVar(_cfg, CCVars.InvertWalk, OnInvertWalkChanged); // WL
+        Subs.CVar(_cfg, WLCVars.InvertWalk, OnInvertWalkChanged); // WL
         SubscribeLocalEvent<RelayInputMoverComponent, LocalPlayerAttachedEvent>(OnRelayPlayerAttached);
         SubscribeLocalEvent<RelayInputMoverComponent, LocalPlayerDetachedEvent>(OnRelayPlayerDetached);
         SubscribeLocalEvent<InputMoverComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
@@ -80,7 +81,7 @@ public sealed partial class MoverController : SharedMoverController
     {
         SetMoveInput(entity, MoveButtons.None);
         // WL-start:
-        if (_cfg.GetCVar(CCVars.InvertWalk))
+        if (_cfg.GetCVar(WLCVars.InvertWalk))
             OnInvertWalkChanged(true);
         // WL-end.
     }

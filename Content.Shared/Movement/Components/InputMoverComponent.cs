@@ -86,10 +86,10 @@ namespace Content.Shared.Movement.Components
         [ViewVariables]
         public bool InvertWalk;
 
-        // WL-end.
         [ViewVariables]
-        // public bool Sprinting => (HeldMoveButtons & MoveButtons.Walk) == 0x0; // Commented by WL
-        public bool Sprinting => ((HeldMoveButtons & MoveButtons.Walk) == 0) != InvertWalk; // WL
+        // public bool Sprinting => (HeldMoveButtons & MoveButtons.Walk) == 0x0;
+        public bool Sprinting => ((HeldMoveButtons & MoveButtons.Walk) == 0) != InvertWalk;
+        // WL-end.
 
         [ViewVariables(VVAccess.ReadWrite)]
         public bool CanMove = true;
