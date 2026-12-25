@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Created by discord:cherreshnia & discord:prazat911. Dune sprited by sadboiiiiiiiiiiiiiiiiiiiii (discord).",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "horns_long",
+            "directions": 4
+        }
+    ]
+}

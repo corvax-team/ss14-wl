@@ -1,0 +1,23 @@
+- type: marking
+  id: DemonCowEars
+  bodyPart: HeadSide
+  groupWhitelist: [Human, Felinid, Android]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/custom.rsi
+    state: cow_ears
+
+- type: marking
+  id: DemonEars
+  bodyPart: HeadSide
+  groupWhitelist: [Human, Felinid, Android]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/custom.rsi
+    state: demon_ears
+
+- type: marking
+  id: DemonElfEars
+  bodyPart: HeadSide
+  groupWhitelist: [Human, Felinid, Android]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/custom.rsi
+    state: ears_elf
