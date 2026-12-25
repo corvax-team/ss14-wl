@@ -183,6 +183,7 @@
       Push: 0.75
   - type: Grabber
     grabCooldowns:
+      Passive: 0.5
       Active: 0.7
       Hard: 1
     grabRespiration:

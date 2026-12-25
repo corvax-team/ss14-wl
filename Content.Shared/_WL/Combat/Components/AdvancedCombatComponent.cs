@@ -48,6 +48,9 @@ public sealed partial class AdvancedCombatComponent : Component
 
     [DataField]
     public HashSet<CombatIntent> AgressiveIntents = new();
+
+    [DataField]
+    public float DisarmRange = 1.5f;
 }
 
 [Serializable, NetSerializable]

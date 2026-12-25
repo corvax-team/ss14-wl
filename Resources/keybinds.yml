@@ -662,6 +662,9 @@ binds:
   key: B
   # WL-Changes: Resist end
   # WL-Changes-Start
+- function: Parry
+  type: State
+  key: Space
 - function: PaperDrawingUndo
   type: State
   key: Z

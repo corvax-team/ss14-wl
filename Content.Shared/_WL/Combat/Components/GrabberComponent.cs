@@ -53,6 +53,9 @@ public sealed partial class GrabberComponent : Component
 
     [DataField]
     public DamageSpecifier MaxGrabDamage = new();
+
+    [DataField]
+    public float Range = 1.5f;
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]

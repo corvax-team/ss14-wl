@@ -1273,3 +1273,6 @@ ShardCrystalRandom: CrystalShardSpawner
 
 # 2026-11-24 Corvax upstream
 DrinkShakeEmpty: DrinkShakeWhite
+
+# 2026-12-14
+ClothingOuterCoatDetectiveWhite: ClothingOuterTrenchcoatArmoredWhiteDetective

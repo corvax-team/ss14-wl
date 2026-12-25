@@ -58,6 +58,7 @@
       ClothingOuterBlazerClassicTan: 3
       ClothingOuterTrenchDark: 3
       ClothingOuterTrenchLight: 3
+      ClothingOuterTrenchWhite: 3
       ClothingOuterTrenchNoir: 3
   - name: vending-machine-category-headwear
     icon: { entity: ClothingHeadHatTophat }

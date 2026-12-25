@@ -269,11 +269,7 @@ namespace Content.Shared.Interaction
                 return true;
             }
 
-            //is this user trying to pull themself?
             if (Deleted(uid))
-                return false;
-
-            if (!InRangeUnobstructed(userEntity.Value, uid, popup: true))
                 return false;
 
             // WL-Changes: Combat start
@@ -285,10 +281,14 @@ namespace Content.Shared.Interaction
                 if (ev.Handled)
                     return false;
             }
+            // WL-Changes: Combat end
 
+            //is this user trying to pull themself?
             if (userEntity.Value == uid)
                 return false;
-            // WL-Changes: Combat end
+
+            if (!InRangeUnobstructed(userEntity.Value, uid, popup: true))
+                return false;
 
             _pullSystem.TogglePull(uid, userEntity.Value);
             return false;

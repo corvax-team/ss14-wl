@@ -65,6 +65,11 @@
     pylons:
     - Door
     - Firelock
+  # WL-Changes-Start
+  - type: Tag
+    tags:
+    - Wall
+  # WL-Changes-End
 
 - type: entity
   abstract: true
@@ -226,6 +231,7 @@
   - type: Tag
     tags:
     - Structure
+    - Wall # WL-Changes
   - type: Sprite
     sprite: Structures/Walls/meat.rsi
   - type: Icon
@@ -531,6 +537,7 @@
   - type: Tag
     tags:
     - SmeltingImmune
+    - Wall # WL-Changes
   # WL-Changes-Start
   - type: SoundInsulation
     rangeMultiplier: 0.2

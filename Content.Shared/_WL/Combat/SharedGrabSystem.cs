@@ -45,6 +45,7 @@ namespace Content.Shared._WL.Combat.Systems;
 public sealed partial class SharedGrabSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAdvancedCombatSystem _combat = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedGunSystem _guns = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
@@ -207,9 +208,12 @@ public sealed partial class SharedGrabSystem : EntitySystem
         return ent.Comp.HardGrabStages.Contains(ent.Comp.GrabStage);
     }
 
-    public void DoGrabAttack(Entity<GrabberComponent?> ent, Entity<GrabbableComponent?> target)
+    public void DoGrabAttack(Entity<GrabberComponent?> ent, Entity<GrabbableComponent?> target, ICommonSession? session = null)
     {
         if (!Resolve(ent, ref ent.Comp, false) || !Resolve(target, ref target.Comp, false))
+            return;
+
+        if (!_combat.InRange(ent, target, ent.Comp.Range, session))
             return;
 
         if (_pull.GetPulling(ent) is {} pulled &&

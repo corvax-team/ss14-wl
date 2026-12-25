@@ -39,6 +39,7 @@
     - EmpImplant
     - ScramImplant
     - DnaScramblerImplant
+    - ImitatorImplant # WL-changes
     - MicroBombImplant
     - MacroBombImplant
     - DeathAcidifierImplant
@@ -48,6 +49,7 @@
     - RadioImplant
     - ChameleonControllerImplant
     - VoiceMaskImplant
+    - RemoteDetonationImplant # WL-Changes
     deimplantFailureDamage:
       types:
         Cellular: 50

@@ -12,6 +12,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: publish
+    permissions: 
+      contents: read
+      id-token: write
     steps:
     - name: Fail if we are attempting to run on the master branch
       if: ${{GITHUB.REF_NAME == 'master' && github.repository == 'space-wizards/space-station-14'}}
@@ -91,10 +95,20 @@ jobs:
     - name: Route to direct IP
       run: echo "${{ secrets.CDN_DIRECT }} cdn.station14.ru" | sudo tee -a /etc/hosts
 
+    - name: Get a styx token
+      id: styx
+      env:
+        AUDIENCE: https://cdn.station14.ru/fork/${{ vars.FORK_ID }}
+      run: |
+        t=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+          "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$(jq -rn --arg a "$AUDIENCE" '$a|@uri')" | jq -er .value)
+        echo "::add-mask::$t"
+        echo "token=$t" >> "$GITHUB_OUTPUT"
+    
     - name: Publish version
       run: Tools/publish_multi_request.py
       env:
-        PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+        PUBLISH_TOKEN: ${{ steps.styx.outputs.token }}
         GITHUB_REPOSITORY: ${{ vars.GITHUB_REPOSITORY }}
         FORK_ID: ${{ vars.FORK_ID }}
 

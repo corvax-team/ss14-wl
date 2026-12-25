@@ -598,7 +598,7 @@
         factor: 0.75
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Arachnid ]
+          type: [ Animal, Arachnid ]
 # WL-changes-End
       - !type:AdjustReagent
         conditions:
