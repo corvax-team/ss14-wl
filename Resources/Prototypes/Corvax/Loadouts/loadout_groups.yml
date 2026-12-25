@@ -288,10 +288,25 @@
 - type: loadoutGroup
   id: BrigmedicMask
   name: loadout-group-brigmedic-mask
+  minLimit: 0 # WL-Changes: SecMask add
   loadouts:
   - BrigmedicSecurityMedicalRespirator #Corvax-WL-brigmedic-loadout-update
   - BrigmedicGasSecurity
   - BrigmedicMedicalSecurity
+  # WL-Changes-start: SecMask add
+  - SecurityMaskAlt
+  - BalaclavFabricBlack
+  - BalaclavFabricBlue
+  - BalaclavFabricGreen
+  - BalaclavFabricRed
+  - BalaclavFabricTan
+  - BalaclavSecBlackSkull
+  - BalaclavSecBlue
+  - BalaclavSecBlueSkull
+  - BalaclavSecGreen
+  - BalaclavSecRed
+  - BalaclavSecTan
+  # WL-Changes-end: SecMask add
 
 - type: loadoutGroup
   id: BrigmedicJumpsuit

@@ -79,6 +79,7 @@
   - PilotOuterClothing
   - SecurityBelt
   - SecurityShoes
+  - GasMaskSecurity # WL-Changes: SecMask add
   - SurvivalSecurity
   - Trinkets
   - WLNeck # WL-Changes: Neck add
@@ -118,6 +119,7 @@
   - SeniorOfficerBelt
   - SurvivalSecurity
   - Trinkets
+  - GasMaskSecurity # WL-Changes: SecMask add
   - WLNeck # WL-Changes: Neck add
   - InstructorBadges # WL-Changes
   - GroupSpeciesBreathToolSecurity
