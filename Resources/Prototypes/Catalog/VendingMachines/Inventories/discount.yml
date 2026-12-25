@@ -7,14 +7,32 @@
       FoodSnackCheesie: 3
       FoodSnackChips: 3
       FoodSnackBoritos: 3
-      DrinkEnergyDrinkCan: 4
+      # DrinkEnergyDrinkCan: 4 # WL-Changes
       FoodSnackPopcorn: 3
       FoodSnackEnergy: 3
       CigPackMixed: 2
       DiscountDanLighter: 1
       # WL-Changes-start
       FoodSnackWaterNut: 2
-      # WL-Changes-end
     contrabandInventory:
       FoodSnackDanDanNoodles: 3
       FoodBakedBunHoney: 3
+  - name: vending-machine-category-soft-drinks
+    icon: { entity: DrinkEnergyDrinkCan }
+    startingInventory:
+      DrinkEnergyDrinkCanSmall: 4
+      DrinkEnergyDrinkCan: 3
+      DrinkEnergyDrinkCanSmallWinter: 3
+      DrinkEnergyDrinkCanWinter: 2
+      DrinkEnergyDrinkCanSmallSpring: 3
+      DrinkEnergyDrinkCanSpring: 2
+      DrinkEnergyDrinkCanSmallAutumn: 3
+      DrinkEnergyDrinkCanAutumn: 2
+      DrinkEnergyDrinkCanSmallMint: 3
+      DrinkEnergyDrinkCanMint: 2
+      DrinkEnergyDrinkCanSmallSugarless: 4
+      DrinkEnergyDrinkCanSugarless: 3
+    # contrabandInventory:
+      # FoodSnackDanDanNoodles: 3
+      # FoodBakedBunHoney: 3
+      # WL-Changes-end
