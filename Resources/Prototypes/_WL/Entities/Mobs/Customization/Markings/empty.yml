@@ -14,3 +14,10 @@
 #   sprites:
 #   - sprite: _WL/Mobs/Customization/empty.rsi
 #     state: empty
+- type: marking
+  id: AndroidNoseEmpty
+  bodyPart: Snout
+  groupWhitelist: [ Android ]
+  sprites:
+  - sprite: _WL/Mobs/Customization/empty.rsi
+    state: empty

@@ -10,49 +10,49 @@
   parent: SecurityIcon
   id: SecurityIconDischarged
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_discharged
 
 - type: statusIcon
   parent: SecurityIcon
   id: SecurityIconIncarcerated
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_incarcerated
 
 - type: statusIcon
   parent: SecurityIcon
   id: SecurityIconParoled
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_paroled
 
 - type: statusIcon
   parent: SecurityIcon
   id: SecurityIconSuspected
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_suspected
 
 - type: statusIcon
   parent: SecurityIcon
   id: SecurityIconHostile
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_hostile
 
 - type: statusIcon
   parent: SecurityIcon
   id: SecurityIconEliminated
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_eliminated
 
 - type: statusIcon
   parent: SecurityIcon
   id: SecurityIconWanted
   icon:
-    sprite: /Textures/Interface/Misc/security_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/security_icons.rsi
     state: hud_wanted
 
 - type: statusIcon

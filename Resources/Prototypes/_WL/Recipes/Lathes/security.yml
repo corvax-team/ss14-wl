@@ -102,3 +102,12 @@
   materials:
     Steel: 1150
     Plastic: 550
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: SecurityTripwireAlarm
+  result: SecurityTripwireAlarm
+  materials:
+    Steel: 300
+    Glass: 200
+    Plastic: 200

@@ -26,6 +26,16 @@
   - type: Sprite
     sprite: Objects/Weapons/Grenades/clusterbang.rsi
     state: base-0
+  # WL-Changes-Start
+  - type: Sticky
+    whitelist:
+      tags:
+      - Wall
+    stickDelay: 1.5
+    unstickDelay: 1.5
+  - type: StickyVisualizer
+  - type: TripwireTrigger
+  # WL-Changes-End
 
 - type: entity
   parent: ClusterBang

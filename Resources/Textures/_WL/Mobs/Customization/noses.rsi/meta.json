@@ -1,0 +1,15 @@
+{
+  "version":1,
+  "size": {
+    "x":32,
+    "y":32
+  },
+  "copyright":"Created by tau271 (discord)",
+  "license":"CC-BY-SA-3.0",
+  "states": [
+    {
+      "name":"nose",
+      "directions":4
+    }
+  ]
+}

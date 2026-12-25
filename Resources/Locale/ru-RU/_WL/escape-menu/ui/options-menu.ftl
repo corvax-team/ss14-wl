@@ -11,3 +11,4 @@ ui-options-function-resist-function = Сопротивляться
 ui-options-general-combat-mode = Боевой режим
 ui-option-auto-toggle-combat-indicator = Автоматически переключать индикатор боевого режима
 ui-options-hotkey-invert-walk = Инверсия режимов ходьбы
+ui-options-function-parry = Парировать

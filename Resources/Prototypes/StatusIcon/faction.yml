@@ -7,7 +7,7 @@
     - Zombie
     - InitialInfected
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Zombie
 
 - type: statusIcon
@@ -19,7 +19,7 @@
     - InitialInfected
     - Zombie
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: InitialInfected
 
 - type: statusIcon
@@ -31,7 +31,7 @@
       - ShowAntagIcons
       - Revolutionary
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Revolutionary
 
 - type: statusIcon
@@ -43,7 +43,7 @@
       - ShowAntagIcons
       - Revolutionary
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: HeadRevolutionary
 
 - type: statusIcon
@@ -51,5 +51,5 @@
   priority: 0
   locationPreference: Right # Corvax-TypingIndicator
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Syndicate

@@ -7,7 +7,7 @@
   id: CommandIconGroup
   groupName: job-icon-group-command
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Captain
   icons:
   - JobIconCaptain
@@ -22,7 +22,7 @@
   id: CargoIconGroup
   groupName: job-icon-group-cargo
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: CargoTechnician
   icons:
   - JobIconQuarterMaster
@@ -33,7 +33,7 @@
   id: EngineeringIconGroup
   groupName: job-icon-group-engineering
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: StationEngineer
   icons:
   - JobIconChiefEngineer
@@ -46,7 +46,7 @@
   id: MedicalIconGroup
   groupName: job-icon-group-medical
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: MedicalDoctor
   icons:
   - JobIconChiefMedicalOfficer
@@ -63,7 +63,7 @@
   id: ScienceIconGroup
   groupName: job-icon-group-science
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Scientist
   icons:
   - JobIconResearchDirector
@@ -76,7 +76,7 @@
   id: SecurityIconGroup
   groupName: job-icon-group-security
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: SecurityOfficer
   icons:
   - JobIconHeadOfSecurity
@@ -91,7 +91,7 @@
   id: ServiceIconGroup
   groupName: job-icon-group-service
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: ServiceWorker
   icons:
   - JobIconHeadOfPersonnel
@@ -112,7 +112,7 @@
   id: TheatreIconGroup # Not exactly service workers, but not civilians either
   groupName: job-icon-group-theatre
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Clown
   icons:
   - JobIconClown
@@ -123,7 +123,7 @@
   id: CivilianIconGroup
   groupName: job-icon-group-civilian
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Passenger
   icons:
   - JobIconPassenger
@@ -133,7 +133,7 @@
   id: SiliconIconGroup
   groupName: job-icon-group-silicon
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Borg
   icons:
   - JobIconStationAi
@@ -143,7 +143,7 @@
   id: CentCommIconGroup
   groupName: job-icon-group-centcomm
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Nanotrasen
   icons:
   - JobIconNanotrasen
@@ -152,7 +152,7 @@
   id: TaskForceIconGroup
   groupName: job-icon-group-task-force
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: ERTLeader
   icons:
   - JobIconCBURN
@@ -168,7 +168,7 @@
   id: AntagonistIconGroup
   groupName: job-icon-group-antagonist
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Syndicate
   icons:
   - JobIconNinja
@@ -183,7 +183,7 @@
   id: MiscIconGroup # Anything that doesn't fit into any of the above categories
   groupName: job-icon-group-misc
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Sus
   icons:
   - JobIconCluwne
@@ -194,7 +194,7 @@
   id: BlankIconGroup
   groupName: job-icon-group-blank
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Unknown
   icons:
   - JobIconUnknown
@@ -204,7 +204,7 @@
   id: AdminIconGroup
   groupName: job-icon-group-admin
   sprite:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Admin
   icons:
   - JobIconAdmin
