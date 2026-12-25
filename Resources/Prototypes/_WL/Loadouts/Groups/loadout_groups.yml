@@ -146,6 +146,12 @@
   - LawyerClipboardSkirgan
   - WristwatchGoldFreealeq
   - HeadsetTacticScience
+  - ShoesCombat
+  - InsigniaOfKhayarin
+  - BootsCombatWornout
+  - LegalDepartmentTrench
+  - HeadsetTacticCargo
+  - SecurityJumpsuitUnique
 
 - type: loadoutGroup
   id: GasMaskSecurity
