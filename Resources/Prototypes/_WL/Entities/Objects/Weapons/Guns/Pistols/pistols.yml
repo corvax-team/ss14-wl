@@ -45,6 +45,11 @@
     sprite: _WL/Objects/Weapons/Guns/Pistols/TC-12.rsi
   - type: Item
     sprite: _WL/Objects/Weapons/Guns/Pistols/TC-12_inhands_64x.rsi
+    storedOffset: -6,-4
+    size: Small
+    shape:
+    - 0,0,2,0
+    - 0,1,0,1
   - type: Gun
     minAngle: 2
     maxAngle: 30
@@ -357,6 +362,90 @@
 # The Sacred Empire of Eden
 
 - type: entity
+  name: Parabellum
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolParabellum
+  suffix: Pistol
+  description: A short, self‑loading, stylish pistol in service with the Eden Empire, carried by most gendarmes for self‑defense. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/parabellum.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/parabellum.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 3
+    maxAngle: 20
+    angleIncrease: 7
+    angleDecay: 2
+    fireRate: 4.8
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+    projectileSpeed: 40
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/hpistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgePistol
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/hpistol_cock.ogg
+
+- type: entity
+  name: Paraimpellum
+  parent: WeaponPistolParabellum
+  id: WeaponPistolParaimpellum
+  suffix: Pistol
+  description: A short, self‑loading, stylish pistol in service with the Eden Empire, carried by most gendarmes for self‑defense. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/paraimpellum.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/paraimpellum.rsi
+  - type: Item
+    sprite: _WL/Objects/Weapons/Guns/Pistols/paraimpellum_inhands_64x.rsi
+    storedOffset: -6,-4
+    size: Small
+    shape:
+    - 0,0,2,0
+    - 0,1,0,1
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+      params:
+        volume: -10
+
+- type: entity
   name: Bernetti
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
   id: WeaponPistolBernetti10
@@ -401,7 +490,7 @@
 
 - type: entity
   name: Bernetti
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  parent: WeaponPistolBernetti10
   id: WeaponPistolBernetti15
   suffix: Pistol
   description: Smooth and semi‑automatic, for those who are ready to shoot with a stylish weapon using both hands, unafraid of pain. Feeds from .35 pistol magazines.
@@ -429,8 +518,66 @@
             - MagazinePistolHighCapacity
 
 - type: entity
+  name: Broomstick
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolBroomstick
+  suffix: Pistol
+  description: A formidable and precise weapon wielded by an officer of the Eden Empire. Just holding it in your hands, you can already feel the power that dominates your target. Feeds from .45 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/broomstick.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/broomstick.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 2
+    maxAngle: 15
+    angleIncrease: 2
+    angleDecay: 5
+    fireRate: 3.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+      params:
+        volume: 2
+        rolloffFactor: 0.5
+    projectileSpeed: 40
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineMagnum
+        insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/hpistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineMagnum
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeMagnum
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/hpistol_cock.ogg
+
+- type: entity
   name: Eagle
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseCentcommContraband] # Corvax-Contraband
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
   id: WeaponPistolEagle
   suffix: Pistol
   description: When the ears stop bleeding and you’re within arm’s reach of your target, Eagle becomes much more practical. Feeds from .45 pistol magazines.
@@ -523,6 +670,176 @@
     - Sidearm
     - SidearmNT
 
+- type: entity
+  name: Dualetta
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolDualetta10
+  suffix: Pistol
+  description: A smoothbore pistol with a large compensator that fires in bursts. Designed for stylish actors from films of a bygone era. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/dualetta.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/dualetta.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 2
+    maxAngle: 20
+    angleIncrease: 5
+    angleDecay: 7
+    fireRate: 5.5
+    availableModes:
+    - SemiAuto
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+    selectedMode: Burst
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+
+- type: entity
+  name: Dualetta
+  parent: WeaponPistolDualetta10
+  id: WeaponPistolDualetta15
+  suffix: Pistol
+  description: A smoothbore pistol with a large compensator that fires in bursts. Designed for stylish actors from films of a bygone era. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/dualetta.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/dualetta.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistolHighCapacity
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+  - type: Gun
+    minAngle: 2
+    maxAngle: 20
+    angleIncrease: 5
+    angleDecay: 7
+    fireRate: 5.5
+    availableModes:
+    - SemiAuto
+    - Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+    selectedMode: Burst
+
+- type: entity
+  name: Bilienetta
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolBilienetta10
+  suffix: Pistol
+  description: A smooth and semi‑automatic pistol of the old generation with a silencer. The choice of a professional who prefers the old school. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bilienetta.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bilienetta.rsi
+  - type: Item
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bilienetta_inhands_64x.rsi
+    storedOffset: -6,-4
+    size: Small
+    shape:
+    - 0,0,2,0
+    - 0,1,0,1
+  - type: Gun
+    minAngle: 2
+    maxAngle: 20
+    angleIncrease: 5
+    angleDecay: 7
+    fireRate: 5.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+      params:
+        volume: -10
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+
+- type: entity
+  name: Bilienetta
+  parent: WeaponPistolBilienetta10
+  id: WeaponPistolBilienetta15
+  suffix: Pistol
+  description: A smooth and semi‑automatic pistol of the old generation with a silencer. The choice of a professional who prefers the old school. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bilienetta.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bilienetta.rsi
+  - type: Item
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bilienetta_inhands_64x.rsi
+    storedOffset: -6,-4
+    size: Small
+    shape:
+    - 0,0,2,0
+    - 0,1,0,1
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistolHighCapacity
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+
 # Vitezstvi
 
 - type: entity
@@ -579,4 +896,74 @@
         whitelist:
           tags:
             - CartridgeCaselessRifle
+
+# Socialist Confederation
+
+- type: entity
+  name: C 10
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolC10
+  suffix: Pistol
+  description: The mass‑produced and fast C‑10 can easily scatter after being thrown against a wall. The very last option for a SocCon reservist in combat. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/c10.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/c10.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 0
+    maxAngle: 30
+    angleIncrease: 10
+    angleDecay: 100
+    fireRate: 6
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+
+- type: entity
+  name: C 10r
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolC10r
+  suffix: Pistol
+  description: The mass‑produced and fast C‑10 can easily scatter after being thrown against a wall. The very last option for a SocCon reservist in combat. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/c10r.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/c10r.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 0
+    maxAngle: 30
+    angleIncrease: 10
+    angleDecay: 100
+    fireRate: 6
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+      params:
+        volume: -10
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
 
