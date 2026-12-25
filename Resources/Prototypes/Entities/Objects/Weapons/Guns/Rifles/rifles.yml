@@ -177,6 +177,8 @@
     steps: 5
     zeroVisible: true
   - type: Appearance
+  - type: ParticleOnGunShotProjectile
+    effect: GunshotSmoke
 
 - type: entity
   parent: WeaponRifleLecter
