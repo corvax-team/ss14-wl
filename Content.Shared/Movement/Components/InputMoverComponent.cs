@@ -82,8 +82,14 @@ namespace Content.Shared.Movement.Components
         public const float SprintingSoundModifier = 3.5f;
         public const float WalkingSoundModifier = 1.5f;
 
+        // WL-start:
         [ViewVariables]
-        public bool Sprinting => (HeldMoveButtons & MoveButtons.Walk) == 0x0;
+        public bool InvertWalk;
+
+        [ViewVariables]
+        // public bool Sprinting => (HeldMoveButtons & MoveButtons.Walk) == 0x0;
+        public bool Sprinting => ((HeldMoveButtons & MoveButtons.Walk) == 0) != InvertWalk;
+        // WL-end.
 
         [ViewVariables(VVAccess.ReadWrite)]
         public bool CanMove = true;
@@ -93,6 +99,7 @@ namespace Content.Shared.Movement.Components
     public sealed class InputMoverComponentState : ComponentState
     {
         public MoveButtons HeldMoveButtons;
+        public bool InvertWalk; // WL
         public NetEntity? RelativeEntity;
         public Angle TargetRelativeRotation;
         public Angle RelativeRotation;
