@@ -46,12 +46,12 @@
     id: SecurityCadetPDA
     ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurityFilled
-    pocket1: WeaponPistolMk58
+#    pocket1: WeaponPistolMk58 # WL-changes: pistols update
     pocket2: BookSpaceLaw # Corvax-HyperLink
   storage:
     back:
     - Flash
-    - MagazinePistol
+#    - MagazinePistol # WL-changes: pistols update
 
 - type: chameleonOutfit
   id: SecurityCadetChameleonOutfit

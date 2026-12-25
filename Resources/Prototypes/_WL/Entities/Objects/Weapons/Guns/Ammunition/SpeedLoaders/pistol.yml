@@ -1,0 +1,167 @@
+- type: entity
+  abstract: true
+  parent: BaseSpeedLoaderMagnum
+  id: BaseSpeedLoader35
+  name: "speed loader (.35 auto)"
+  components:
+  - type: Tag
+    tags:
+      - SpeedLoader35
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+        - CartridgePistol
+    capacity: 8
+  - type: Sprite
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+
+- type: entity
+  parent: BaseSpeedLoader35
+  id: SpeedLoader35
+  name: "speed loader (.35 auto)"
+  description: Designed for the rapid loading of eight .35 auto cartridges into an empty revolver and for storing general‑purpose kinetic ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistol
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Pistol/pistol_speed_loader.rsi
+    layers:
+      - state: base
+        map: [ "enum.GunVisualLayers.Base" ]
+      - state: base-8
+        map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: base
+    steps: 9
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-ammo
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-ammo
+
+- type: entity
+  parent: SpeedLoader35
+  id: SpeedLoader35Empty
+  name: "speed loader (.35 auto)"
+  description: Designed for the rapid loading of eight .35 auto cartridges into an empty revolver and for storing general‑purpose kinetic ammunition.
+  suffix: Empty
+  components:
+  - type: BallisticAmmoProvider
+    proto: null
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Pistol/pistol_speed_loader.rsi
+    layers:
+      - state: base
+        map: [ "enum.GunVisualLayers.Base" ]
+      - state: base-8
+        map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: SpeedLoader35
+  id: SpeedLoader35Incendiary
+  name: "speed loader (.35 auto incendiary)"
+  description: Designed for the rapid loading of eight .35 auto cartridges into an empty revolver and for storing general‑purpose incendiary ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolIncendiary
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Pistol/pistol_speed_loader.rsi
+    layers:
+      - state: base
+        map: [ "enum.GunVisualLayers.Base" ]
+      - state: incendiary-8
+        map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-ammo
+      - state: inhand-left-stripe
+        color: "#d48d42"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-ammo
+      - state: inhand-right-stripe
+        color: "#d48d42"
+  - type: MagazineVisuals
+    magState: incendiary
+    steps: 9
+    zeroVisible: false
+
+- type: entity
+  parent: SpeedLoader35
+  id: SpeedLoader35Practice
+  name: "speed loader (.35 auto practice)"
+  description: Designed for the rapid loading of eight .35 auto cartridges into an empty revolver and for storing general‑purpose practice ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolPractice
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Pistol/pistol_speed_loader.rsi
+    layers:
+      - state: base
+        map: [ "enum.GunVisualLayers.Base" ]
+      - state: practice-8
+        map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-ammo
+      - state: inhand-left-stripe
+        color: "#d48d42"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-ammo
+      - state: inhand-right-stripe
+        color: "#d48d42"
+  - type: MagazineVisuals
+    magState: practice
+    steps: 9
+    zeroVisible: false
+
+- type: entity
+  parent: SpeedLoader35
+  id: SpeedLoader35Uranium
+  name: "speed loader (.35 auto uranium)"
+  description: Designed for the rapid loading of eight .35 auto cartridges into an empty revolver and for storing general‑purpose uranium ammunition.
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgePistolUranium
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Ammunition/SpeedLoaders/Pistol/pistol_speed_loader.rsi
+    layers:
+      - state: base
+        map: [ "enum.GunVisualLayers.Base" ]
+      - state: uranium-8
+        map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      - state: inhand-left-ammo
+      - state: inhand-left-stripe
+        color: "#d48d42"
+      right:
+      - state: inhand-right-mag
+      - state: inhand-right-ammo
+      - state: inhand-right-stripe
+        color: "#d48d42"
+  - type: MagazineVisuals
+    magState: uranium
+    steps: 9
+    zeroVisible: false

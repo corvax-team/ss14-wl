@@ -47,11 +47,11 @@
     id: BrigmedicPDA
     ears: ClothingHeadsetBrigmedic
     belt: ClothingBeltMedicalFilled
-    pocket1: WeaponPistolMk58 # WL-Changes: Pistol brigmed
+#    pocket1: WeaponPistolMk58 # WL-Changes: Pistol brigmed # 2-WL-changes: pistols update
   storage:
     back:
     - Flash
-    - MagazinePistol # WL-Changes: Pistol brigmed
+#    - MagazinePistol # WL-Changes: Pistol brigmed # 2-WL-changes: pistols update
 
 - type: chameleonOutfit
   id: BrigmedicChameleonOutfit

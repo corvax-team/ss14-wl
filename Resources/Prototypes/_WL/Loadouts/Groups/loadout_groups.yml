@@ -152,3 +152,14 @@
   - LegalDepartmentTrench
   - HeadsetTacticCargo
   - SecurityJumpsuitUnique
+
+- type: loadoutGroup
+  id: SecurityWeapon
+  name: loadout-group-security-weapon
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - PistolSecMk75B
+  - PistolSecMk58
+  - PistolSecTc17
+  - PistolSecArgenti

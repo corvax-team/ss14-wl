@@ -30,11 +30,14 @@
           tags:
             - KitchenCartridge
 
+# CentComm
+
 - type: entity
-  name: TC 12
-  parent: [BaseWeaponPistol]
-  id: WeaponPistolTC12
+  name: tc 12
+  parent: [BaseWeaponPistol, BaseCorvaxContraband434DepartmentsSecurity, BaseCentcommContraband]
+  id: WeaponPistolTc12
   description: It's a good pistol that was adopted by Nanotrasen structures much later than the MK, but it hasn't become weaker.
+  suffix: Pistol
   components:
   - type: Sprite
     sprite: _WL/Objects/Weapons/Guns/Pistols/TC-12.rsi
@@ -43,17 +46,17 @@
   - type: Item
     sprite: _WL/Objects/Weapons/Guns/Pistols/TC-12_inhands_64x.rsi
   - type: Gun
-    minAngle: 1
-    maxAngle: 5
-    angleIncrease: 1
-    angleDecay: 3
-    fireRate: 5
+    minAngle: 2
+    maxAngle: 30
+    angleIncrease: 10
+    angleDecay: 100
+    fireRate: 6
     availableModes:
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
       params:
-        volume: -7
+        volume: -10
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -77,3 +80,503 @@
     - Sidearm
     - SidearmNT
     - TC12
+
+- type: entity
+  name: Dorado
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseCentcommContraband] # Corvax-Contraband
+  id: WeaponPistolDorado
+  suffix: Pistol
+  description: When the ears stop bleeding and you’re within arm’s reach of your target, Dorado becomes much more practical. The custom gold version has an even more impressive appearance due to the compensator. Feeds from .45 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/dorado.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/dorado.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 1
+    maxAngle: 45
+    angleIncrease: 15
+    angleDecay: 9
+    fireRate: 3.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+      params:
+        volume: 2
+        rolloffFactor: 0.5
+    projectileSpeed: 60
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineMagnum
+        insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/hpistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineMagnum
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeMagnum
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/hpistol_cock.ogg
+
+- type: entity
+  name: mk 75
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseCentcommContraband] # Corvax-Contraband
+  id: WeaponPistolMk75
+  description: The latest automatic pistol adopted by NanoTrasen’s rapid response units. It has a device under the barrel for securing an additional magazine. Feeds from .35 pistol magazines.
+  suffix: Pistol
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/mk75.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/mk75.rsi
+  - type: Item
+    storedOffset: 0,0
+    size: Small
+    shape:
+    - 0,0,1,1
+    - 0,1,0,1
+  - type: Gun
+    minAngle: 2
+    maxAngle: 17
+    angleIncrease: 2
+    angleDecay: 14
+    fireRate: 5
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - type: ItemSlots
+    slots:
+      storage:
+        name: Storage
+        startingItem: MagazinePistol
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 3
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgePistol
+  - type: ItemMapper
+    containerWhitelist:
+    - storage
+    mapLayers:
+      storage:
+        whitelist:
+          tags:
+          - MagazinePistol
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+      storage: !type:ContainerSlot {}
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+
+# Security
+
+- type: entity
+  name: mk 75 b
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolMk75B
+  suffix: Pistol
+  description: The newest automatic pistol. Option “B” saves manufacturers a lot of money due to the absence of automation and magazine mounting. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/mk75.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/mk75.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 2
+    maxAngle: 21
+    angleIncrease: 3
+    angleDecay: 12
+    fireRate: 5.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - type: StealTarget
+    stealGroup:
+    - OfficerHandgun
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+
+- type: entity
+  name: tc 17
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolTc17
+  suffix: Pistol
+  description: A semi-automatic pistol manufactured by NanoTrasen's Small Arms Division. The durable plastic frame, printed using a 3D printer, significantly reduces shooting accuracy. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/tc17.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/tc17.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 2
+    maxAngle: 20
+    angleIncrease: 3
+    angleDecay: 12
+    fireRate: 6
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - type: StealTarget
+    stealGroup:
+    - OfficerHandgun
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+
+# Syndicate
+
+- type: entity
+  name: Anaconda
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSyndicateContraband] # Corvax-Contraband
+  id: WeaponPistolAnaconda
+  suffix: Pistol
+  description: When the ears stop bleeding and you’re within arm’s reach of your target, the Anaconda becomes much more practical. Now in the colors of the Syndicate. Feeds from .45 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/anaconda.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/anaconda.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 1
+    maxAngle: 45
+    angleIncrease: 15
+    angleDecay: 9
+    fireRate: 3.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+      params:
+        volume: 2
+        rolloffFactor: 0.5
+    projectileSpeed: 60
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineMagnum
+        insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/hpistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineMagnum
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeMagnum
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmSyndie
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/hpistol_cock.ogg
+
+# The Sacred Empire of Eden
+
+- type: entity
+  name: Bernetti
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolBernetti10
+  suffix: Pistol
+  description: Smooth and semi‑automatic, for those who are ready to shoot with a stylish weapon using both hands, unafraid of pain. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bernetti.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bernetti.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 2
+    maxAngle: 20
+    angleIncrease: 5
+    angleDecay: 7
+    fireRate: 5.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistol
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+
+- type: entity
+  name: Bernetti
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolBernetti15
+  suffix: Pistol
+  description: Smooth and semi‑automatic, for those who are ready to shoot with a stylish weapon using both hands, unafraid of pain. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bernetti.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/bernetti.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistolHighCapacity
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistol
+            - MagazinePistolHighCapacity
+
+- type: entity
+  name: Eagle
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseCentcommContraband] # Corvax-Contraband
+  id: WeaponPistolEagle
+  suffix: Pistol
+  description: When the ears stop bleeding and you’re within arm’s reach of your target, Eagle becomes much more practical. Feeds from .45 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/eagle.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/eagle.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    minAngle: 1
+    maxAngle: 45
+    angleIncrease: 15
+    angleDecay: 9
+    fireRate: 3.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+      params:
+        volume: 2
+        rolloffFactor: 0.5
+    projectileSpeed: 60
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineMagnum
+        insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/hpistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazineMagnum
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeMagnum
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/hpistol_cock.ogg
+
+# Konfederation Of Orion States
+
+- type: entity
+  name: HiPoint
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolHiPoint
+  suffix: Pistol
+  description: A modern pistol that has recently been adopted by the forces of the Confederation of Orion States. Exceptionally accurate due to its highly precise design. Feeds from .35 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/hipoint.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/hipoint.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: ChamberMagazineAmmoProvider
+    autoEject: true
+  - type: Gun
+    minAngle: 0
+    maxAngle: 5
+    angleIncrease: 1
+    angleDecay: 5
+    fireRate: 4.2
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+
+# Vitezstvi
+
+- type: entity
+  name: Silex
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponPistolSilex
+  suffix: Pistol
+  description: A pistol for futuristic security guards from private military companies, featuring an integrated suppressor. Feeds from .25 pistol magazines.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Pistols/silex.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Pistols/silex.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: null
+  - type: Gun
+    minAngle: 2
+    maxAngle: 8
+    angleIncrease: 1
+    angleDecay: 14
+    fireRate: 6
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+      params:
+        volume: -14
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazinePistolCaselessRifle
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MagazinePistolCaselessRifle
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeCaselessRifle
+

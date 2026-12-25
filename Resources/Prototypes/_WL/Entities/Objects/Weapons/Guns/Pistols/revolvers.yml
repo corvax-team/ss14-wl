@@ -1,0 +1,111 @@
+# Security
+
+- type: entity
+  name: Argenti
+  parent: [BaseWeaponRevolver, BaseSecurityContraband]
+  id: WeaponRevolverArgenti
+  suffix: Revolver
+  description: A short revolver for self‑defense, popular on the Frontier. Although the design with an extended cylinder is somewhat outdated, an experienced shooter will know how to use it effectively. It holds 8 rounds of .35 Auto caliber.
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/argenti.rsi
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/argenti.rsi
+  - type: Gun
+    fireRate: 3
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags:
+        - CartridgePistol
+        - SpeedLoader35
+    proto: CartridgePistol
+    capacity: 8
+    chambers: [ True, True, True, True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null, null, null, null ]
+  - type: Appearance
+
+- type: entity
+  name: Judge
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponRevolverJudge
+  description: The Judge revolver, manufactured by NanoTrasen, has an impressive appearance, which is why it is popular among DSB detectives. It holds 6 rounds of .45 Magnum caliber.
+  suffix: Revolver
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/judge.rsi
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/judge.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    fireRate: 1.5
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ True, True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null, null ]
+  - type: StealTarget
+    stealGroup:
+    - OfficerHandgun
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+    - Inspector
+
+# CentComm
+
+- type: entity
+  name: Ambarino
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseCentcommContraband] # Corvax-Contraband
+  id: WeaponRevolverAmbarino
+  description: The custom version of the Judge revolver, manufactured by NanoTrasen, has an impressive appearance, which is why it is popular among high‑ranking employees of the Central Command. The gold variant has an even more impressive appearance due to the compensator. It holds 6 rounds of .45 Magnum caliber.
+  suffix: Revolver
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/ambarino.rsi
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/ambarino.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    fireRate: 1.5
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ True, True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null, null ]
+  - type: StealTarget
+    stealGroup:
+    - OfficerHandgun
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
+
+# The Sacred Empire of Eden
+
+- type: entity
+  name: Cowboy
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseSecurityContraband] # Corvax-Contraband
+  id: WeaponRevolverCowboy
+  description: A revolver that is outdated for almost the entire Orion Arm, but remains in service with the guard of the Holy Empire of Eden. It uses .45 Magnum caliber cartridges.
+  suffix: Revolver
+  components:
+  - type: Sprite
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/cowboy.rsi
+  - type: Clothing
+    sprite: _WL/Objects/Weapons/Guns/Revolvers/cowboy.rsi
+  - type: Item
+    storedOffset: 0,-2
+  - type: Gun
+    fireRate: 1.8
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ True, True, True, True, True, True ]
+    ammoSlots: [ null, null, null, null, null, null ]
+  - type: StealTarget
+    stealGroup:
+    - OfficerHandgun
+  - type: Tag
+    tags:
+    - Sidearm
+    - SidearmNT
