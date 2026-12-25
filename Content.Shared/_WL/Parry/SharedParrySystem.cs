@@ -16,6 +16,7 @@ using System.Numerics;
 using Robust.Shared.Audio.Systems;
 using Content.Shared.Effects;
 using Content.Shared.Alert;
+using Content.Shared.Hands;
 
 namespace Content.Shared._WL.Parry;
 
@@ -177,7 +178,7 @@ public abstract partial class SharedParrySystem : EntitySystem
         return true;
     }
 
-    private void TryBreakParry(EntityUid uid, ActiveParryComponent activeParry)
+    private void TryBreakParry(EntityUid uid, ActiveParryComponent activeParry, bool playSound = true)
     {
         if (!TryComp<ParryComponent>(activeParry.Weapon, out var parry))
             return;
@@ -185,12 +186,19 @@ public abstract partial class SharedParrySystem : EntitySystem
         parry.NextParryTime = _timing.CurTime + parry.ParryCooldown;
         Dirty(activeParry.Weapon, parry);
 
-        if (_net.IsServer && parry.ParrySound is not null)
+        if (_net.IsServer && playSound && parry.ParrySound is not null)
             _audioSystem.PlayPvs(parry.ParrySound, uid);
 
         RemComp<ActiveParryComponent>(uid);
         _movementSpeed.RefreshMovementSpeedModifiers(uid);
         _alertsSystem.ClearAlert(uid, parry.ParryAlertProtoId);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnParryWeaponUnequipped(Entity<ActiveParryComponent> ent, ref DidUnequipHandEvent args)
+    {
+        if (args.Unequipped == ent.Comp.Weapon)
+            TryBreakParry(ent.Owner, ent.Comp, false);
     }
 
     #endregion
