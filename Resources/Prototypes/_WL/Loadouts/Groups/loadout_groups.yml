@@ -116,6 +116,16 @@
   - FacescarfBlack
   - FacescarfWhite
   - FacescarfBlue
+  - RedShoulderScarf
+  - BlueShoulderScarf
+  - GreenShoulderScarf
+  - BlackShoulderScarf
+  - BrownShoulderScarf
+  - CyanShoulderScarf
+  - OrangeShoulderScarf
+  - PurpleShoulderScarf
+  - WhiteShoulderScarf
+  - PinkShoulderScarf
 
 - type: loadoutGroup
   id: PhotoGroup
