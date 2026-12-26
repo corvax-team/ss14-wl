@@ -75,6 +75,8 @@
   - type: Tag
     tags:
     - SMG
+  - type: ParticleOnGunShotProjectile
+    effect: GunshotSmoke
   # White-List components end
 
 - type: entity

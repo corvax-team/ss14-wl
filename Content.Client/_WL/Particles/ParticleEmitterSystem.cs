@@ -4,7 +4,7 @@ namespace Content.Client._WL.Particles;
 
 /// <summary>
 /// Spawns a particle effect on this client when an entity with
-/// <see cref="ParticleEmitterComponent"/> is initialized (including on PVS re-entry).
+/// <see cref="WLParticleEmitterComponent"/> is initialized (including on PVS re-entry).
 /// </summary>
 public sealed partial class ParticleEmitterSystem : EntitySystem
 {
@@ -14,14 +14,8 @@ public sealed partial class ParticleEmitterSystem : EntitySystem
     // Track emitter references so we can stop them when the entity leaves PVS or is removed.
     private readonly Dictionary<EntityUid, ActiveEmitter> _activeEmitters = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<ParticleEmitterComponent, ComponentInit>(OnCompInit);
-        SubscribeLocalEvent<ParticleEmitterComponent, ComponentShutdown>(OnCompShutdown);
-    }
-
-    private void OnCompInit(Entity<ParticleEmitterComponent> ent, ref ComponentInit args)
+    [SubscribeLocalEvent]
+    private void OnCompInit(Entity<WLParticleEmitterComponent> ent, ref ComponentInit args)
     {
         // Stop any lingering emitter from a previous PVS cycle for this entity.
         if (_activeEmitters.TryGetValue(ent.Owner, out var old))
@@ -44,7 +38,8 @@ public sealed partial class ParticleEmitterSystem : EntitySystem
         _activeEmitters[ent.Owner] = emitter;
     }
 
-    private void OnCompShutdown(Entity<ParticleEmitterComponent> ent, ref ComponentShutdown args)
+    [SubscribeLocalEvent]
+    private void OnCompShutdown(Entity<WLParticleEmitterComponent> ent, ref ComponentShutdown args)
     {
         if (_activeEmitters.Remove(ent.Owner, out var emitter))
             _particles.RemoveParticle(emitter);

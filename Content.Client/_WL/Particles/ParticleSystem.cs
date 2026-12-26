@@ -1,6 +1,5 @@
 using System.Numerics;
 using Content.Shared._WL.Particles;
-using Content.Shared.CCVar;
 using Content.Shared._WL.CCVars;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -84,7 +83,7 @@ public sealed partial class ParticleSystem : EntitySystem
     /// </summary>
     private const int IgnoreQualityMaxParticles = 64;
 
-    #region =^..^= Particle System API =^..^=
+    #region Particle System API
     public override void Initialize()
     {
         base.Initialize();
@@ -213,7 +212,7 @@ public sealed partial class ParticleSystem : EntitySystem
         emitter.Overrides ??= new ParticleRuntimeOverrides();
         var dst = emitter.Overrides;
 
-        // ᓚᘏᗢ <( here lies the "UNHOLY IF STATEMENT BLOCK AND DESPAIR" you were not missed.
+        // here lies the "UNHOLY IF STATEMENT BLOCK AND DESPAIR" you were not missed.
         // Anyway we override everything in this big block
         dst.StartColor = src.StartColor ?? dst.StartColor;
         dst.EndColor = src.EndColor ?? dst.EndColor;
@@ -354,7 +353,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
     #endregion
 
-    #region =^..^= Emitter Internals =^..^=
+    #region Emitter Internals
 
     // <summary>Creates a new ActiveEmitter from a prototype and initial state.</summary>
     private ActiveEmitter CreateEmitter(ParticleEffectPrototype proto, MapCoordinates coords, EntityUid? attached)
@@ -723,7 +722,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
     #endregion
 
-    #region =^..^= Helpers =^..^=
+    #region Helpers
 
     /// <summary>
     /// Advances a single live particle's simulation by one step.
@@ -845,41 +844,41 @@ public sealed partial class ParticleSystem : EntitySystem
         switch (emitter.Proto.Sprite)
         {
             case SpriteSpecifier.Rsi rsi:
+            {
+                RSI? resource;
+                try
                 {
-                    RSI? resource;
-                    try
-                    {
-                        var path = rsi.RsiPath.IsRooted
+                    var path = rsi.RsiPath.IsRooted
                             ? rsi.RsiPath
                             : SpriteSpecifierSerializer.TextureRoot / rsi.RsiPath;
-                        resource = _resourceCache.GetResource<RSIResource>(path).RSI;
-                    }
-                    catch
-                    {
-                        _frameResolveFailures.Add(protoId);
-                        return;
-                    }
-
-                    if (!resource.TryGetState(rsi.RsiState, out var state))
-                    {
-                        _frameResolveFailures.Add(protoId);
-                        return;
-                    }
-
-                    frames = state.GetFrames(RsiDirection.South);
-                    delays = state.GetDelays();
-                    break;
+                    resource = _resourceCache.GetResource<RSIResource>(path).RSI;
                 }
-            case SpriteSpecifier.Texture tex:
+                catch
                 {
-                    try { frames = new[] { _spriteSystem.Frame0(tex) }; }
-                    catch
-                    {
-                        _frameResolveFailures.Add(protoId);
-                        return;
-                    }
-                    break;
+                    _frameResolveFailures.Add(protoId);
+                    return;
                 }
+
+                if (!resource.TryGetState(rsi.RsiState, out var state))
+                {
+                    _frameResolveFailures.Add(protoId);
+                    return;
+                }
+
+                frames = state.GetFrames(RsiDirection.South);
+                delays = state.GetDelays();
+                break;
+            }
+            case SpriteSpecifier.Texture tex:
+            {
+                try { frames = new[] { _spriteSystem.Frame0(tex) }; }
+                catch
+                {
+                    _frameResolveFailures.Add(protoId);
+                    return;
+                }
+                break;
+            }
             default:
                 _frameResolveFailures.Add(protoId);
                 return;
@@ -897,21 +896,21 @@ public sealed partial class ParticleSystem : EntitySystem
             case EmissionShapeType.Point:
                 return Vector2.Zero;
             case EmissionShapeType.CircleEdge:
-                {
-                    var a = _random.NextFloat(0f, MathF.PI * 2f);
-                    return new Vector2(MathF.Cos(a), MathF.Sin(a)) * shape.Radius;
-                }
+            {
+                var a = _random.NextFloat(0f, MathF.PI * 2f);
+                return new Vector2(MathF.Cos(a), MathF.Sin(a)) * shape.Radius;
+            }
             case EmissionShapeType.CircleFill:
-                {
-                    var a = _random.NextFloat(0f, MathF.PI * 2f);
-                    var r = shape.Radius * MathF.Sqrt(_random.NextFloat(0f, 1f));
-                    return new Vector2(MathF.Cos(a), MathF.Sin(a)) * r;
-                }
+            {
+                var a = _random.NextFloat(0f, MathF.PI * 2f);
+                var r = shape.Radius * MathF.Sqrt(_random.NextFloat(0f, 1f));
+                return new Vector2(MathF.Cos(a), MathF.Sin(a)) * r;
+            }
             case EmissionShapeType.Box:
-                {
-                    return new Vector2(_random.NextFloat(-shape.BoxExtents.X, shape.BoxExtents.X),
+            {
+                return new Vector2(_random.NextFloat(-shape.BoxExtents.X, shape.BoxExtents.X),
                                        _random.NextFloat(-shape.BoxExtents.Y, shape.BoxExtents.Y));
-                }
+            }
             default:
                 return Vector2.Zero;
         }
@@ -919,9 +918,8 @@ public sealed partial class ParticleSystem : EntitySystem
 
     #endregion
 
-    #region =^..^= Curve Samplers =^..^=
+    #region Curve Samplers
 
-    // ᓚᘏᗢ <( math scares me
     public static float SampleCurve(List<ParticleCurveKey> curve, float t)
     {
         if (curve.Count == 0)
@@ -1011,7 +1009,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
     #endregion
 
-    #region =^..^= Value Noise =^..^=
+    #region Value Noise
 
     /// <summary>
     /// A simple 2D value noise function for particle turbulence. Not Perlin or Simplex, just a grid of random values with smooth interpolation.
@@ -1032,11 +1030,9 @@ public sealed partial class ParticleSystem : EntitySystem
         var c = Hash(ix, iy + 1);
         var d = Hash(ix + 1, iy + 1);
 
-        // ᓚᘏᗢ <( maths scare me what do these letters mean
         return a + (b - a) * fx + (c - a) * fy + (d - b - c + a) * fx * fy;
     }
 
-    // ᓚᘏᗢ <( random bullshit go
     private static float Hash(int x, int y)
     {
         var n = x + y * 57;

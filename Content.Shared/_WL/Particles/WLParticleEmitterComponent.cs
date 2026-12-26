@@ -7,7 +7,7 @@ namespace Content.Shared._WL.Particles;
 /// Spawns a particle effect on this entity when it initializes.
 /// </summary>
 [RegisterComponent]
-public sealed partial class ParticleEmitterComponent : Component
+public sealed partial class WLParticleEmitterComponent : Component
 {
     /// <summary>The particle effect to emit.</summary>
     [DataField(required: true)]

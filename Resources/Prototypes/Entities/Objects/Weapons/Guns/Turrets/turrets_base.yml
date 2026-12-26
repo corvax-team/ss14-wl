@@ -96,6 +96,8 @@
   - type: BallisticAmmoProvider
     proto: CartridgeCaselessRifle
     capacity: 500
+  - type: ParticleOnGunShotProjectile
+    effect: GunshotSmoke
 
 - type: entity
   abstract: true

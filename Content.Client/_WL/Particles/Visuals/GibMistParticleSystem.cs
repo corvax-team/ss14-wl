@@ -11,14 +11,9 @@ public sealed partial class GibMistParticleSystem : EntitySystem
 {
     [Dependency] private ParticleSystem _particles = default!;
 
-    private static readonly ProtoId<ParticleEffectPrototype> MistEffect = "SfGibMist";
+    private static readonly ProtoId<ParticleEffectPrototype> MistEffect = "GibMist";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeNetworkEvent<GibMistParticleEvent>(OnGibMist);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGibMist(GibMistParticleEvent ev)
     {
         var emitter = _particles.SpawnEffect(MistEffect, ev.Coords);

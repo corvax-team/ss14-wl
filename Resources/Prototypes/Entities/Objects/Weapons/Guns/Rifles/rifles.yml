@@ -64,12 +64,14 @@
     sound:
       collection: RiflesDrop
   # Goobstation edit end
-  # White-List components
+  # WL-Changes-Start
   - type: Execution
   - type: Tag
     tags:
     - Rifle
-  # White-List components end
+  - type: ParticleOnGunShotProjectile
+    effect: GunshotSmoke
+  # WL-Changes-End
 
 - type: entity
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRifle, BaseSecurityContraband] # Corvax-Contraband
@@ -177,8 +179,6 @@
     steps: 5
     zeroVisible: true
   - type: Appearance
-  - type: ParticleOnGunShotProjectile
-    effect: GunshotSmoke
 
 - type: entity
   parent: WeaponRifleLecter

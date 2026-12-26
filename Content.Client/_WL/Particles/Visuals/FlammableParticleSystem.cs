@@ -15,8 +15,8 @@ public sealed partial class FlammableParticleSystem : EntitySystem
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
-    private static readonly ProtoId<ParticleEffectPrototype> FireEffect = "SfFireContinuous";
-    private static readonly ProtoId<ParticleEffectPrototype> SmokeEffect = "SfFireSmoke";
+    private static readonly ProtoId<ParticleEffectPrototype> FireEffect = "FireContinuous";
+    private static readonly ProtoId<ParticleEffectPrototype> SmokeEffect = "FireSmoke";
 
     private const float MaxStacks = 10f;
 
@@ -29,13 +29,7 @@ public sealed partial class FlammableParticleSystem : EntitySystem
 
     private readonly Dictionary<EntityUid, FireState> _active = new();
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<FlammableComponent, AppearanceChangeEvent>(OnAppearanceChange);
-        SubscribeLocalEvent<FlammableComponent, ComponentShutdown>(OnShutdown);
-    }
-
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(Entity<FlammableComponent> ent, ref AppearanceChangeEvent args)
     {
         if (!_appearance.TryGetData(ent, FireVisuals.OnFire, out bool onFire))
@@ -80,6 +74,7 @@ public sealed partial class FlammableParticleSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<FlammableComponent> ent, ref ComponentShutdown args)
     {
         if (_active.Remove(ent, out var state))

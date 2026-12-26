@@ -76,6 +76,8 @@
   # Goobstation edit end
   # White-List components
   - type: Execution
+  - type: ParticleOnGunShotProjectile
+    effect: GunshotSmoke
   # White-List components end
 
 - type: entity
