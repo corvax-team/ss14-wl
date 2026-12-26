@@ -45,6 +45,13 @@
     color: "#a8ffd9"
   - type: StaticPrice
     price: 5000
+# WL-Changes: BS start
+  - type: SimpleSource
+    id: GravGen
+    points:
+      points:
+        Mech: 1500
+# WL-Changes: BS end
 
 - type: entity
   parent: BaseGravityGenerator # StructureHealthMachineMassive

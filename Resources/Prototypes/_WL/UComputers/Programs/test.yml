@@ -1,0 +1,11 @@
+- type: program
+  id: StaticProgram
+  name: program-static-name
+  icon:
+    sprite: _WL/Structures/Machines/universal_computers.rsi
+    state: mining
+  uIKey: enum.StationaryComputerUiKey.Key
+  uIData:
+    type: StationaryComputerBUI
+  components:
+    - type: StationaryComputer
