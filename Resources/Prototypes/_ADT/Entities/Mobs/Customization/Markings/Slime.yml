@@ -1,0 +1,26 @@
+- type: marking
+  id: SlimeRabbitAntennae
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  groupWhitelist: [Slime]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Slime/custom.rsi
+    state: rabbit-antennae
+
+- type: marking
+  id: SlimeRabbitEars
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  groupWhitelist: [Slime]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Slime/custom.rsi
+    state: rabbit-ears
+
+- type: marking
+  id: SlimeButterflyWings
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Slime]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Slime/custom.rsi
+    state: butterfly_wings

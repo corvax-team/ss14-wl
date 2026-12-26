@@ -1,0 +1,66 @@
+- type: marking
+  id: DemonTail1
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: tail
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: demon_tail
+
+- type: marking
+  id: DemonTailLong
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: tail
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: long
+
+- type: marking
+  id: DemonTailUp
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: tail
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: up
+
+ # Corvax-Wega Animated Tail demons
+- type: marking
+  id: DemonTail1Animated
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: tail_waggin
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: demon_tail_waggin
+
+- type: marking
+  id: DemonTailLongAnimated
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: tail_waggin
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: long_waggin
+
+- type: marking
+  id: DemonTailUpAnimated
+  bodyPart: Tail
+  markingCategory: Tail
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: tail_waggin
+  - sprite: _ADT/Mobs/Customization/Demon/tails_of_demons.rsi
+    state: up_waggin

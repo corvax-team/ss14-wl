@@ -1,0 +1,163 @@
+#Start-customization-Uma-ADT
+- type: marking
+  id: ADTVulpkanin_skullBreast
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_skull_breast
+
+- type: marking
+  id: ADTVulpkanin_spots
+  bodyPart: Chest
+  markingCategory: Overlay
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_spots
+
+- type: marking
+  id: ADTVulpkanin_spots2
+  bodyPart: Chest
+  markingCategory: Overlay
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_spots2
+
+- type: marking
+  id: ADTVulpkanin_tattoo
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_tattoo
+
+- type: marking
+  id: ADTVulpkanin_wingsBack
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_wings_back
+
+- type: marking
+  id: ADTVulpkanin_bigscarRight
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_bigscar_right
+
+- type: marking
+  id: ADTVulpkanin_binding
+  bodyPart: Chest
+  markingCategory: Overlay
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_binding
+
+- type: marking
+  id: ADTVulpkanin_lineLeft
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_line_left
+
+- type: marking
+  id: ADTVulpkanin_lineRight
+  bodyPart: Head
+  markingCategory: Head
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_line_right
+
+- type: marking
+  id: ADTVulpkaninRunes
+  bodyPart: Chest
+  markingCategory: Overlay
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_runes
+
+- type: marking
+  id: ADTVulpkaninScar2Left
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_scar2_left
+
+- type: marking
+  id: ADTVulpkaninScar2Right
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_scar2_right
+
+- type: marking
+  id: ADTVulpkaninScar3Left
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_scar3_left
+
+- type: marking
+  id: ADTVulpkaninScar3Right
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_scar3_right
+
+- type: marking
+  id: ADTVulpkaninScar4Left
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_scar4_left
+
+- type: marking
+  id: ADTVulpkaninScar4Right
+  bodyPart: Chest
+  markingCategory: Chest
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_scar4_right
+
+- type: marking
+  id: ADTVulpkaninSkeleton
+  bodyPart: Chest
+  markingCategory: Overlay
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_skeleton
+
+- type: marking
+  id: ADTVulpkaninSkull
+  bodyPart: Chest
+  markingCategory: Overlay
+  groupWhitelist: [Vulpkanin]
+  sprites:
+    - sprite: _ADT/Mobs/Customization/Vulpkanin/vulpkanin_customization_adt.rsi
+      state: vulp_skull
+#END-customization-Uma-ADT
