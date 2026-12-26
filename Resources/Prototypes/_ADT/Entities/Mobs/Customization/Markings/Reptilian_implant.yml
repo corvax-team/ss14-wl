@@ -9,7 +9,7 @@
 
 - type: marking
   id: ReptilianImplantCybersunArmR
-  bodyPart: LArm
+  bodyPart: RArm
   markingCategory: Arms
   groupWhitelist: [Reptilian]
   sprites:
@@ -18,7 +18,7 @@
 
 - type: marking
   id: ReptilianImplantCybersunLegL
-  bodyPart: RLeg
+  bodyPart: LLeg
   markingCategory: Legs
   groupWhitelist: [Reptilian]
   sprites:
@@ -45,7 +45,7 @@
 
 - type: marking
   id: ReptilianImplantCybersunFootR
-  bodyPart: LFoot
+  bodyPart: RFoot
   markingCategory: Legs
   groupWhitelist: [Reptilian]
   sprites:
@@ -63,7 +63,7 @@
 
 - type: marking
   id: ReptilianImplantCybersunHandR
-  bodyPart: LHand
+  bodyPart: RHand
   markingCategory: Arms
   groupWhitelist: [Reptilian]
   sprites:
