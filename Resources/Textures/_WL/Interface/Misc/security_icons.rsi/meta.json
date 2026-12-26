@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Hud sprites from https://github.com/tgstation/tgstation/blob/7f654b6e8e59021607a9e888dfeb79920401c372/icons/mob/huds/hud.dmi. hud_hostile and hud_eliminated by B_Kirill",
+  "copyright": "Letter icons by svarshiksatanist 414799795463651332 on discord",
+  "copyright": "Resprite by: tau27 (Discord)",
+  "size": {
+    "x": 8,
+    "y": 8
+  },
+  "states": [
+    {
+      "name": "hud_discharged"
+    },
+    {
+      "name": "hud_incarcerated"
+    },
+    {
+      "name": "hud_paroled"
+    },
+    {
+      "name": "hud_suspected"
+    },
+    {
+      "name": "hud_wanted"
+    },
+    {
+      "name": "hud_hostile"
+    },
+    {
+      "name": "hud_eliminated"
+    },
+    {
+        "name": "alpha"
+    },
+    {
+        "name": "beta"
+    },
+    {
+        "name": "delta"
+    },
+    {
+        "name": "epsilon"
+    },
+    {
+        "name": "fi"
+    },
+    {
+        "name": "gamma"
+    },
+    {
+        "name": "heta"
+    },
+    {
+        "name": "hi"
+    },
+    {
+        "name": "iota"
+    },
+    {
+        "name": "kappa"
+    },
+    {
+        "name": "lambda"
+    },
+    {
+        "name": "mu"
+    },
+    {
+        "name": "nu"
+    },
+    {
+        "name": "omega"
+    },
+    {
+        "name": "omicron"
+    },
+    {
+        "name": "pi"
+    },
+    {
+        "name": "psi"
+    },
+    {
+        "name": "ro"
+    },
+    {
+        "name": "sigma"
+    },
+    {
+        "name": "tau"
+    },
+    {
+        "name": "theta"
+    },
+    {
+        "name": "upsilon"
+    },
+    {
+        "name": "xi"
+    },
+    {
+        "name": "zeta"
+    }
+  ]
+}

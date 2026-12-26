@@ -3,10 +3,10 @@
   id: Android
   limits:
     enum.HumanoidVisualLayers.Hair:
-      limit: 1
+      limit: 2 # WL-changes
       required: false
     enum.HumanoidVisualLayers.FacialHair:
-      limit: 1
+      limit: 2 # WL-changes
       onlyGroupWhitelisted: true
       required: false
     enum.HumanoidVisualLayers.Head:
@@ -17,7 +17,8 @@
       required: false
     enum.HumanoidVisualLayers.Snout:
       limit: 1
-      required: false
+      required: true
+      default: [ AndroidNose ]
     enum.HumanoidVisualLayers.SnoutCover:
       limit: 3
       required: false
@@ -34,6 +35,9 @@
       limit: 1
       required: false
     enum.HumanoidVisualLayers.RHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Socks:
       limit: 1
       required: false
     enum.HumanoidVisualLayers.LLeg:
@@ -100,7 +104,7 @@
   - MobRespirator
   - MobAtmosStandard
   - MobFlammable
-  - BaseSpeciesNoDna #WL - NoDnaAndorid
+  - BaseSpeciesMobNoCrawl
   id: MobAndroid
   components:
   - type: Swimmer
@@ -189,7 +193,6 @@
           True: { shader: unshaded }
           False: { shader: shaded }
   - type: Temperature
-    specificHeat: 42 #42
   - type: TemperatureDamage
     heatDamageThreshold: 460
     coldDamageThreshold: 270.3 #293.3 предел
@@ -310,13 +313,6 @@
     - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
-  #WL-Changes: Languages start
-  - type: Languages
-    list:
-    - language: Translate
-      languageLevel: 4
-    specieLanguage: Translate
-  #WL-Changes: Languages end
   - type: Instrument
     allowPercussion: false
     handheld: false
@@ -339,6 +335,7 @@
   - type: Actions
   - type: MobCollision # WL-Changes: MobCollision works for players only
   - type: OfferItem # CorvaxGoob-Offer
+  - type: Crawler
 
 - type: entity
   parent: OrganBase

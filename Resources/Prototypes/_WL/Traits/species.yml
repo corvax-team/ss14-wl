@@ -5,3 +5,11 @@
   category: Quirks
   components:
     - type: Wagging
+
+- type: trait
+  id: Unblinking
+  name: trait-unblinking-name
+  description: trait-unblinking-desc
+  category: Quirks
+  components:
+    - type: Unblinking

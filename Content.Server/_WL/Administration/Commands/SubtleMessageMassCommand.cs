@@ -12,7 +12,7 @@ namespace Content.Server.Administration.Commands;
 public sealed partial class SubtleMessageMassCommand : LocalizedEntityCommands
 {
     [Dependency] private IPlayerLocator _locator = default!;
-    [Dependency] private PrayerSystem _prayerSystem = default!;
+    [Dependency] private ServerPrayerSystem _prayerSystem = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private EntityManager _entityManager = default!;

@@ -1,3 +1,4 @@
+using System.Linq; // WL-Changes
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -217,4 +218,35 @@ public sealed partial class StickySystem : EntitySystem
         var ev = new EntityUnstuckEvent(stuckTo, user);
         RaiseLocalEvent(uid, ref ev);
     }
+
+    // WL-Changes-Start
+    public void ForceUnstick(Entity<StickyComponent> ent)
+    {
+        if (ent.Comp.StuckTo is not { } stuckTo)
+            return;
+
+        if (!_container.TryGetContainer(stuckTo, StickerSlotId, out var container) ||
+            !_container.Remove(ent.Owner, container))
+            return;
+
+        if (container.ContainedEntities.Count == 0)
+            _container.ShutdownContainer(container);
+
+        _appearance.SetData(ent, StickyVisuals.IsStuck, false);
+
+        ent.Comp.StuckTo = null;
+        Dirty(ent.Owner, ent.Comp);
+
+        var ev = new EntityUnstuckEvent(stuckTo, EntityUid.Invalid);
+        RaiseLocalEvent(ent, ref ev);
+    }
+
+    public List<EntityUid> GetStuckEntities(EntityUid target)
+    {
+        if (!_container.TryGetContainer(target, StickerSlotId, out var container))
+            return new List<EntityUid>();
+
+        return container.ContainedEntities.ToList();
+    }
+    // WL-Changes-End
 }

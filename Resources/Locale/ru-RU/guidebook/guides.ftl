@@ -94,6 +94,7 @@ guide-entry-defusal = Обезвреживание крупной бомбы
 guide-entry-criminal-records = Криминальные записи
 guide-entry-command = Командование
 guide-entry-service = Сервис
+guide-entry-civilian = Гражданские
 
 guide-entry-newplayer = Новичок? Вам сюда!
 guide-entry-charactercreation = Создание персонажа
@@ -138,7 +139,7 @@ guide-entry-lawsets = Наборы законов синтетиков
 guide-entry-antagonists = Антагонисты
 guide-entry-nuclear-operatives = Ядерные оперативники
 guide-entry-traitors = Предатели
-guide-entry-zombies = Зомби
+guide-entry-zombies = Карнисавиды
 guide-entry-revolutionaries = Революционеры
 guide-entry-minor-antagonists = Малые антагонисты
 guide-entry-space-ninja = Космический ниндзя

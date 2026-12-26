@@ -153,3 +153,9 @@
 
 - type: Tag
   id: SecPin
+
+- type: Tag
+  id: JumpsuitAccessories
+
+- type: Tag
+  id: Wall

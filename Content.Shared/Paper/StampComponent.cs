@@ -50,8 +50,9 @@ public sealed partial class StampComponent : Component
     /// <summary>
     /// The color of the ink used by the stamp in UIs
     /// </summary>
-    [DataField]
-    public Color StampedColor = Color.FromHex("#BB3232"); // StyleNano.DangerousRedFore
+
+    [DataField("stampedColor")]
+    public Color StampedColor = Color.FromHex("#BB3232");
 
     /// <summary>
     /// The sound when stamp stamped

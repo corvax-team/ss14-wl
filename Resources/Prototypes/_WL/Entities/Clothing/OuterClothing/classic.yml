@@ -178,6 +178,17 @@
   - type: Clothing
     sprite: _WL/Clothing/OuterClothing/Coats/noir_detective.rsi
 
+- type: entity
+  parent: ClothingOuterStorageFoldableBaseOpened
+  id: ClothingOuterTrenchWhite
+  name: white trench
+  description: A white trench without a protective lining.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/Coats/wdetective.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/Coats/wdetective.rsi
+
 # Armored trenchcoats inherit the protection of the detective coat.
 - type: entity
   parent: [ClothingOuterCoatDetective, ClothingOuterStorageFoldableBaseOpened]
@@ -227,6 +238,16 @@
     sprite: _WL/Clothing/OuterClothing/Coats/light_detective.rsi
   - type: Clothing
     sprite: _WL/Clothing/OuterClothing/Coats/light_detective.rsi
+
+- type: entity
+  parent: [ClothingOuterCoatDetective, ClothingOuterStorageFoldableBaseOpened]
+  id: ClothingOuterTrenchcoatArmoredWhiteDetective
+  name: armored white detective blazer
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/Coats/wdetective.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/Coats/wdetective.rsi
 
 - type: entity
   parent: [ClothingOuterCoatDetective, ClothingOuterStorageFoldableBaseOpened]

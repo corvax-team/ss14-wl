@@ -51,6 +51,17 @@
     sprite: Clothing/OuterClothing/Armor/security_slim.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Armor/security_slim.rsi
+  # WL-start:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.60
+        Slash: 0.70
+        Piercing: 0.70
+        Heat: 0.80
+  - type: ExplosionResistance
+    damageCoefficient: 1
+  # WL-end.
 
 - type: entity
   parent: ClothingOuterArmorBasic
@@ -174,12 +185,12 @@
   - type: StaticPrice
     price: 1500
 
-#Elite web vest
+#Energy web vest
 - type: entity
   parent: [BaseCorvaxContraband432DepartmentsSecurity, ClothingOuterArmorBase, TemperatureProtection, ClothingOuterStorageBase, BaseSyndicateContraband] # Corvax-Contraband
   id: ClothingOuterVestWebElite
-  name: elite web vest
-  description: A synthetic armor vest. This one has added webbing and heat resistant fibers.
+  name: energy web vest
+  description: A synthetic armor vest. This one has added webbing with heat and radiation resistant fibers, with the trade-off of weaker ballistic protection.
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Vests/elitevest.rsi

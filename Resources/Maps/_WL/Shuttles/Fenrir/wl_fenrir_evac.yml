@@ -1,17 +1,21 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 283.1.0
+  engineVersion: 297.0.1
   forkId: syndicate-wl
-  forkVersion: f744ff8541752fdc5fc51f9d641588b7344847e6
-  time: 08/11/2026 21:43:37
-  entityCount: 539
+  forkVersion: b05204772891903c396270b6f1e0ea95194409cb
+  time: 12/18/2026 18:09:03
+  entityCount: 550
 maps: []
 grids:
 - 1
 orphans:
 - 1
-nullspace: []
+nullspace:
+- 547
+- 548
+- 549
+- 550
 tilemap:
   4: Space
   5: FloorDark
@@ -35,9 +39,10 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: NTF Emergency "Маршрутизатор"
+      name: NT-EVC "Маршрутизатор"
     - type: Transform
       parent: invalid
+      pos: -0.53125,-0.45833334
     - type: MapGrid
       chunks:
         0,0:
@@ -73,439 +78,6 @@ entities:
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
-    - type: DecalGrid
-      chunkCollection:
-        version: 2
-        nodes:
-        - node:
-            id: BrickTileDarkBox
-            color: '#FFFFFFFF'
-          decals:
-            0: -3,5
-            1: -3,9
-            2: 2,9
-            3: 2,5
-            4: 5,4
-            5: 5,2
-            6: -6,4
-            7: -6,2
-            8: -3,-1
-            9: 2,-1
-            10: 5,-4
-            11: 5,-6
-            13: 3,-7
-            14: -4,-7
-            15: -6,-6
-            16: -6,-4
-        - node:
-            id: BrickTileDarkCornerNe
-            color: '#FFFFFFFF'
-          decals:
-            128: 3,4
-        - node:
-            id: BrickTileDarkCornerNw
-            color: '#FFFFFFFF'
-          decals:
-            130: -4,4
-            256: 0,12
-        - node:
-            id: BrickTileDarkEndE
-            color: '#FFFFFFFF'
-          decals:
-            25: -4,-3
-            30: -4,1
-            31: 4,1
-            32: 4,-3
-            49: 2,2
-            50: 1,4
-            84: 2,-4
-            85: 2,-6
-            213: -4,8
-            214: -4,6
-        - node:
-            id: BrickTileDarkEndN
-            color: '#FFFFFFFF'
-          decals:
-            108: -5,0
-            109: 4,0
-        - node:
-            id: BrickTileDarkEndS
-            color: '#FFFFFFFF'
-          decals:
-            110: -5,-2
-            111: 4,-2
-        - node:
-            id: BrickTileDarkEndW
-            color: '#FFFFFFFF'
-          decals:
-            26: -5,-3
-            27: 3,-3
-            28: 3,1
-            29: -5,1
-            51: -2,4
-            52: -3,2
-            86: -3,-4
-            87: -3,-6
-            215: -5,8
-            216: -5,6
-        - node:
-            id: BrickTileDarkInnerNe
-            color: '#FFFFFFFF'
-          decals:
-            129: 2,4
-        - node:
-            id: BrickTileDarkInnerNw
-            color: '#FFFFFFFF'
-          decals:
-            133: -3,4
-        - node:
-            id: BrickTileDarkInnerSe
-            color: '#FFFFFFFF'
-          decals:
-            271: 0,12
-        - node:
-            id: BrickTileDarkLineE
-            color: '#FFFFFFFF'
-          decals:
-            106: -5,-1
-            107: 4,-1
-            123: 3,-4
-            124: 3,-5
-            125: 3,-6
-            126: 3,2
-            127: 3,3
-            238: 1,8
-            239: 1,7
-            240: 1,6
-            241: 4,6
-            242: 4,7
-            243: 4,8
-            267: 0,11
-            268: 0,10
-            269: 4,11
-            270: 4,10
-        - node:
-            id: BrickTileDarkLineN
-            color: '#FFFFFFFF'
-          decals:
-            60: -1,4
-            61: 0,4
-            62: -2,2
-            63: -1,2
-            64: 0,2
-            65: 1,2
-            92: -2,-6
-            93: -1,-6
-            94: 0,-6
-            95: 1,-6
-            96: -2,-4
-            97: -1,-4
-            98: 0,-4
-            99: 1,-4
-            174: -2,-2
-            175: -1,-2
-            176: 0,-2
-            177: 1,-2
-            178: 1,0
-            179: 0,0
-            180: -1,0
-            181: -2,0
-            262: 1,12
-            263: 2,12
-            264: 3,12
-        - node:
-            id: BrickTileDarkLineS
-            color: '#FFFFFFFF'
-          decals:
-            53: -2,2
-            54: -1,2
-            55: 0,2
-            56: 1,2
-            57: 0,4
-            58: -1,4
-            59: -1,4
-            88: -2,-6
-            89: -1,-6
-            90: 0,-6
-            91: 1,-6
-            100: -2,-4
-            101: -1,-4
-            102: 0,-4
-            103: 1,-4
-            166: -2,0
-            167: -1,0
-            168: 0,0
-            169: 1,0
-            170: -2,-2
-            171: -1,-2
-            172: 0,-2
-            173: 1,-2
-            259: 1,12
-            260: 2,12
-            261: 3,12
-        - node:
-            id: BrickTileDarkLineW
-            color: '#FFFFFFFF'
-          decals:
-            104: -5,-1
-            105: 4,-1
-            120: -4,-4
-            121: -4,-5
-            122: -4,-6
-            131: -4,3
-            132: -4,2
-            232: 0,8
-            233: 0,7
-            234: 0,6
-            235: 3,8
-            236: 3,7
-            237: 3,6
-            257: 0,11
-            258: 0,10
-            265: 4,11
-            266: 4,10
-        - node:
-            id: DiagonalOverlay
-            color: '#9C20208C'
-          decals:
-            211: -5,7
-            212: -4,7
-        - node:
-            id: Dirt
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-            193: -4,-8
-            194: -4,-8
-            195: -4,-9
-            196: -4,-9
-            197: 3,-9
-            198: 3,-9
-            199: 3,-8
-            200: 3,-8
-        - node:
-            id: DirtHeavy
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-            201: -4,-8
-            202: -4,-8
-            203: -4,-9
-            204: 3,-9
-            205: 3,-9
-            206: 3,-8
-        - node:
-            id: DirtHeavyMonotile
-            color: '#FFFFFFFF'
-            cleanable: True
-          decals:
-            207: 3,-8
-            208: 3,-8
-            209: 3,-9
-            210: -4,-9
-        - node:
-            id: GrayConcreteTrimCornerNe
-            color: '#FFFFFFFF'
-          decals:
-            229: -2,12
-        - node:
-            id: GrayConcreteTrimCornerSw
-            color: '#FFFFFFFF'
-          decals:
-            227: -5,10
-        - node:
-            id: GrayConcreteTrimEndE
-            color: '#FFFFFFFF'
-          decals:
-            225: -3,11
-        - node:
-            id: GrayConcreteTrimEndW
-            color: '#FFFFFFFF'
-          decals:
-            226: -4,11
-        - node:
-            id: GrayConcreteTrimLineE
-            color: '#FFFFFFFF'
-          decals:
-            231: -2,11
-        - node:
-            id: GrayConcreteTrimLineN
-            color: '#FFFFFFFF'
-          decals:
-            230: -4,12
-        - node:
-            id: GrayConcreteTrimLineS
-            color: '#FFFFFFFF'
-          decals:
-            228: -4,10
-        - node:
-            id: HalfTileOverlayGreyscale270
-            color: '#7741948C'
-          decals:
-            114: -4,2
-            118: -4,-4
-            119: -4,-6
-        - node:
-            id: HalfTileOverlayGreyscale90
-            color: '#7741948C'
-          decals:
-            115: 3,2
-            116: 3,-4
-            117: 3,-6
-        - node:
-            id: HerringboneOverlay
-            color: '#52B4E98C'
-          decals:
-            158: -2,0
-            159: -1,0
-            160: 0,0
-            161: 1,0
-            162: 1,-2
-            163: 0,-2
-            164: -1,-2
-            165: -2,-2
-        - node:
-            id: MiniTileDarkEndE
-            color: '#FFFFFFFF'
-          decals:
-            218: -4,7
-        - node:
-            id: MiniTileDarkEndW
-            color: '#FFFFFFFF'
-          decals:
-            217: -5,7
-        - node:
-            id: MiniTileLineOverlayE
-            color: '#9C20208C'
-          decals:
-            222: -2,8
-            223: -2,7
-            224: -2,6
-        - node:
-            id: MiniTileLineOverlayW
-            color: '#9C20208C'
-          decals:
-            219: -2,8
-            220: -2,7
-            221: -2,6
-        - node:
-            id: MiniTileOverlay
-            color: '#7741948C'
-          decals:
-            38: -2,4
-            39: -1,4
-            40: 0,4
-            41: 1,4
-            43: -3,2
-            44: -2,2
-            45: -1,2
-            46: 0,2
-            47: 1,2
-            48: 2,2
-            66: -5,0
-            67: -5,-1
-            68: -5,-2
-            69: 4,-2
-            70: 4,-1
-            71: 4,0
-            72: -3,-4
-            73: -2,-4
-            74: -1,-4
-            75: 0,-4
-            76: 1,-4
-            77: 2,-4
-            78: 2,-6
-            79: 1,-6
-            80: 0,-6
-            81: -1,-6
-            82: -2,-6
-            83: -3,-6
-        - node:
-            id: ThreeQuarterTileOverlayGreyscale
-            color: '#7741948C'
-          decals:
-            112: -4,4
-        - node:
-            id: ThreeQuarterTileOverlayGreyscale90
-            color: '#7741948C'
-          decals:
-            113: 3,4
-        - node:
-            id: WarnEndN
-            color: '#FFFFFFFF'
-          decals:
-            189: -4,-8
-            190: 3,-8
-        - node:
-            id: WarnEndS
-            color: '#FFFFFFFF'
-          decals:
-            191: -4,-9
-            192: 3,-9
-        - node:
-            id: WarnFull
-            color: '#FFFFFFFF'
-          decals:
-            17: -5,1
-            18: -4,1
-            19: 3,1
-            20: 4,1
-            21: 3,-3
-            22: 4,-3
-            23: -5,-3
-            24: -4,-3
-        - node:
-            id: WoodTrimThinCornerNwWhite
-            color: '#4B362BFF'
-          decals:
-            278: 0,12
-        - node:
-            id: WoodTrimThinInnerSeWhite
-            color: '#4B362BFF'
-          decals:
-            279: 0,12
-        - node:
-            id: WoodTrimThinLineEWhite
-            color: '#4B362BFF'
-          decals:
-            250: 1,6
-            251: 1,7
-            252: 1,8
-            253: 4,8
-            254: 4,7
-            255: 4,6
-            284: 0,11
-            285: 0,10
-            286: 4,11
-            287: 4,10
-        - node:
-            id: WoodTrimThinLineNWhite
-            color: '#4B362BFF'
-          decals:
-            275: 1,12
-            276: 2,12
-            277: 3,12
-        - node:
-            id: WoodTrimThinLineSWhite
-            color: '#4B362BFF'
-          decals:
-            272: 1,12
-            273: 2,12
-            274: 3,12
-        - node:
-            id: WoodTrimThinLineWWhite
-            color: '#4B362BFF'
-          decals:
-            244: 0,8
-            245: 0,7
-            246: 0,6
-            247: 3,6
-            248: 3,7
-            249: 3,8
-            280: 0,11
-            281: 0,10
-            282: 4,11
-            283: 4,10
     - type: GridAtmosphere
       version: 2
       data:
@@ -579,6 +151,13 @@ entities:
     - type: GasTileOverlay
     - type: RadiationGridResistance
     - type: ExplosionAirtightGrid
+    - type: GridSplitNode
+    - type: ChunkContainer
+      chunkEntities:
+      - 547
+      - 548
+      - 549
+      - 550
 - proto: AirAlarm
   entities:
   - uid: 513
@@ -773,7 +352,7 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
+      rot: 3.141592653589793 rad
       pos: -2.5,9.5
 - proto: AirlockSecurityLocked
   entities:
@@ -781,7 +360,7 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
+      rot: 3.141592653589793 rad
       pos: -2.5,5.5
 - proto: AirSensor
   entities:
@@ -790,89 +369,56 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,11.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 514
   - uid: 496
     components:
     - type: Transform
       parent: 1
       pos: 1.5,10.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 513
   - uid: 497
     components:
     - type: Transform
       parent: 1
       pos: -4.5,7.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 515
   - uid: 498
     components:
     - type: Transform
       parent: 1
       pos: 1.5,7.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 516
   - uid: 499
     components:
     - type: Transform
       parent: 1
       pos: -3.5,3.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 517
   - uid: 500
     components:
     - type: Transform
       parent: 1
       pos: 3.5,3.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 517
   - uid: 501
     components:
     - type: Transform
       parent: 1
       pos: 4.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
   - uid: 502
     components:
     - type: Transform
       parent: 1
       pos: -4.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
   - uid: 503
     components:
     - type: Transform
       parent: 1
       pos: -3.5,-4.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
   - uid: 504
     components:
     - type: Transform
       parent: 1
       pos: 3.5,-4.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
   - uid: 520
     components:
     - type: Transform
       parent: 1
       pos: 1.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
 - proto: APCBasic
   entities:
   - uid: 310
@@ -2073,6 +1619,635 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 245
+- proto: ChunkEntity
+  entities:
+  - uid: 547
+    components:
+    - type: ChunkEntity
+      root: 1
+      chunk: -1,0
+    - type: DecalChunk
+      maxDecalId: 231
+      decals:
+        version: 1
+        nodes:
+        - node:
+            id: BrickTileDarkBox
+            color: '#FFFFFFFF'
+          decals:
+            0: -3,5
+            1: -3,9
+            6: -6,4
+            7: -6,2
+        - node:
+            id: BrickTileDarkCornerNw
+            color: '#FFFFFFFF'
+          decals:
+            130: -4,4
+        - node:
+            id: BrickTileDarkEndE
+            color: '#FFFFFFFF'
+          decals:
+            30: -4,1
+            213: -4,8
+            214: -4,6
+        - node:
+            id: BrickTileDarkEndN
+            color: '#FFFFFFFF'
+          decals:
+            108: -5,0
+        - node:
+            id: BrickTileDarkEndW
+            color: '#FFFFFFFF'
+          decals:
+            29: -5,1
+            51: -2,4
+            52: -3,2
+            215: -5,8
+            216: -5,6
+        - node:
+            id: BrickTileDarkInnerNw
+            color: '#FFFFFFFF'
+          decals:
+            133: -3,4
+        - node:
+            id: BrickTileDarkLineN
+            color: '#FFFFFFFF'
+          decals:
+            60: -1,4
+            62: -2,2
+            63: -1,2
+            180: -1,0
+            181: -2,0
+        - node:
+            id: BrickTileDarkLineS
+            color: '#FFFFFFFF'
+          decals:
+            53: -2,2
+            54: -1,2
+            58: -1,4
+            59: -1,4
+            166: -2,0
+            167: -1,0
+        - node:
+            id: BrickTileDarkLineW
+            color: '#FFFFFFFF'
+          decals:
+            131: -4,3
+            132: -4,2
+        - node:
+            id: DiagonalOverlay
+            color: '#9C20208C'
+          decals:
+            211: -5,7
+            212: -4,7
+        - node:
+            id: GrayConcreteTrimCornerNe
+            color: '#FFFFFFFF'
+          decals:
+            229: -2,12
+        - node:
+            id: GrayConcreteTrimCornerSw
+            color: '#FFFFFFFF'
+          decals:
+            227: -5,10
+        - node:
+            id: GrayConcreteTrimEndE
+            color: '#FFFFFFFF'
+          decals:
+            225: -3,11
+        - node:
+            id: GrayConcreteTrimEndW
+            color: '#FFFFFFFF'
+          decals:
+            226: -4,11
+        - node:
+            id: GrayConcreteTrimLineE
+            color: '#FFFFFFFF'
+          decals:
+            231: -2,11
+        - node:
+            id: GrayConcreteTrimLineN
+            color: '#FFFFFFFF'
+          decals:
+            230: -4,12
+        - node:
+            id: GrayConcreteTrimLineS
+            color: '#FFFFFFFF'
+          decals:
+            228: -4,10
+        - node:
+            id: HalfTileOverlayGreyscale270
+            color: '#7741948C'
+          decals:
+            114: -4,2
+        - node:
+            id: HerringboneOverlay
+            color: '#52B4E98C'
+          decals:
+            158: -2,0
+            159: -1,0
+        - node:
+            id: MiniTileDarkEndE
+            color: '#FFFFFFFF'
+          decals:
+            218: -4,7
+        - node:
+            id: MiniTileDarkEndW
+            color: '#FFFFFFFF'
+          decals:
+            217: -5,7
+        - node:
+            id: MiniTileLineOverlayE
+            color: '#9C20208C'
+          decals:
+            222: -2,8
+            223: -2,7
+            224: -2,6
+        - node:
+            id: MiniTileLineOverlayW
+            color: '#9C20208C'
+          decals:
+            219: -2,8
+            220: -2,7
+            221: -2,6
+        - node:
+            id: MiniTileOverlay
+            color: '#7741948C'
+          decals:
+            38: -2,4
+            39: -1,4
+            43: -3,2
+            44: -2,2
+            45: -1,2
+            66: -5,0
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale
+            color: '#7741948C'
+          decals:
+            112: -4,4
+        - node:
+            id: WarnFull
+            color: '#FFFFFFFF'
+          decals:
+            17: -5,1
+            18: -4,1
+  - uid: 548
+    components:
+    - type: ChunkEntity
+      root: 1
+    - type: DecalChunk
+      maxDecalId: 287
+      decals:
+        version: 1
+        nodes:
+        - node:
+            id: BrickTileDarkBox
+            color: '#FFFFFFFF'
+          decals:
+            2: 2,9
+            3: 2,5
+            4: 5,4
+            5: 5,2
+        - node:
+            id: BrickTileDarkCornerNe
+            color: '#FFFFFFFF'
+          decals:
+            128: 3,4
+        - node:
+            id: BrickTileDarkCornerNw
+            color: '#FFFFFFFF'
+          decals:
+            256: 0,12
+        - node:
+            id: BrickTileDarkEndE
+            color: '#FFFFFFFF'
+          decals:
+            31: 4,1
+            49: 2,2
+            50: 1,4
+        - node:
+            id: BrickTileDarkEndN
+            color: '#FFFFFFFF'
+          decals:
+            109: 4,0
+        - node:
+            id: BrickTileDarkEndW
+            color: '#FFFFFFFF'
+          decals:
+            28: 3,1
+        - node:
+            id: BrickTileDarkInnerNe
+            color: '#FFFFFFFF'
+          decals:
+            129: 2,4
+        - node:
+            id: BrickTileDarkInnerSe
+            color: '#FFFFFFFF'
+          decals:
+            271: 0,12
+        - node:
+            id: BrickTileDarkLineE
+            color: '#FFFFFFFF'
+          decals:
+            126: 3,2
+            127: 3,3
+            238: 1,8
+            239: 1,7
+            240: 1,6
+            241: 4,6
+            242: 4,7
+            243: 4,8
+            267: 0,11
+            268: 0,10
+            269: 4,11
+            270: 4,10
+        - node:
+            id: BrickTileDarkLineN
+            color: '#FFFFFFFF'
+          decals:
+            61: 0,4
+            64: 0,2
+            65: 1,2
+            178: 1,0
+            179: 0,0
+            262: 1,12
+            263: 2,12
+            264: 3,12
+        - node:
+            id: BrickTileDarkLineS
+            color: '#FFFFFFFF'
+          decals:
+            55: 0,2
+            56: 1,2
+            57: 0,4
+            168: 0,0
+            169: 1,0
+            259: 1,12
+            260: 2,12
+            261: 3,12
+        - node:
+            id: BrickTileDarkLineW
+            color: '#FFFFFFFF'
+          decals:
+            232: 0,8
+            233: 0,7
+            234: 0,6
+            235: 3,8
+            236: 3,7
+            237: 3,6
+            257: 0,11
+            258: 0,10
+            265: 4,11
+            266: 4,10
+        - node:
+            id: HalfTileOverlayGreyscale90
+            color: '#7741948C'
+          decals:
+            115: 3,2
+        - node:
+            id: HerringboneOverlay
+            color: '#52B4E98C'
+          decals:
+            160: 0,0
+            161: 1,0
+        - node:
+            id: MiniTileOverlay
+            color: '#7741948C'
+          decals:
+            40: 0,4
+            41: 1,4
+            46: 0,2
+            47: 1,2
+            48: 2,2
+            71: 4,0
+        - node:
+            id: ThreeQuarterTileOverlayGreyscale90
+            color: '#7741948C'
+          decals:
+            113: 3,4
+        - node:
+            id: WarnFull
+            color: '#FFFFFFFF'
+          decals:
+            19: 3,1
+            20: 4,1
+        - node:
+            id: WoodTrimThinCornerNwWhite
+            color: '#4B362BFF'
+          decals:
+            278: 0,12
+        - node:
+            id: WoodTrimThinInnerSeWhite
+            color: '#4B362BFF'
+          decals:
+            279: 0,12
+        - node:
+            id: WoodTrimThinLineEWhite
+            color: '#4B362BFF'
+          decals:
+            250: 1,6
+            251: 1,7
+            252: 1,8
+            253: 4,8
+            254: 4,7
+            255: 4,6
+            284: 0,11
+            285: 0,10
+            286: 4,11
+            287: 4,10
+        - node:
+            id: WoodTrimThinLineNWhite
+            color: '#4B362BFF'
+          decals:
+            275: 1,12
+            276: 2,12
+            277: 3,12
+        - node:
+            id: WoodTrimThinLineSWhite
+            color: '#4B362BFF'
+          decals:
+            272: 1,12
+            273: 2,12
+            274: 3,12
+        - node:
+            id: WoodTrimThinLineWWhite
+            color: '#4B362BFF'
+          decals:
+            244: 0,8
+            245: 0,7
+            246: 0,6
+            247: 3,6
+            248: 3,7
+            249: 3,8
+            280: 0,11
+            281: 0,10
+            282: 4,11
+            283: 4,10
+  - uid: 549
+    components:
+    - type: ChunkEntity
+      root: 1
+      chunk: -1,-1
+    - type: DecalChunk
+      maxDecalId: 210
+      decals:
+        version: 1
+        nodes:
+        - node:
+            id: BrickTileDarkBox
+            color: '#FFFFFFFF'
+          decals:
+            8: -3,-1
+            14: -4,-7
+            15: -6,-6
+            16: -6,-4
+        - node:
+            id: BrickTileDarkEndE
+            color: '#FFFFFFFF'
+          decals:
+            25: -4,-3
+        - node:
+            id: BrickTileDarkEndS
+            color: '#FFFFFFFF'
+          decals:
+            110: -5,-2
+        - node:
+            id: BrickTileDarkEndW
+            color: '#FFFFFFFF'
+          decals:
+            26: -5,-3
+            86: -3,-4
+            87: -3,-6
+        - node:
+            id: BrickTileDarkLineE
+            color: '#FFFFFFFF'
+          decals:
+            106: -5,-1
+        - node:
+            id: BrickTileDarkLineN
+            color: '#FFFFFFFF'
+          decals:
+            92: -2,-6
+            93: -1,-6
+            96: -2,-4
+            97: -1,-4
+            174: -2,-2
+            175: -1,-2
+        - node:
+            id: BrickTileDarkLineS
+            color: '#FFFFFFFF'
+          decals:
+            88: -2,-6
+            89: -1,-6
+            100: -2,-4
+            101: -1,-4
+            170: -2,-2
+            171: -1,-2
+        - node:
+            id: BrickTileDarkLineW
+            color: '#FFFFFFFF'
+          decals:
+            104: -5,-1
+            120: -4,-4
+            121: -4,-5
+            122: -4,-6
+        - node:
+            id: Dirt
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+            193: -4,-8
+            194: -4,-8
+            195: -4,-9
+            196: -4,-9
+        - node:
+            id: DirtHeavy
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+            201: -4,-8
+            202: -4,-8
+            203: -4,-9
+        - node:
+            id: DirtHeavyMonotile
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+            210: -4,-9
+        - node:
+            id: HalfTileOverlayGreyscale270
+            color: '#7741948C'
+          decals:
+            118: -4,-4
+            119: -4,-6
+        - node:
+            id: HerringboneOverlay
+            color: '#52B4E98C'
+          decals:
+            164: -1,-2
+            165: -2,-2
+        - node:
+            id: MiniTileOverlay
+            color: '#7741948C'
+          decals:
+            67: -5,-1
+            68: -5,-2
+            72: -3,-4
+            73: -2,-4
+            74: -1,-4
+            81: -1,-6
+            82: -2,-6
+            83: -3,-6
+        - node:
+            id: WarnEndN
+            color: '#FFFFFFFF'
+          decals:
+            189: -4,-8
+        - node:
+            id: WarnEndS
+            color: '#FFFFFFFF'
+          decals:
+            191: -4,-9
+        - node:
+            id: WarnFull
+            color: '#FFFFFFFF'
+          decals:
+            23: -5,-3
+            24: -4,-3
+  - uid: 550
+    components:
+    - type: ChunkEntity
+      root: 1
+      chunk: 0,-1
+    - type: DecalChunk
+      maxDecalId: 209
+      decals:
+        version: 1
+        nodes:
+        - node:
+            id: BrickTileDarkBox
+            color: '#FFFFFFFF'
+          decals:
+            9: 2,-1
+            10: 5,-4
+            11: 5,-6
+            13: 3,-7
+        - node:
+            id: BrickTileDarkEndE
+            color: '#FFFFFFFF'
+          decals:
+            32: 4,-3
+            84: 2,-4
+            85: 2,-6
+        - node:
+            id: BrickTileDarkEndS
+            color: '#FFFFFFFF'
+          decals:
+            111: 4,-2
+        - node:
+            id: BrickTileDarkEndW
+            color: '#FFFFFFFF'
+          decals:
+            27: 3,-3
+        - node:
+            id: BrickTileDarkLineE
+            color: '#FFFFFFFF'
+          decals:
+            107: 4,-1
+            123: 3,-4
+            124: 3,-5
+            125: 3,-6
+        - node:
+            id: BrickTileDarkLineN
+            color: '#FFFFFFFF'
+          decals:
+            94: 0,-6
+            95: 1,-6
+            98: 0,-4
+            99: 1,-4
+            176: 0,-2
+            177: 1,-2
+        - node:
+            id: BrickTileDarkLineS
+            color: '#FFFFFFFF'
+          decals:
+            90: 0,-6
+            91: 1,-6
+            102: 0,-4
+            103: 1,-4
+            172: 0,-2
+            173: 1,-2
+        - node:
+            id: BrickTileDarkLineW
+            color: '#FFFFFFFF'
+          decals:
+            105: 4,-1
+        - node:
+            id: Dirt
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+            197: 3,-9
+            198: 3,-9
+            199: 3,-8
+            200: 3,-8
+        - node:
+            id: DirtHeavy
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+            204: 3,-9
+            205: 3,-9
+            206: 3,-8
+        - node:
+            id: DirtHeavyMonotile
+            color: '#FFFFFFFF'
+            cleanable: True
+          decals:
+            207: 3,-8
+            208: 3,-8
+            209: 3,-9
+        - node:
+            id: HalfTileOverlayGreyscale90
+            color: '#7741948C'
+          decals:
+            116: 3,-4
+            117: 3,-6
+        - node:
+            id: HerringboneOverlay
+            color: '#52B4E98C'
+          decals:
+            162: 1,-2
+            163: 0,-2
+        - node:
+            id: MiniTileOverlay
+            color: '#7741948C'
+          decals:
+            69: 4,-2
+            70: 4,-1
+            75: 0,-4
+            76: 1,-4
+            77: 2,-4
+            78: 2,-6
+            79: 1,-6
+            80: 0,-6
+        - node:
+            id: WarnEndN
+            color: '#FFFFFFFF'
+          decals:
+            190: 3,-8
+        - node:
+            id: WarnEndS
+            color: '#FFFFFFFF'
+          decals:
+            192: 3,-9
+        - node:
+            id: WarnFull
+            color: '#FFFFFFFF'
+          decals:
+            21: 3,-3
+            22: 4,-3
 - proto: Cigarette
   entities:
   - uid: 469
@@ -2080,178 +2255,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.41969442,8.543925
-- proto: ClockworkGrille
-  entities:
-  - uid: 6
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,0.5
-  - uid: 7
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,-0.5
-  - uid: 17
-    components:
-    - type: Transform
-      parent: 1
-      pos: -3.5,9.5
-  - uid: 18
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,-1.5
-  - uid: 19
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,-1.5
-  - uid: 57
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,8.5
-  - uid: 59
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,-0.5
-  - uid: 62
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,0.5
-  - uid: 63
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,-7.5
-  - uid: 64
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,-8.5
-  - uid: 65
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-7.5
-  - uid: 66
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-8.5
-  - uid: 72
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,6.5
-  - uid: 73
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,7.5
-  - uid: 74
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,8.5
-  - uid: 83
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,9.5
-  - uid: 85
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,7.5
-  - uid: 89
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,6.5
-  - uid: 99
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,10.5
-  - uid: 100
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,11.5
-  - uid: 101
-    components:
-    - type: Transform
-      parent: 1
-      pos: -3.5,13.5
-  - uid: 102
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,13.5
-  - uid: 103
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,13.5
-  - uid: 105
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,13.5
-  - uid: 106
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,13.5
-  - uid: 107
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,13.5
-  - uid: 108
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,11.5
-  - uid: 109
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,10.5
-  - uid: 110
-    components:
-    - type: Transform
-      parent: 1
-      pos: -4.5,9.5
-  - uid: 116
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,13.5
-  - uid: 137
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.5,5.5
-  - uid: 138
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,5.5
-  - uid: 139
-    components:
-    - type: Transform
-      parent: 1
-      pos: 3.5,5.5
-  - uid: 140
-    components:
-    - type: Transform
-      parent: 1
-      pos: 4.5,5.5
 - proto: ClosetEmergencyFilledRandom
   entities:
   - uid: 233
@@ -2404,6 +2407,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,-7.5
+- proto: DrinkBlueCuracaoGlass
+  entities:
+  - uid: 545
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.6185153,7.6251802
 - proto: DrinkGildlagerBottleFull
   entities:
   - uid: 483
@@ -2411,6 +2421,41 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.34824753,12.24307
+- proto: DrinkMojito
+  entities:
+  - uid: 544
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.4075778,7.9220552
+- proto: DrinkMugHeart
+  entities:
+  - uid: 543
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.370428,11.1488085
+- proto: DrinkMugMoebius
+  entities:
+  - uid: 542
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.651678,11.484746
+- proto: DrinkMugOne
+  entities:
+  - uid: 541
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.401678,11.6800585
+- proto: DrinkPinaColadaGlass
+  entities:
+  - uid: 546
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.587265,7.9298677
 - proto: DrinkShotGlass
   entities:
   - uid: 481
@@ -2438,10 +2483,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 517
-      - 516
 - proto: FirelockGlass
   entities:
   - uid: 199
@@ -2449,134 +2490,80 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
-      - 517
   - uid: 200
     components:
     - type: Transform
       parent: 1
       pos: -3.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
-      - 517
   - uid: 201
     components:
     - type: Transform
       parent: 1
       pos: 3.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
-      - 517
   - uid: 202
     components:
     - type: Transform
       parent: 1
       pos: 4.5,1.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
-      - 517
   - uid: 203
     components:
     - type: Transform
       parent: 1
       pos: 4.5,-2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
-      - 518
   - uid: 204
     components:
     - type: Transform
       parent: 1
       pos: 3.5,-2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
-      - 518
   - uid: 205
     components:
     - type: Transform
       parent: 1
       pos: -4.5,-2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
-      - 518
   - uid: 206
     components:
     - type: Transform
       parent: 1
       pos: -3.5,-2.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
-      - 518
   - uid: 505
     components:
     - type: Transform
       parent: 1
       pos: -3.5,-6.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
   - uid: 506
     components:
     - type: Transform
       parent: 1
       pos: 3.5,-6.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 519
   - uid: 507
     components:
     - type: Transform
       parent: 1
+      rot: 1.5707963267948966 rad
       pos: 2.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
   - uid: 508
     components:
     - type: Transform
       parent: 1
+      rot: 1.5707963267948966 rad
       pos: -2.5,-0.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 518
   - uid: 509
     components:
     - type: Transform
       parent: 1
       pos: -2.5,5.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 517
-      - 515
   - uid: 511
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: -2.5,9.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 515
-      - 514
   - uid: 512
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.5,9.5
-    - type: DeviceNetwork
-      deviceLists:
-      - 516
-      - 513
 - proto: GasPassiveVent
   entities:
   - uid: 448
@@ -2938,6 +2925,178 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,-8.5
+- proto: Grille
+  entities:
+  - uid: 6
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,0.5
+  - uid: 7
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,-0.5
+  - uid: 17
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,9.5
+  - uid: 18
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,-1.5
+  - uid: 19
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,-1.5
+  - uid: 57
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,8.5
+  - uid: 59
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,-0.5
+  - uid: 62
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,0.5
+  - uid: 63
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-7.5
+  - uid: 64
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-8.5
+  - uid: 65
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,-7.5
+  - uid: 66
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,-8.5
+  - uid: 72
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,6.5
+  - uid: 73
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,7.5
+  - uid: 74
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,8.5
+  - uid: 83
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,9.5
+  - uid: 85
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,7.5
+  - uid: 89
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,6.5
+  - uid: 99
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,10.5
+  - uid: 100
+    components:
+    - type: Transform
+      parent: 1
+      pos: -5.5,11.5
+  - uid: 101
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,13.5
+  - uid: 102
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,13.5
+  - uid: 103
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,13.5
+  - uid: 105
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,13.5
+  - uid: 106
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,13.5
+  - uid: 107
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.5,13.5
+  - uid: 108
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,11.5
+  - uid: 109
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,10.5
+  - uid: 110
+    components:
+    - type: Transform
+      parent: 1
+      pos: -4.5,9.5
+  - uid: 116
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,13.5
+  - uid: 137
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,5.5
+  - uid: 138
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,5.5
+  - uid: 139
+    components:
+    - type: Transform
+      parent: 1
+      pos: 3.5,5.5
+  - uid: 140
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,5.5
 - proto: Mattress
   entities:
   - uid: 437
@@ -3012,6 +3171,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 4.5,-7.5
+- proto: PottedPlant21
+  entities:
+  - uid: 540
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,10.5
 - proto: PottedPlantAlt1
   entities:
   - uid: 480

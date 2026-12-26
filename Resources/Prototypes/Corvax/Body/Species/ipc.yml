@@ -83,7 +83,7 @@
 - type: entity
   parent:
   - AppearanceIpc
-  - BaseSpeciesMob
+  - BaseSpeciesMobNoCrawl # WL-Changes-NoDNA
   id: MobIpc
   name: Urist McHands
   components:
@@ -271,13 +271,6 @@
     shiveringHeatRegulation: 2000
     normalBodyTemperature: 310.15
     thermalRegulationTemperatureThreshold: 2
-  #WL-Changes: Languages start
-  - type: Languages
-    list:
-    - language: Translate
-      languageLevel: 4
-    specieLanguage: Translate
-  #WL-Changes: Languages end
   # WL-Midi-Start
   - type: Instrument
     allowPercussion: false
@@ -291,6 +284,7 @@
   # WL-Midi-End
   - type: MobCollision # WL-Changes: MobCollision works for players only
   - type: OfferItem # CorvaxGoob-Offer
+  - type: Crawler # WL-Changes
 
 - type: entity
   parent: OrganBase

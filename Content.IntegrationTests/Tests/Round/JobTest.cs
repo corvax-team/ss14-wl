@@ -206,6 +206,7 @@ public sealed class JobTest : GameTest
     {
         var pair = Pair;
         pair.Server.CfgMan.SetCVar(CCVars.GameMap, JobWeightOverrideMap);
+        pair.Server.CfgMan.SetCVar(WLCVars.IsAgeCheckNeeded, false); // WL-Changes
         var ticker = pair.Server.System<ServerGameTicker>();
 
         var stationJobs = pair.Server.System<ServerStationJobsSystem>();

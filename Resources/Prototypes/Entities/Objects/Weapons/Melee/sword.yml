@@ -2,7 +2,7 @@
 
 #BaseSword
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem, BaseParryMelee, ParryMeleeLevelMiddle ] #WL-Changes-Parry
   id: BaseSword
   abstract: true
   components:
@@ -106,7 +106,8 @@
   - type: PirateAccent
     # not putting a BlockMovement component here cause that's funny.
   - type: StealTarget
-    stealGroup: CaptainSword
+    stealGroup:
+    - CaptainSword
 
 - type: entity
   name: katana
@@ -167,6 +168,10 @@
   - type: Reflect
     slotFlags:
     - NONE
+  # WL-Changes-Start
+  - type: Parry
+    angleOffset: 1.8
+  # WL-Changes-End
 
 #Greatswords
 - type: entity

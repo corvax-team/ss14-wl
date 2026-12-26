@@ -48,5 +48,6 @@
   - type: Construction
     graph: Airlock
     node: assembly
+  - type: SoundInsulation # WL-Changes
   placement:
     mode: SnapgridCenter

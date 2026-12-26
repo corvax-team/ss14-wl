@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432. paper_stamp-syndicate by Veritius. paper_receipt, paper_receipt_horizontal by eoineoineoin. paper_stamp-greytide by ubaser. paper_stamp-psychologist by clinux. syndicate_card by Aserovich. paper_stamp_wizard by brassicaprime69 (Discord), acquisition_form acquisition_form_words and acquisition_form_header by sowelipililimute (GitHub), paper inhands by TiniestShark (Github)",
+    "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/e1142f20f5e4661cb6845cfcf2dd69f864d67432. paper_stamp-syndicate by Veritius. paper_receipt, paper_receipt_horizontal by eoineoineoin. paper_stamp-greytide by ubaser. paper_stamp-psychologist by clinux. syndicate_card by Aserovich. paper_stamp_wizard by brassicaprime69 (Discord), acquisition_form acquisition_form_words and acquisition_form_header by sowelipililimute (GitHub), paper inhands by TiniestShark (Github), paper_stamp-librarian by whitleyvk (discord)",
     "size": {
         "x": 32,
         "y": 32
@@ -26,13 +26,7 @@
             "name": "envelope_open"
         },
         {
-            "name": "envelope_open_overlay"
-        },
-        {
             "name": "envelope_torn"
-        },
-        {
-            "name": "envelope_torn_overlay"
         },
         {
             "name": "envelope-inhand-right",
@@ -41,38 +35,6 @@
         {
             "name": "envelope-inhand-left",
             "directions": 4
-        },
-        {
-            "name": "nano_paper"
-        },
-        {
-            "name": "nano_paper_words",
-            "delays": [
-                [
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1
-                ]
-            ]
-        },
-        {
-            "name": "newspaper"
-        },
-        {
-            "name": "np_dispenser"
-        },
-        {
-            "name": "np_dispenser_empty"
-        },
-        {
-            "name": "pamphlet"
         },
         {
             "name": "paper"
@@ -86,52 +48,7 @@
             "directions": 4
         },
         {
-            "name": "paper_plane"
-        },
-        {
-            "name": "paper_talisman"
-        },
-        {
-            "name": "paper_talisman_armor"
-        },
-        {
-            "name": "paper_talisman_blind"
-        },
-        {
-            "name": "paper_talisman_communicate"
-        },
-        {
-            "name": "paper_talisman_conceal"
-        },
-        {
-            "name": "paper_talisman_deafen"
-        },
-        {
-            "name": "paper_talisman_emp"
-        },
-        {
-            "name": "paper_talisman_newtome"
-        },
-        {
-            "name": "paper_talisman_revealrunes"
-        },
-        {
-            "name": "paper_talisman_runestun"
-        },
-        {
-            "name": "paper_talisman_supply"
-        },
-        {
-            "name": "paper_talisman_travel"
-        },
-        {
-            "name": "paper_talisman_travel_unused"
-        },
-        {
             "name": "paper_words"
-        },
-        {
-            "name": "paper_words-blood"
         },
         {
             "name": "paper_receipt"
@@ -153,9 +70,6 @@
         },
         {
             "name": "scrap"
-        },
-        {
-            "name": "scrap_bloodied"
         },
         {
             "name": "paper_stamp-cap"
@@ -228,6 +142,9 @@
         },
         {
             "name": "paper_stamp-adju"
+        },
+        {
+            "name": "paper_stamp-librarian"
         },
         {
             "name": "paper-inhand-right",

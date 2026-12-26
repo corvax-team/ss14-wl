@@ -39,6 +39,7 @@
     - EmpImplant
     - ScramImplant
     - DnaScramblerImplant
+    - ImitatorImplant # WL-changes
     - MicroBombImplant
     - MacroBombImplant
     - DeathAcidifierImplant
@@ -48,6 +49,7 @@
     - RadioImplant
     - ChameleonControllerImplant
     - VoiceMaskImplant
+    - RemoteDetonationImplant # WL-Changes
     deimplantFailureDamage:
       types:
         Cellular: 50
@@ -81,6 +83,9 @@
     interfaces:
       enum.DeimplantUiKey.Key:
         type: DeimplantBoundUserInterface
+  - type: Tag
+    tags:
+    - SmeltingImmune
 
 - type: entity
   id: Implanter
@@ -153,7 +158,8 @@
           True: {state: broken}
           False: {state: implanter1}
   - type: Tag
-    tags: []
+    tags:
+    - SmeltingImmune
 
 #Fun implanters
 

@@ -2,18 +2,17 @@
   id: WhitelistMapPool
   maps:
 #   Highpop (25+ players)
-  - CorvaxWLMarathon
-  - CorvaxWLBagel
+  # - CorvaxWLMarathon
+  # - CorvaxWLBagel # No curator
   - CorvaxWLTraum
-# - CorvaxWLSirocco TODO:FIXES
-# - CorvaxWLAlpha # 🔨
+  - CorvaxWLSirocco
+  # - CorvaxWLAlpha # 🔨
 
 #   MidPop (14-25 players)
   - CorvaxWLPaper
-  - CorvaxWLStraumur
   # - CorvaxWLKolter TODO:REMAP
   - CorvaxWLFenrir
 
 #   LowPop (1-13 players)
-  - CorvaxWLNanoStation
+#  - CorvaxWLNanoStation # No updates
   - CorvaxWLMaus

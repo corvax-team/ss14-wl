@@ -6,6 +6,7 @@ using Content.Shared.Maps;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
 using Content.Shared.Sound.Components;
+using Content.Shared.Strip.Components; // WL-Changes
 using Content.Shared.Throwing;
 using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
@@ -126,13 +127,30 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnPickup(EntityUid uid, EmitSoundOnPickupComponent component, GotEquippedHandEvent args)
     {
+        // WL-Changes-Start
+        if (IsStealthy(args.User) && !component.PlayWhenStealthy)
+            return;
+        // WL-Changes-End
+
         TryEmitSound(uid, component, args.User);
     }
 
     private void OnEmitSoundOnDrop(EntityUid uid, EmitSoundOnDropComponent component, DroppedEvent args)
     {
+        // WL-Changes-Start
+        if (IsStealthy(args.User) && !component.PlayWhenStealthy)
+            return;
+        // WL-Changes-End
+
         TryEmitSound(uid, component, args.User);
     }
+
+    // WL-Changes-Start
+    private bool IsStealthy(EntityUid user)
+    {
+        return TryComp<ThievingComponent>(user, out var thieving) && thieving.Stealthy;
+    }
+    // WL-Changes-End
 
     private void OnEmitSoundOnInteractUsing(Entity<EmitSoundOnInteractUsingComponent> ent, ref InteractUsingEvent args)
     {

@@ -9,3 +9,9 @@ trait-mor-desc = Ваш персонаж когда-то жил в деревн�
 
 trait-wagging-name = Виляние
 trait-wagging-desc = Ваш персонаж может вилять хвостом.
+
+trait-rhotacism-name = Картавость
+trait-rhotacism-desc = Ваш пелсонаж имеет плоблемы с плоизношением буквы "Р".
+
+trait-unblinking-name = Немигающий взгляд
+trait-unblinking-desc = Будь то влияние импланта или какой-то болезни, но по известной лишь вам причине, вы совсем не моргаете!

@@ -190,6 +190,7 @@
     healingEndSound:
       path: "/Audio/Items/Medical/brutepack_end.ogg"
 ##Corvax-species-end
+  - type: TripwireWire # WL-Changes
 
 - type: entity
   parent: CableApcStack

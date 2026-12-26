@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseItem
+  parent: [ BaseItem,  BaseParryMelee, ParryMeleeLevelLight ] # WL-Changes-Parry
   id: BaseKnife
   abstract: true
   components:
@@ -206,7 +206,7 @@
     storedSprite: null
 
 - type: entity
-  parent: [ CombatKnife, BaseXenoborgContraband ]
+  parent: [ BaseXenoborgContraband, CombatKnife ]
   id: XenoborgBioKnife
   name: bio knife
   description: Melds itself to specific metabolizers and will deal extra damage to those targets!

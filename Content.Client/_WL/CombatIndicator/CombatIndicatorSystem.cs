@@ -1,36 +1,43 @@
 using System.Numerics;
+using Content.Shared._WL.CCVars;
 using Content.Shared._WL.CombatIndicator;
+using Robust.Client.Input;
+using Robust.Client.Player;
+using Robust.Shared.Configuration;
+using Robust.Shared.Player;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 
 namespace Content.Client._WL.CombatIndicator;
 
-public sealed partial class CombatIndicatorSystem : EntitySystem
+public sealed partial class CombatIndicatorSystem : SharedCombatIndicatorSystem
 {
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private CombatIndicatorSystem _combatIndicator = default!;
+
     public override void Initialize()
     {
         base.Initialize();
-
-        SubscribeLocalEvent<CombatIndicatorComponent, AfterAutoHandleStateEvent>(OnState);
-        SubscribeLocalEvent<CombatIndicatorComponent, ComponentShutdown>(OnShutdown);
+        Subs.CVar(_cfg, WLCVars.CombatIndicatorAutoEnable, OnCombatIndicatorAutoEnableChanged, true);
     }
 
-
-    private void OnState(Entity<CombatIndicatorComponent> ent, ref AfterAutoHandleStateEvent args)
+    [SubscribeLocalEvent]
+    private void OnLocalPlayerAttached(LocalPlayerAttachedEvent args)
     {
-        if (ent.Comp.IndicatorEntity != null)
+        SendCombatIndicatorAutoEnable();
+    }
+
+    private void OnCombatIndicatorAutoEnableChanged(bool _)
+    {
+        SendCombatIndicatorAutoEnable();
+    }
+
+    private void SendCombatIndicatorAutoEnable()
+    {
+        if (_playerManager.LocalSession?.AttachedEntity is null)
             return;
 
-        var indicator = SpawnAttachedTo(ent.Comp.IndicatorProto,
-            new EntityCoordinates(ent.Owner, Vector2.Zero));
-
-        ent.Comp.IndicatorEntity = indicator;
-    }
-
-
-
-    private void OnShutdown(Entity<CombatIndicatorComponent> ent, ref ComponentShutdown args)
-    {
-        PredictedQueueDel(ent.Comp.IndicatorEntity);
-        ent.Comp.IndicatorEntity = null;
+        RaiseNetworkEvent(new SetCombatIndicatorAutoEnableEvent(_cfg.GetCVar(WLCVars.CombatIndicatorAutoEnable)));
     }
 }

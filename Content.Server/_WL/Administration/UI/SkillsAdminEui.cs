@@ -17,7 +17,7 @@ public sealed partial class SkillsAdminEui : BaseEui
 
     private readonly EntityUid _targetEntity;
     private readonly SharedSkillsSystem _skillsSystem;
-    private readonly PrayerSystem _prayer;
+    private readonly ServerPrayerSystem _prayer;
     private SkillsComponent? _skillsComp;
 
     public SkillsAdminEui(EntityUid targetEntity)
@@ -26,7 +26,7 @@ public sealed partial class SkillsAdminEui : BaseEui
 
         _targetEntity = targetEntity;
         _skillsSystem = _entMan.System<SharedSkillsSystem>();
-        _prayer = _entMan.System<PrayerSystem>();
+        _prayer = _entMan.System<ServerPrayerSystem>();
         _entMan.TryGetComponent(_targetEntity, out _skillsComp);
     }
 
@@ -88,6 +88,7 @@ public sealed partial class SkillsAdminEui : BaseEui
         var defaultSkills = _skillsSystem.ConvertToSkillTypeDict(_skillsSystem.GetDefaultSkillsForJob(_skillsComp.CurrentJob));
 
         var skillType = (SkillType)message.SkillKey;
+        using var skillLog = _skillsSystem.BeginSkillChange(_targetEntity, "AdminSkill", Player);
         _skillsSystem.SetSkillLevelAdmin(_targetEntity, skillType, message.NewLevel, defaultSkills, _skillsComp);
 
         if (_entMan.TryGetComponent<ActorComponent>(_targetEntity, out var actor))
@@ -103,6 +104,7 @@ public sealed partial class SkillsAdminEui : BaseEui
             return;
 
         var totalBonusPoints = _skillsComp.BonusPoints;
+        using var skillLog = _skillsSystem.BeginSkillChange(_targetEntity, "AdminBonusPoints", Player);
         _skillsSystem.SetBonusPoints(_targetEntity, message.NewBonusPoints, _skillsComp);
         if (_entMan.TryGetComponent<ActorComponent>(_targetEntity, out var actor))
         {
@@ -121,6 +123,7 @@ public sealed partial class SkillsAdminEui : BaseEui
         if (_skillsComp == null)
             return;
 
+        using var skillLog = _skillsSystem.BeginSkillChange(_targetEntity, "AdminReset", Player);
         _skillsSystem.ResetAllSkills(_targetEntity, _skillsComp);
 
         if (_entMan.TryGetComponent<ActorComponent>(_targetEntity, out var actor))
@@ -135,4 +138,3 @@ public sealed partial class SkillsAdminEui : BaseEui
         return _entMan.GetComponent<MetaDataComponent>(entity).EntityName;
     }
 }
-

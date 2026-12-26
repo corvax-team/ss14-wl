@@ -19,6 +19,7 @@ markings-limits = { $required ->
         }
 }
 markings-reorder = Выбранные черты
+markings-emissive = Светится в темноте
 
 humanoid-marking-modifier-respect-limits = Учитывать ограничения
 humanoid-marking-modifier-respect-group-sex = Учитывать ограничение расы и пола
@@ -54,6 +55,7 @@ markings-layer-SnoutCover = Нос (Покрытие)
 markings-layer-HeadSide = Голова (Бок)
 markings-layer-HeadTop = Голова (Верх)
 markings-layer-Eyes = Глаза
+markings-layer-OverEyes = Поверх глаз
 markings-layer-RArm = Правая рука
 markings-layer-LArm = Левая рука
 markings-layer-RHand = Правая кисть
@@ -64,4 +66,3 @@ markings-layer-RFoot = Правая стопа
 markings-layer-LFoot = Левая стопа
 markings-layer-Overlay = Наложение
 markings-layer-TailOverlay = Наложение
-

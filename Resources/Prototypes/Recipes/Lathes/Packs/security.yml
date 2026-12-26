@@ -11,6 +11,7 @@
   - TargetSyndicate
   - Zipties
   - SecurityBola
+  - SecurityTripwireAlarm # WL-Changes
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -77,6 +78,7 @@
   # WL-Corvax-Start
   - ClothingEyesNightVisionGoggles
   - ClothingEyesThermalVisionGoggles
+  - ClothingShoesBootsMagSec
   # WL-Corvax-End
 
 - type: latheRecipePack
@@ -124,8 +126,6 @@
   - MagazinePistolSubMachineGunUranium
   - MagazineRifleIncendiary
   - MagazineRifleUranium
-  - MagazineShotgunBeanbag
-  - MagazineShotgunIncendiary
   - SpeedLoaderMagnumIncendiary
   - SpeedLoaderMagnumUranium
 

@@ -6,6 +6,7 @@
   components:
   - type: Item
     size: Small
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/leather.rsi
     layers:
@@ -41,6 +42,7 @@
       - Cash
       - Injector # Hypospray and medipens
       - NukeDisk
+      - Pda
     blacklist:
       tags:
       - CigPack
@@ -71,6 +73,8 @@
   name: white wallet
   description: A small leather wallet. It has a slot for an id-card.
   components:
+  - type: Item
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/white.rsi
 
@@ -80,6 +84,9 @@
   name: black wallet
   description: A small leather wallet. It has a slot for an id-card.
   components:
+  - type: Item
+    size: Small
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/black.rsi
 
@@ -89,6 +96,8 @@
   name: tanned wallet
   description: A small leather wallet. It has a slot for an id-card.
   components:
+  - type: Item
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/tanned.rsi
 
@@ -98,6 +107,8 @@
   name: wallet
   description: A small leather wallet. It has a slot for an id-card. Looks pretty glamourous.
   components:
+  - type: Item
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/pink.rsi
 
@@ -107,6 +118,8 @@
   name: blue wallet
   description: A small leather wallet. It has a slot for an id-card. Looks like a corporate merch.
   components:
+  - type: Item
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/nt.rsi
 
@@ -116,11 +129,14 @@
   name: blood-red wallet
   description: A small leather wallet. It has a slot for an id-card. Looks ominous.
   components:
+  - type: Item
+    storedRotation: -90
   - type: Sprite
     sprite: _WL/Objects/Misc/Wallets/syndie.rsi
   - type: Wallet
     copyAccesses: true
   - type: Storage
+    maxItemSize: Small
     grid:
     - 0,0,4,1
     whitelist:

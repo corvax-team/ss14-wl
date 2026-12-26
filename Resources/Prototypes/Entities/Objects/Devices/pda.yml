@@ -76,13 +76,13 @@
     receiveFrequencyId: PDA
     prefix: device-address-prefix-console
     savableAddress: false
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     cartridgeSlot:
-      priority: -1
       name: device-pda-slot-component-slot-name-cartridge
+      priority: 1
       ejectSound: /Audio/Machines/id_swipe.ogg
       insertSound: /Audio/Machines/id_insert.ogg
       whitelist:
@@ -452,7 +452,7 @@
         components:
         - IdCard
     penSlot:
-      startingItem: Pen
+      startingItem: CrayonMime
       priority: -1
       whitelist:
         tags:
@@ -461,6 +461,7 @@
       insertSound: null
   - type: CartridgeLoader
     cartridgeSlot:
+      priority: 1
       ejectSound: null
       insertSound: null
       whitelist:
@@ -1422,33 +1423,35 @@
   - type: Icon
     state: pda-medical
 
-- type: entity
-  parent: BasePDA
-  id: TramDriverPDA
-  name: tram driver PDA
-  description: A serious driver will always arrive on time.
-  components:
-  # Corvax-Contraband-start
-  - type: Contraband
-    severity: Corvax431
-    allowedDepartments: []
-    allowedJobs: [TramDriver]
-  # Corvax-Contraband-end
-  - type: Pda
-    id: TramDriverIDCard
-  - type: Sprite
-    sprite: Objects/Devices/pda.rsi #WL TODO: Resprite
-  - type: Appearance
-    appearanceDataInit:
-     enum.PdaVisuals.PdaType:
-       !type:String
-       pda-tramdriver
-  - type: PdaBorderColor
-    borderColor: "#454a50"
-    accentVColor: "#ffc500"
-  - type: Icon
-    sprite: Objects/Devices/pda.rsi #WL TODO: Resprite
-    state: pda-tramdriver
+# WL-Changes-Start
+#- type: entity
+#  parent: BasePDA
+#  id: TramDriverPDA
+#  name: tram driver PDA
+#  description: A serious driver will always arrive on time.
+#  components:
+#  # Corvax-Contraband-start
+#  - type: Contraband
+#    severity: Corvax431
+#    allowedDepartments: []
+#    allowedJobs: [TramDriver]
+#  # Corvax-Contraband-end
+#  - type: Pda
+#    id: TramDriverIDCard
+#  - type: Sprite
+#    sprite: Objects/Devices/pda.rsi #WL TODO: Resprite
+#  - type: Appearance
+#    appearanceDataInit:
+#     enum.PdaVisuals.PdaType:
+#       !type:String
+#       pda-tramdriver
+#  - type: PdaBorderColor
+#    borderColor: "#454a50"
+#    accentVColor: "#ffc500"
+#  - type: Icon
+#    sprite: Objects/Devices/pda.rsi #WL TODO: Resprite
+#    state: pda-tramdriver
+# WL-Changes-End
 
 - type: entity
   parent: BasePDA
@@ -1793,6 +1796,14 @@
   components:
   - type: Pda
     id: AgentIDCard
+
+- type: entity
+  parent: PassengerPDA
+  id: SyndiCovertPDA
+  suffix: Adaptive
+  components:
+  - type: Pda
+    id: SyndicateIDCardAdaptivePassenger
 
 - type: entity
   parent: BaseWidePDA
