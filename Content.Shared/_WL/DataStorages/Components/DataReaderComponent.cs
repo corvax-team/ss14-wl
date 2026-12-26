@@ -1,12 +1,11 @@
-using Content.Shared._WL.Research.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Shared._WL.Research.Components;
+namespace Content.Shared._WL.DataStorages.Components;
 
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class DataReaderComponent : Component
 {
     [DataField, ViewVariables(VVAccess.ReadWrite)]
@@ -21,3 +20,6 @@ public enum PortState : byte
     ReadOnly = 2,
     ReadWrite = 3
 }
+
+[ByRefEvent]
+public record struct DataReaderUpdated();

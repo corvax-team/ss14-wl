@@ -1,9 +1,8 @@
-using Content.Shared._WL.Research;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._WL.Research.Prototypes;
+namespace Content.Shared._WL.DataStorages.Prototypes;
 
 [Prototype]
 public sealed partial class StorageFormatPrototype : IPrototype
@@ -21,5 +20,8 @@ public sealed partial class StorageFormatPrototype : IPrototype
     public Color Color;
 
     [DataField(required: true)]
-    public ComponentRegistry StoragesList;
+    public ComponentRegistry Storages;
+
+    [DataField]
+    public float Efficiency = 1f;
 }

@@ -1,13 +1,14 @@
+using Content.Shared._WL.Research;
 using Content.Shared._WL.Research.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
-namespace Content.Shared._WL.Research.Components;
+namespace Content.Shared._WL.DataStorages.Components;
 
-[RegisterComponent]
-public sealed partial class PointsDataStorageComponent : BaseDataStorageComponent
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class PointsDataStorageComponent : BaseXStorageComponent
 {
     [ViewVariables(VVAccess.ReadOnly)]
     public ResearchPointsSpecifier Points { get; set; } = new();

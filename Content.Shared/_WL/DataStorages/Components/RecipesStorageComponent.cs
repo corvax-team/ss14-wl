@@ -4,10 +4,10 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._WL.Research.Components;
+namespace Content.Shared._WL.DataStorages.Components;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class RecipesStorageComponent : BaseDataStorageComponent
+public sealed partial class RecipesStorageComponent : BaseXStorageComponent
 {
     [DataField, AutoNetworkedField]
     public List<ProtoId<LatheRecipePrototype>> Recipes = new();

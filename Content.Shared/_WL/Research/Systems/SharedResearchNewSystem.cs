@@ -96,18 +96,6 @@ public abstract partial class SharedResearchNewSystem : EntitySystem
         args.Handled = true;
     }
 
-    [SubscribeLocalEvent]
-    private void OnDataInsertAttempt(Entity<DataReaderComponent> ent, ref ItemSlotInsertAttemptEvent args)
-    {
-        if (args.Slot.ID != ent.Comp.SlotId || args.Cancelled)
-            return;
-
-        if (HasComp<DataStorageComponent>(args.Item))
-            return;
-
-        args.Cancelled = true;
-    }
-
     public bool TryGenerateTechTree(ProtoId<ResearchPrototype> rootResearch, ref Dictionary<ProtoId<ResearchPrototype>, ResearchState> tree)
     {
         var research = ProtoMan.Index(rootResearch);
