@@ -46,13 +46,16 @@ public sealed partial class ParryOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
-        var parries = _entityManager.EntityQueryEnumerator<ActiveParryComponent, TransformComponent, SpriteComponent>();
+        var parries = _entityManager.EntityQueryEnumerator<ActiveParryComponent, TransformComponent, SpriteComponent, MetaDataComponent>();
 
         _seenThisFrame.Clear();
 
-        while (parries.MoveNext(out var uid, out var activeParry, out var xform, out var bodySprite))
+        while (parries.MoveNext(out var uid, out var activeParry, out var xform, out var bodySprite, out var metaData))
         {
             _seenThisFrame.Add(uid);
+
+            if ((metaData.Flags & MetaDataFlags.InContainer) != 0)
+                continue;
 
             if (!_startedAt.TryGetValue(uid, out var startedAt))
             {
