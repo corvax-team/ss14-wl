@@ -1,0 +1,42 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
+         xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+         xmlns:wl="clr-namespace:Content.Client._WL.UI">
+    <BoxContainer Name="MainContainer" Orientation="Vertical" HorizontalExpand="True" Margin="4" MinSize="100 120">
+        <ContainerButton Name="MainButton"
+                VerticalExpand="True"
+                HorizontalExpand="True"
+                SizeFlagsStretchRatio="2"
+                MinSize="100 120">
+            <PanelContainer Name="Background"
+                            Access="Public"
+                            VerticalExpand="False"
+                            HorizontalExpand="False"
+                            Margin="1"
+                            HorizontalAlignment="Center"
+                            SetSize="60 60">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#000000" BorderColor="#3B3E56" BorderThickness="1" />
+                </PanelContainer.PanelOverride>
+                <TextureRect Name="ProgramIcon"
+                             TextureScale="1.5 1.5"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Center"/>
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical"
+                          VerticalExpand="True"
+                          HorizontalExpand="True"
+                          HorizontalAlignment="Center"
+                          Margin="4">
+                <BoxContainer Orientation="Vertical"
+                              VerticalExpand="True"
+                              HorizontalExpand="True"
+                              Margin="0"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Bottom">
+                    <Label Name="ProgramName" Access="Public"/>
+                </BoxContainer>
+            </BoxContainer>
+        </ContainerButton>
+    </BoxContainer>
+</Control>

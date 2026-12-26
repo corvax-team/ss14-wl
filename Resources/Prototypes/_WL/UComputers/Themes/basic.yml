@@ -1,0 +1,17 @@
+- type: uTheme
+  id: Bliss
+  name: wallpaper-bliss-name
+  wallpaper: "/Textures/_WL/Interface/Wallpapers/bliss-pixel.webp"
+  buttonsColors:
+    Base: "#000000"
+    Hovered: "#222222"
+    Pressed: "#444444"
+
+- type: uTheme
+  id: GrayTide
+  name: wallpaper-graytide-name
+  wallpaper: "/Textures/Corvax/LobbyScreens/gray-tide.webp"
+  buttonsColors:
+    Base: "#000000"
+    Hovered: "#111111"
+    Pressed: "#222222"
