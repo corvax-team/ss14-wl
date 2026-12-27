@@ -1,0 +1,8 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMantleCentcom
+  name: central command mantle
+  description: Created for those who always need to keep their hand on the holster.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Neck/Mantles/centcomm.rsi

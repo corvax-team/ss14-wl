@@ -27,9 +27,9 @@
   description: It's a jumpsuit worn by CentComm's officials.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuits/Centcomm/centcom_official.rsi
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_formal.rsi # WL-Changes: CC update
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuits/Centcomm/centcom_official.rsi
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_formal.rsi # WL-Changes: CC update
 
 - type: entity
   parent: [ ClothingUniformBase, BaseCentcommContraband ]
@@ -49,9 +49,9 @@
   description: A suit for special occasions.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuits/Centcomm/centcomformal.rsi
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi # WL-Changes: CC update
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuits/Centcomm/centcomformal.rsi
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi # WL-Changes: CC update
 
 - type: entity
   parent: [ BaseTaskForceContraband, ClothingUniformBase ]

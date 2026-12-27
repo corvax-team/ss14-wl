@@ -66,6 +66,13 @@
     {
       "name": "ROBO-inhand-right",
       "directions": 4
+    },
+    {
+      "name": "CENTCOM-equipped-OUTERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "CENTCOM-icon"
     }
   ]
 }
