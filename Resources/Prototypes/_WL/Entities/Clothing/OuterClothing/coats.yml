@@ -189,3 +189,39 @@
     sprite: _WL/Clothing/OuterClothing/Coats/green_coat.rsi
   - type: Clothing
     sprite: _WL/Clothing/OuterClothing/Coats/green_coat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatCentcomAdjutant
+  name: centcom adjutant coat
+  description: For the smallest among the largest.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/Coats/centcom_adjutant_coat.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/Coats/centcom_adjutant_coat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.65
+        Heat: 0.75
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatCentcom
+  name: centcom tunic
+  description: Wealth isn’t just about money, is it?
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/Coats/centcom_coat.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/Coats/centcom_coat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.55
+        Heat: 0.6

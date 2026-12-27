@@ -6,9 +6,9 @@
   description: It's a suitskirt worn by CentCom's highest-tier Commanders.
   components:
     - type: Sprite
-      sprite: Corvax/Clothing/Uniforms/Jumpskirt/centcom_official.rsi
+      sprite: _WL/Clothing/Uniforms/Jumpskirt/centcom_formal.rsi # WL-Changes: CC update
     - type: Clothing
-      sprite: Corvax/Clothing/Uniforms/Jumpskirt/centcom_official.rsi
+      sprite: _WL/Clothing/Uniforms/Jumpskirt/centcom_formal.rsi # WL-Changes: CC update
 
 - type: entity
   parent: ClothingUniformSkirtBase

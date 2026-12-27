@@ -333,3 +333,21 @@
     sprite: _WL/_ADT/Uniforms/Jumpsuit/turtleneck_darkgreen.rsi
   - type: Clothing
     sprite: _WL/_ADT/Uniforms/Jumpsuit/turtleneck_darkgreen.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterDressCentcom
+  name: centcom ceremonial dress
+  description: Wealth isn’t just about money, is it?
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/Classic/centcom_ceremonial.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/Classic/centcom_ceremonial.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.6
+        Heat: 0.7

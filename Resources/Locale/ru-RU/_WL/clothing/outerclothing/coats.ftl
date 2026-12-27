@@ -30,3 +30,9 @@ ent-ClothingOuterCoatAppleCoat = яблочная куртка
 
 ent-ClothingOuterCoatGreenCoatSimple = простая зелёная куртка
     .desc = Простая и тёплая.
+
+ent-ClothingOuterCoatCentcomAdjutant = куртка адъютанта ЦК
+    .desc = Для самых мелких бюрократов среди самых больших.
+
+ent-ClothingOuterCoatCentcom = туника офицера ЦК
+    .desc = Богатство же не только в деньгах, верно?

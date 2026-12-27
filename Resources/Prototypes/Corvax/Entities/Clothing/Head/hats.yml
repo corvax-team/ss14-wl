@@ -16,9 +16,9 @@
   description: A cap worn by those in the Nanotrasen Navy.
   components:
     - type: Sprite
-      sprite: _WL/Clothing/Head/Hats/centcom_cap.rsi # WL-Changes: CC update
+      sprite: _WL/Clothing/Head/Hats/centcom_naval_cap.rsi # WL-Changes: CC update
     - type: Clothing
-      sprite: _WL/Clothing/Head/Hats/centcom_cap.rsi # WL-Changes: CC update
+      sprite: _WL/Clothing/Head/Hats/centcom_naval_cap.rsi # WL-Changes: CC update
 
 - type: entity
   parent: ClothingHeadBase
