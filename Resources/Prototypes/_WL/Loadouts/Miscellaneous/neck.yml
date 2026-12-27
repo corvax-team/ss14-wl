@@ -1,0 +1,291 @@
+# Scarfs
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedRed
+  equipment:
+    neck: ClothingNeckScarfStripedRed
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedBlue
+  equipment:
+    neck: ClothingNeckScarfStripedBlue
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedGreen
+  equipment:
+    neck: ClothingNeckScarfStripedGreen
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedBlack
+  equipment:
+    neck: ClothingNeckScarfStripedBlack
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedBrown
+  equipment:
+    neck: ClothingNeckScarfStripedBrown
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedLightBlue
+  equipment:
+    neck: ClothingNeckScarfStripedLightBlue
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedOrange
+  equipment:
+    neck: ClothingNeckScarfStripedOrange
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedPurple
+  equipment:
+    neck: ClothingNeckScarfStripedPurple
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedAce
+  equipment:
+    neck: ClothingNeckScarfStripedAce
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedAro
+  equipment:
+    neck: ClothingNeckScarfStripedAro
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedAroace
+  equipment:
+    neck: ClothingNeckScarfStripedAroace
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedBiSexual
+  equipment:
+    neck: ClothingNeckScarfStripedBiSexual
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedGay
+  equipment:
+    neck: ClothingNeckScarfStripedGay
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedInter
+  equipment:
+    neck: ClothingNeckScarfStripedInter
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedLesbian
+  equipment:
+    neck: ClothingNeckScarfStripedLesbian
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedPan
+  equipment:
+    neck: ClothingNeckScarfStripedPan
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedNonBinary
+  equipment:
+    neck: ClothingNeckScarfStripedNonBinary
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedRainbow
+  equipment:
+    neck: ClothingNeckScarfStripedRainbow
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedTrans
+  equipment:
+    neck: ClothingNeckScarfStripedTrans
+
+- type: loadout
+  groupBy: "Scarfs"
+  id: ScarfStripedLesbianLong
+  equipment:
+    neck: ClothingNeckScarfStripedLesbianLong
+
+# Ties
+- type: loadout
+  groupBy: "Ties"
+  id: TieRed
+  equipment:
+    neck: ClothingNeckTieRed
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieBlue
+  equipment:
+    neck: ClothingNeckTieBlue
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieGreen
+  equipment:
+    neck: ClothingNeckTieGreen
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieGray
+  equipment:
+    neck: ClothingNeckTieGray
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieYellow
+  equipment:
+    neck: ClothingNeckTieYellow
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieLightBlue
+  equipment:
+    neck: ClothingNeckTieLightBlue
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieOrange
+  equipment:
+    neck: ClothingNeckTieOrange
+
+- type: loadout
+  groupBy: "Ties"
+  id: TiePurple
+  equipment:
+    neck: ClothingNeckTiePurple
+
+- type: loadout
+  groupBy: "Ties"
+  id: TiePink
+  equipment:
+    neck: ClothingNeckTiePink
+
+- type: loadout
+  groupBy: "Ties"
+  id: TieRainbow
+  equipment:
+    neck: ClothingNeckTieRainbow
+
+# Facescarfs
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfBlue
+  equipment:
+    neck: ADTClothingNeckFacescarfBlue
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfGreen
+  equipment:
+    neck: ADTClothingNeckFacescarfGreen
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfGrey
+  equipment:
+    neck: ADTClothingNeckFacescarfGrey
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfOrange
+  equipment:
+    neck: ADTClothingNeckFacescarfOrange
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfPurple
+  equipment:
+    neck: ADTClothingNeckFacescarfPurple
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfRed
+  equipment:
+    neck: ADTClothingNeckFacescarfRed
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfWhite
+  equipment:
+    neck: ADTClothingNeckFacescarfWhite
+
+- type: loadout
+  groupBy: "Facescarfs"
+  id: FacescarfBlack
+  equipment:
+    neck: ADTClothingNeckFacescarfBlack
+
+# Shoulder Scarfs
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: RedShoulderScarf
+  equipment:
+    neck: ClothingNeckRedShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: BlueShoulderScarf
+  equipment:
+    neck: ClothingNeckBlueShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: GreenShoulderScarf
+  equipment:
+    neck: ClothingNeckGreenShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: BlackShoulderScarf
+  equipment:
+    neck: ClothingNeckBlackShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: BrownShoulderScarf
+  equipment:
+    neck: ClothingNeckBrownShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: CyanShoulderScarf
+  equipment:
+    neck: ClothingNeckCyanShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: OrangeShoulderScarf
+  equipment:
+    neck: ClothingNeckOrangeShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: PurpleShoulderScarf
+  equipment:
+    neck: ClothingNeckPurpleShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: WhiteShoulderScarf
+  equipment:
+    neck: ClothingNeckWhiteShoulderScarf
+
+- type: loadout
+  groupBy: "ShoulderScarfs"
+  id: PinkShoulderScarf
+  equipment:
+    neck: ClothingNeckPinkShoulderScarf
