@@ -49,9 +49,9 @@
   description: A suit for special occasions.
   components:
   - type: Sprite
-    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi # WL-Changes: CC update
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_parade.rsi # WL-Changes: CC update
   - type: Clothing
-    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi # WL-Changes: CC update
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_parade.rsi # WL-Changes: CC update
 
 - type: entity
   parent: [ BaseTaskForceContraband, ClothingUniformBase ]

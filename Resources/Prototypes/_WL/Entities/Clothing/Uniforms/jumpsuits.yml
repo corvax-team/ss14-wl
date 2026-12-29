@@ -295,3 +295,14 @@
     sprite: _WL/Clothing/Uniforms/Jumpsuit/adjutant_parade.rsi
   - type: Clothing
     sprite: _WL/Clothing/Uniforms/Jumpsuit/adjutant_parade.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpsuitCentcomCeremonial
+  name: centcom ceremonial jumpsuit
+  description: For the most important people. 99.9% green!
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi

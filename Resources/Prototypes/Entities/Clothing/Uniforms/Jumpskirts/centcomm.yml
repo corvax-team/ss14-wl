@@ -5,6 +5,6 @@
   description: A dress for special occasions.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpskirts/Centcomm/centcomformaldress.rsi
+    sprite: _WL/Clothing/Uniforms/Jumpskirt/centcom_ceremonial.rsi # WL-Changes: CC update
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpskirts/Centcomm/centcomformaldress.rsi
+    sprite: _WL/Clothing/Uniforms/Jumpskirt/centcom_ceremonial.rsi # WL-Changes: CC update

@@ -65,3 +65,6 @@ ent-ClothingUniformJumpsuitTurtleneckAdjutant = водолазка адъюта�
 
 ent-ClothingUniformJumpsuitParadeAdjutant = формальный костюм адъютанта
     .desc = Синий костюм с золотыми вставками, когда необходимо покрасоваться не только бумажной работой.
+
+ent-ClothingUniformJumpsuitCentcomCeremonial = торжественный костюм ЦК
+    .desc = Для самых важных лиц. На 99.9% зелёное!
