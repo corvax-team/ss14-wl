@@ -37,6 +37,8 @@
   # Goobstation edit end
   # White-List components
   - type: Execution
+  - type: ParticleOnGunShotProjectile
+    effect: GunshotSmoke
   # White-List components end
   # No chamber because HMG may want its own
 

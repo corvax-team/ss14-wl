@@ -1,0 +1,212 @@
+- type: particleEffect
+  id: GibMist
+  sprite:
+    sprite: _WL/Particles/generic.rsi
+    state: dot
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFF00"
+  alphaOverLifetime:
+    - time: 0.0
+      value: 1.0
+    - time: 0.75
+      value: 1.0
+    - time: 1.0
+      value: 0.0
+  sizeOverLifetime:
+    - time: 0.0
+      value: 1.0
+    - time: 0.7
+      value: 0.9
+    - time: 1.0
+      value: 0.5
+  lifetime: 0.4
+  lifetimeVariance: 0.25
+  speed: 6.5
+  speedVariance: 2.5
+  particleSize: 2.0
+  sizeVariance: 0.15
+  stretchFactor: 0.25
+  alignToVelocity: true
+  emissionRate: 0
+  maxCount: 45
+  burst: true
+  gravity: 0
+  drag: 0.85
+  spreadAngle: 360
+  countVariance: 10
+  emitAngle: 0
+  shape:
+    type: CircleFill
+    radius: 0.1
+
+- type: particleEffect
+  id: FireContinuous
+  sprite:
+    sprite: _WL/Particles/generic.rsi
+    state: dot
+  shader: unshaded
+  colorOverLifetime:
+    - time: 0.0
+      color: "#FCE6B6FF"
+    - time: 0.2
+      color: "#FBAF4DFF"
+    - time: 0.5
+      color: "#FD6B1CFF"
+    - time: 0.8
+      color: "#CC220088"
+    - time: 1.0
+      color: "#40000000"
+  alphaOverLifetime:
+    - time: 0.0
+      value: 0.0
+    - time: 0.05
+      value: 1.0
+    - time: 0.7
+      value: 1.0
+    - time: 1.0
+      value: 0.0
+  emissionRate: 10
+  maxCount: 100
+  particleSize: 1
+  burst: false
+  duration: 0
+  gravity: -0.25 # negative values float up
+  drag: 0.1
+  noiseStrength: 0.15
+  noiseFrequency: 0.8
+  spreadAngle: 60
+  emitAngle: 0
+  shape:
+    type: CircleFill
+    radius: 0.3
+
+- type: particleEffect
+  id: FireSmoke
+  sprite:
+    sprite: _WL/Particles/gun_smoke.rsi
+    state: gun_smoke
+  colorOverLifetime:
+    - time: 0.0
+      color: "#3A3330FF"
+    - time: 0.3
+      color: "#4A4A4AFF"
+    - time: 1.0
+      color: "#6E6E6EFF"
+  alphaOverLifetime:
+    - time: 0.0
+      value: 0.0
+    - time: 0.15
+      value: 0.6
+    - time: 0.55
+      value: 0.4
+    - time: 1.0
+      value: 0.0
+  sizeOverLifetime:
+    - time: 0.0
+      value: 0.5
+    - time: 0.4
+      value: 1.0
+    - time: 1.0
+      value: 1.6
+  lifetime: 2.2
+  lifetimeVariance: 0.6
+  speed: 0.4
+  speedVariance: 0.2
+  particleSize: 0.8
+  sizeVariance: 0.35
+  emissionRate: 3
+  maxCount: 20
+  burst: false
+  duration: 0
+  gravity: -1.2
+  drag: 0.6
+  noiseStrength: 0.3
+  noiseFrequency: 0.8
+  spreadAngle: 45
+  emitAngle: 0
+  startRotationVariance: 180
+  rotationSpeedVariance: 35
+  shape:
+    type: CircleFill
+    radius: 0.25
+
+- type: particleEffect
+  id: GunshotSmoke
+  sprite:
+    sprite: _WL/Particles/gun_smoke.rsi
+    state: gun_smoke
+  colorOverLifetime:
+    - time: 0.0
+      color: "#D8D8D8FF"
+    - time: 0.3
+      color: "#A8A8A8FF"
+    - time: 1.0
+      color: "#787878FF"
+  alphaOverLifetime:
+    - time: 0.0
+      value: 0.45
+    - time: 0.35
+      value: 0.3
+    - time: 1.0
+      value: 0.0
+  sizeOverLifetime:
+    - time: 0.0
+      value: 0.4
+    - time: 0.25
+      value: 0.9
+    - time: 1.0
+      value: 1.4
+  lifetime: 0.9
+  lifetimeVariance: 0.3
+  speed: 7.0
+  speedVariance: 2.5
+  particleSize: 0.6
+  sizeVariance: 0.35
+  emissionRate: 0
+  maxCount: 6
+  burst: false
+  bursts:
+    - time: 0
+      count: 3
+    - time: 0.05
+      count: 2
+  duration: 0.15
+  gravity: -1.8
+  drag: 5.0
+  noiseStrength: 0.25
+  noiseFrequency: 2.0
+  spreadAngle: 30
+  emitAngle: 0
+  startRotationVariance: 180
+  rotationSpeedVariance: 90
+
+- type: particleEffect
+  id: BloodImpact
+  sprite:
+    sprite: _WL/Particles/generic.rsi
+    state: dot
+  startColor: "#FFFFFFFF"
+  endColor: "#FFFFFF00"
+  alphaOverLifetime:
+    - time: 0.0
+      value: 1.0
+    - time: 0.75
+      value: 1.0
+    - time: 1.0
+      value: 0.0
+  lifetime: 0.35
+  lifetimeVariance: 0.1
+  speed: 2.2
+  speedVariance: 1.0
+  particleSize: 2.0
+  sizeVariance: 0.3
+  emissionRate: 0
+  maxCount: 8
+  burst: true
+  gravity: 1.5
+  drag: 3.0
+  spreadAngle: 35
+  emitAngle: 0
+  shape:
+    type: CircleFill
+    radius: 0.05

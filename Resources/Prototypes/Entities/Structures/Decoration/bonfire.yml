@@ -42,6 +42,10 @@
     temperature: 700
     ignited: true
   - type: RequireProjectileTarget
+  # WL-Changes-Start
+  - type: WLParticleEmitter
+    effect: FireSmoke
+  # wL-Changes-End
 
 - type: entity
   parent: BaseBonfire
