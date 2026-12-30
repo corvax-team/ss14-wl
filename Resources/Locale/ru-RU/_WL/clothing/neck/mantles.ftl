@@ -1,2 +1,2 @@
-ent-ClothingNeckMantleCentcom = мантия представителя ЦК
+ent-ClothingNeckMantleCentcom = мантия офицера ЦК
     .desc = Создана для тех, кому всегда нужно держать руку на рукояти оружия.

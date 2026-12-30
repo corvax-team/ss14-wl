@@ -52,5 +52,5 @@ ent-ClothingEyesGlassesTacticTan = тактические рыжие очки
 ent-ClothingEyesGlassesTacticYellow = тактические жёлтые очки
     .desc = Для настоящих специалистов своего дела.
 
-ent-ClothingEyesGlassesCentcom = очки ЦК
+ent-ClothingEyesGlassesCentcom = очки офицера ЦК
     .desc = Зелёные очки с продвинутой системой анализа айди-карт. Способны показывать много голографической лабуды.

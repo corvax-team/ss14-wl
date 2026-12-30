@@ -12,3 +12,6 @@ ent-ClothingHeadHatYellowwizard = жёлтая волшебная шляпа
 
 ent-ClothingHeadHatCyanwizard = голубая волшебная шляпа
     .desc = Странного вида голубая шляпа, которая, несомненно, принадлежит настоящему магу.
+
+ent-ClothingHeadCentcomHat = шляпа офицера ЦК
+    .desc = Тайный бюрократ.

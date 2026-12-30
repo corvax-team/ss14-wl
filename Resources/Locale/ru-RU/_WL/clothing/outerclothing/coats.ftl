@@ -34,5 +34,5 @@ ent-ClothingOuterCoatGreenCoatSimple = простая зелёная куртк�
 ent-ClothingOuterCoatCentcomAdjutant = куртка адъютанта ЦК
     .desc = Для самых мелких бюрократов среди самых больших.
 
-ent-ClothingOuterCoatCentcom = туника офицера ЦК
+ent-ClothingOuterCoatCentcom = тренч офицера ЦК
     .desc = Богатство же не только в деньгах, верно?

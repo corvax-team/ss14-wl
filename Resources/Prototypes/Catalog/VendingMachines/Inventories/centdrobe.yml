@@ -2,35 +2,87 @@
   id: CentDrobeInventory
   categories:
   - name: vending-machine-category-uniforms
-    icon: { entity: ClothingUniformJumpsuitCentcomOfficer }
+    icon: { entity: ClothingUniformJumpsuitCentcomFormal } # WL-Changes: CC update
     startingInventory:
       ClothingUniformJumpsuitCentcomOfficer: 3
+      ClothingUniformJumpskirtCentcomOfficer: 3 # WL-Changes: CC update
       ClothingUniformJumpsuitCentcomOfficial: 3
-      ClothingUniformJumpsuitCentcomAgent: 3
+      ClothingUniformJumpskirtCentcomOfficial: 3 # WL-Changes: CC update
       ClothingUniformJumpsuitCentcomFormal: 3
+      ClothingUniformJumpsuitCentcomCeremonial: 3 # WL-Changes: CC update
       ClothingUniformJumpskirtCentcomFormalDress: 3
+      ClothingUniformJumpsuitAdjutantCC: 3 # WL-Changes: CC update
+      ClothingUniformJumpskirtAdjutantCC: 3 # WL-Changes: CC update
+      ClothingUniformJumpsuitCentcomAgent: 3
   - name: vending-machine-category-outerwear
-    icon: { entity: ClothingOuterWinterCentcom }
+    icon: { entity: ClothingOuterCoatCentcom } # WL-Changes: CC update
     startingInventory:
+# WL-Changes-start: CC update
+      ClothingOuterDressCentcom: 3
+      ClothingOuterCoatCentcomAdjutant: 3
+      ClothingOuterCoatCentcom: 3
+      ClothingOuterArmorCentcommCarapace: 3
+      ClothingOuterCoatAdjutantCC: 3
+      ClothingOuterCentComCoat: 3
       ClothingOuterWinterCentcom: 3
-      ClothingOuterCoatExpensive: 1
-      ClothingNeckScarfStripedCentcom: 3
-      ClothingNeckCloakCentcom: 3
+# WL-Changes-end
   - name: vending-machine-category-footwear
     icon: { entity: ClothingShoesBootsJack }
     startingInventory:
       ClothingShoesBootsLaceup: 3
+      ClothingShoesBootsLaceupBrown: 3 # WL-Changes
+      ClothingShoesBootsLaceupWhite: 3 # WL-Changes
       ClothingShoesBootsJack: 3
       ClothingShoesBootsJackToeless: 3 # WL-Changes
-  - name: vending-machine-category-accessories
-    icon: { entity: ClothingHeadHatCentcom }
+# WL-Changes-start: CC update
+      ClothingShoesColorBlack: 3
+      ClothingShoesColorBrown: 3
+      ClothingShoesColorDarkGreen: 3
+      ClothingShoesBootsWinterCentcom: 3
+  - name: vending-machine-category-scarves
+    icon: { entity: ClothingNeckScarfStripedCentcom }
     startingInventory:
-      ClothingHandsGlovesCombat: 3
-      ClothingEyesGlassesSunglasses: 3
+      ClothingNeckCloakCentcom: 3
+      ClothingNeckScarfStripedCentcom: 3
+      ClothingNeckMantleCentcom: 3
+  - name: vending-machine-category-headwear
+    icon: { entity: ClothingHeadHatCentcomcap }
+    startingInventory:
+      ClothingHeadHatBeretCentcomNaval: 3
+      ClothingHeadHatBeretCCAdjutant: 3
       ClothingHeadHatCentcom: 3
       ClothingHeadHatCentcomcap: 3
+      ClothingHeadCentcomHat: 3
+# WL-Changes-end
+  - name: vending-machine-category-accessories
+    icon: { entity: ClothingHandsGlovesCentcomNaval } # WL-Changes: CC update
+    startingInventory:
+      ClothingHandsGlovesCombat: 3
+      ClothingHandsGlovesCentcomNaval: 3 # WL-Changes: CC update
+      ClothingEyesGlassesSunglasses: 3
+      ClothingEyesGlassesCentcom: 3 # WL-Changes: CC update
       ClothingMaskGasCentcom: 3
       ClothingHeadsetCentCom: 3
+      ClothingHeadsetAltCentCom: 3 # WL-Changes: CC update
+      TowelColorCentcom: 3
     contrabandInventory:
       ToyFigurineCaptain: 1
       ToyFigurineHeadOfPersonnel: 1
+# WL-Changes-start: CC update
+  - name: vending-machine-category-office-supplies
+    icon: { entity: PenCentcom }
+    startingInventory:
+      BoxFolderCentComClipboard: 3
+      BoxFolderCentCom: 3
+      RubberStampCentcom: 3
+      RubberStampApproved: 3
+      RubberStampDenied: 3
+      CentCommFlippo: 3
+      PenCentcom: 6
+      CentcomPDA: 9
+  - name: vending-machine-category-medical-equipment
+    icon: { entity: SyringeBluespace }
+    startingInventory:
+      DeathRattleImplanterCentcomm: 9
+      MindShieldImplanter: 9
+      TrackingImplanter: 9

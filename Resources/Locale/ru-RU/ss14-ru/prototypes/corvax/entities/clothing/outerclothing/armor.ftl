@@ -1,2 +1,2 @@
-ent-ClothingOuterArmorCentcomCarapace = флотский панцирь
-    .desc = Панцирь, который носят офицеры Командования флота.
+ent-ClothingOuterArmorCentcomCarapace = панцирь начальника штаба ЦК
+    .desc = Панцирь, который носят начальники секториальных административных объектов.

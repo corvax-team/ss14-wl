@@ -13,3 +13,12 @@ ent-ClothingShoesBootsJackToeless = беспалые подкованные бо
 ent-ClothingShoesBootsJackToelessFilled = { ent-ClothingShoesBootsJackToeless }
     .desc = { ent-ClothingShoesBootsJackToeless.desc }
     .suffix = { ent-ClothingShoesBootsSecFilled.suffix }
+
+ent-ClothingShoesBootsWinterCentcom = зимние сапоги офицера ЦК
+    .desc = Мокнуть ноги важных персон не должны. И особенно мёрзнуть.
+
+ent-ClothingShoesBootsLaceupBrown = коричневые шнурованные туфли
+    .desc = Последний писк моды, и поставляются сразу отполированными!
+
+ent-ClothingShoesBootsLaceupWhite = белые шнурованные туфли
+    .desc = Последний писк моды, и поставляются сразу отполированными!

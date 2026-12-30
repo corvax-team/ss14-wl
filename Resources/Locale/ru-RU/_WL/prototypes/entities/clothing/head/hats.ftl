@@ -45,5 +45,5 @@ ent-ClothingHeadHatBeretAtmos = берет атмосферного техник
 ent-ClothingHeadHatBeretRobotech = берет роботехника
     .desc = Этот берет прямо кричит, что ты не только не такой, как остальные коллеги в научном отделе, но и знаешь, что такое машинное масло.
 
-ent-ClothingHeadHatBeretCCAdjutant = берет адъютанта центком
+ent-ClothingHeadHatBeretCCAdjutant = берет адъютанта ЦК
     .desc = Для тех, кто находится в лимбо среди высших, будучи низшим.

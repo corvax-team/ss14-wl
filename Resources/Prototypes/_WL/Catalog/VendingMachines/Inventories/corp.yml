@@ -80,6 +80,8 @@
     icon: { entity: ClothingShoesBootsLaceup }
     startingInventory:
       ClothingShoesBootsLaceup: 3
+      ClothingShoesBootsLaceupBrown: 3
+      ClothingShoesBootsLaceupWhite: 3
   - name: vending-machine-category-accessories
     icon: { entity: ClothingNeckTieRed }
     startingInventory:

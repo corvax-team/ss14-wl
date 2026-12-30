@@ -169,5 +169,5 @@ ent-ClothingUniformJumpskirtTurtleneckLightgreen = светло-зелёная �
 ent-ClothingUniformJumpskirtTurtleneckDarkgreen = тёмно-зелёная водолазка с юбкой
     .desc = Мягкая тёмно-зелёная водолазка с юбкой для прохладной погоды.
 
-ent-ClothingOuterDressCentcom = парадное платье ЦК
+ent-ClothingOuterDressCentcom = парадное платье офицера ЦК
     .desc = Богатство ведь не только в деньгах, верно?

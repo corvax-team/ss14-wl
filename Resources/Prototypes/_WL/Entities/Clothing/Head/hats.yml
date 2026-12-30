@@ -208,3 +208,14 @@
     - PetWearable
     - ClothMade
     - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCentcomHat
+  name: centcom hat
+  description: A secret bureaucrat.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Head/Hats/cchat.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Head/Hats/cchat.rsi

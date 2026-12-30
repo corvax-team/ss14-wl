@@ -16,3 +16,5 @@ ent-ClothingShoesColorYellow = жёлтые туфли
     .desc = Стильные жёлтые туфли.
 ent-ClothingShoesColorPurple = фиолетовые туфли
     .desc = Стильные фиолетовые туфли.
+ent-ClothingShoesColorDarkGreen = тёмно-зелёные туфли
+    .desc = Стильные тёмно-зелёные туфли.

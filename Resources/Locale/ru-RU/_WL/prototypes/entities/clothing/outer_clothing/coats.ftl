@@ -4,7 +4,7 @@ ent-ClothingOuterCoatCaptainTrench = тренч капитана
 ent-ClothingOuterCoatCaptainTrenchOpened = тренч капитана
     .desc = { ent-ClothingOuterCoatCaptainTrench.desc }
 
-ent-ClothingOuterCoatAdjutantCC = тренч адъютанта центкома
+ent-ClothingOuterCoatAdjutantCC = тренч адъютанта ЦК
     .desc = { ent-ClothingOuterCoatCaptainTrench.desc }
 
 ent-ClothingOuterCoatLongAdjutant = китель адъютанта
