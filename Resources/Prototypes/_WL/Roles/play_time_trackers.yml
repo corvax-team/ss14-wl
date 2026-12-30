@@ -11,9 +11,6 @@
   id: JobCentralCommandOperator
 
 - type: playTimeTracker
-  id: JobCentralCommandOfficial
-
-- type: playTimeTracker
   id: JobCentralCommandAdjutant
 
 - type: playTimeTracker
