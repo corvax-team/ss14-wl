@@ -1,0 +1,40 @@
+- type: job
+  id: CentralCommandSOO
+  name: job-name-centcommsoo
+  description: job-description-centcommsoo
+  playTimeTracker: JobCentralCommandSOO
+  setPreference: false
+  startingGear: CentcommSOOGear
+  icon: JobIconCentcomSOO
+  supervisors: job-supervisors-centcom # Corvax-JobSupervisors
+  accessGroups:
+  - AllAccess
+  access:
+  - CentralCommand
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant, DeathRattleImplantCentcomm ]
+
+- type: startingGear
+  id: CentcommSOOGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSOO
+    shoes: ClothingShoesBootsJackSOOFilled
+    head: ClothingHeadBeretSOO
+    eyes: ClothingEyesGlassesSunglasses
+    gloves: ClothingHandsGlovesSOOfficer
+    outerClothing: ClothingOuterCoatSOO
+    id: SOOficerPDA
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltSecurityFilled
+    back: ClothingBackpackSatchelLeather
+    pocket1: ClothingHeadCapSOO
+  storage:
+    back:
+    - BoxFolderCentComClipboardThreePapers
+    - PenCentcom
+    - DrinkWaterBottleFull
+    - BoxFolderCentCom
+    - RubberStampSpecialOperationsDepartment
+    - RubberStampApproved
+    - RubberStampDenied

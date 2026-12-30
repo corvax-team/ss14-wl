@@ -45,3 +45,111 @@
       - state: stamp-inhand-right
       - state: handle-inhand-right
         color: "#736767"
+
+- type: entity
+  name: centcom adjutant's rubber stamp
+  parent: RubberStampBase
+  id: RubberStampCentcomAdjutant
+  categories: [ DoNotMap ]
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-centcom-adjutant
+    stampedColor: "#14c457"
+    stampState: "paper_stamp-centcom"
+  - type: Sprite
+    sprite: _WL/Objects/Misc/stamps.rsi
+    layers:
+    - state: stamp-base-platform
+    - state: stamp-base
+      color: "#14c457"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: stamp-inhand-left
+      - state: handle-inhand-left
+        color: "#14c457"
+      right:
+      - state: stamp-inhand-right
+      - state: handle-inhand-right
+        color: "#14c457"
+
+- type: entity
+  name: centcom naval rubber stamp
+  parent: RubberStampBase
+  id: RubberStampCentcomNaval
+  categories: [ DoNotMap ]
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-centcom-naval
+    stampedColor: "#125206"
+    stampState: "paper_stamp-centcom"
+  - type: Sprite
+    sprite: _WL/Objects/Misc/stamps.rsi
+    layers:
+    - state: stamp-base-platform
+    - state: stamp-base
+      color: "#125206"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: stamp-inhand-left
+      - state: handle-inhand-left
+        color: "#125206"
+      right:
+      - state: stamp-inhand-right
+      - state: handle-inhand-right
+        color: "#125206"
+
+- type: entity
+  name: centcom naval rubber stamp
+  parent: RubberStampBase
+  id: RubberStampSpecialOperationsDepartment
+  categories: [ DoNotMap ]
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-special-operations-department
+    stampedColor: "#222224"
+    stampState: "paper_stamp-greytide"
+  - type: Sprite
+    sprite: _WL/Objects/Misc/stamps.rsi
+    layers:
+    - state: stamp-base-platform
+    - state: stamp-base
+      color: "#222224"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: stamp-inhand-left
+      - state: handle-inhand-left
+        color: "#222224"
+      right:
+      - state: stamp-inhand-right
+      - state: handle-inhand-right
+        color: "#222224"
+
+- type: entity
+  name: bad rubber stamp
+  parent: RubberStampBase
+  id: RubberStampBad
+  categories: [ DoNotMap ]
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-bad
+    stampedColor: "#a63232"
+    stampState: "paper_stamp-deny"
+  - type: Sprite
+    sprite: _WL/Objects/Misc/stamps.rsi
+    layers:
+    - state: stamp-base-platform
+    - state: stamp-base
+      color: "#a63232"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: stamp-inhand-left
+      - state: handle-inhand-left
+        color: "#a63232"
+      right:
+      - state: stamp-inhand-right
+      - state: handle-inhand-right
+        color: "#a63232"

@@ -1,0 +1,10 @@
+ent-RandomHumanoidSpawnerCentcomOperator = Оператор ЦК
+    .desc = { "" }
+ent-RandomHumanoidSpawnerCentcomAdjutant = Адъютант ЦК
+    .desc = { "" }
+ent-RandomHumanoidSpawnerCentcomChief = Начальник штаба ЦК
+    .desc = { "" }
+ent-RandomHumanoidSpawnerBlueShield = Офицер "Синий Щит"
+    .desc = { "" }
+ent-RandomHumanoidSpawnerSOO = Офицер Специальных Операций
+    .desc = { "" }

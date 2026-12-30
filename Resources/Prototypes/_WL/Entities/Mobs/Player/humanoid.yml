@@ -1,0 +1,256 @@
+- type: entity
+  name: CentcommOperator
+  id: RandomHumanoidSpawnerCentcomOperator
+  components:
+    - type: Sprite
+      sprite: _WL/Markers/jobs.rsi
+      state: centcom-operator
+    - type: RandomHumanoidSpawner
+      settings: CentcomOperator
+
+- type: randomHumanoidSettings
+  id: CentcomOperator
+  parent: EventHumanoidCentcomm
+  components:
+    - type: GhostRole
+      name: ghost-role-information-centcom-operator-name
+      description: ghost-role-information-centcom-operator-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: default
+      job: CentralCommandOperator
+    - type: Loadout
+      prototypes: [ CentcommOperatorGear ]
+      roleLoadout: [ RoleSurvivalStandard ]
+    # WL-Skills-start
+    - type: InitialSkills
+      randomMaxLevel: 3
+      initialSkills:
+        Bureaucracy: 4
+        Eva: 3
+        Piloting: 1
+        MechPiloting: 1
+        IT: 3
+        Atmospherics: 2
+        Construction: 2
+        Electrical: 2
+        Generators: 2
+        Anatomy: 2
+        Chemistry: 2
+        Medicine: 2
+        ComplexDevices: 2
+        Science: 2
+        Forensics: 2
+        Combat: 2
+        Weapons: 2
+        Botany: 2
+        Cooking: 2
+        Mixology: 2
+      # WL-Skills-end
+
+- type: entity
+  name: CentcommOperator
+  id: RandomHumanoidSpawnerCentcomOperator
+  components:
+    - type: Sprite
+      sprite: _WL/Markers/jobs.rsi
+      state: centcom-operator
+    - type: RandomHumanoidSpawner
+      settings: CentcomOperator
+
+- type: randomHumanoidSettings
+  id: CentcomAdjutant
+  parent: EventHumanoidCentcomm
+  components:
+    - type: GhostRole
+      name: ghost-role-information-centcom-adjutant-name
+      description: ghost-role-information-centcom-adjutant-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: default
+      job: CentralCommandAdjutant
+    - type: Loadout
+      prototypes: [ CentcommAdjutantGear ]
+      roleLoadout: [ RoleSurvivalStandard ]
+    # WL-Skills-start
+    - type: InitialSkills
+      randomMaxLevel: 3
+      initialSkills:
+        Bureaucracy: 4
+        Eva: 1
+        Piloting: 1
+        MechPiloting: 1
+        IT: 3
+        Atmospherics: 1
+        Construction: 1
+        Electrical: 1
+        Generators: 1
+        Anatomy: 2
+        Chemistry: 2
+        Medicine: 2
+        ComplexDevices: 1
+        Science: 2
+        Forensics: 2
+        Combat: 2
+        Weapons: 2
+        Botany: 2
+        Cooking: 2
+        Mixology: 2
+      # WL-Skills-end
+
+- type: entity
+  name: CentcommAdjutant
+  id: RandomHumanoidSpawnerCentcomAdjutant
+  components:
+    - type: Sprite
+      sprite: _WL/Markers/jobs.rsi
+      state: centcom-adjutant
+    - type: RandomHumanoidSpawner
+      settings: CentcomAdjutant
+
+- type: randomHumanoidSettings
+  id: CentcomChief
+  parent: EventHumanoidCentcomm
+  components:
+    - type: GhostRole
+      name: ghost-role-information-centcom-chief-name
+      description: ghost-role-information-centcom-chief-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: default
+      job: CentralCommandChief
+    - type: Loadout
+      prototypes: [ CentcommChiefGear ]
+      roleLoadout: [ RoleSurvivalStandard ]
+    - type: InitialSkills
+      randomMaxLevel: 3
+      initialSkills:
+        Bureaucracy: 4
+        Eva: 3
+        Piloting: 3
+        MechPiloting: 3
+        IT: 3
+        Atmospherics: 2
+        Construction: 2
+        Electrical: 2
+        Generators: 2
+        Anatomy: 2
+        Chemistry: 2
+        Medicine: 2
+        ComplexDevices: 2
+        Science: 3
+        Forensics: 2
+        Combat: 2
+        Weapons: 3
+        Botany: 2
+        Cooking: 2
+        Mixology: 2
+      # WL-Skills-end
+
+- type: entity
+  name: CentcommChief
+  id: RandomHumanoidSpawnerCentcomChief
+  components:
+    - type: Sprite
+      sprite: _WL/Markers/jobs.rsi
+      state: naval
+    - type: RandomHumanoidSpawner
+      settings: CentcomChief
+
+- type: randomHumanoidSettings
+  id: BlueShield
+  parent: EventHumanoidCentcomm
+  components:
+    - type: GhostRole
+      name: ghost-role-information-blue-shield-name
+      description: ghost-role-information-blue-shield-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: default
+      job: BlueShield
+    - type: Loadout
+      prototypes: [ BlueShieldGear ]
+      roleLoadout: [ RoleSurvivalStandard ]
+    - type: InitialSkills
+      randomMaxLevel: 3
+      initialSkills:
+        Bureaucracy: 4
+        Eva: 4
+        Piloting: 4
+        MechPiloting: 3
+        IT: 3
+        Atmospherics: 2
+        Construction: 2
+        Electrical: 2
+        Generators: 2
+        Anatomy: 4
+        Chemistry: 4
+        Medicine: 4
+        ComplexDevices: 2
+        Science: 3
+        Forensics: 2
+        Combat: 4
+        Weapons: 4
+        Botany: 2
+        Cooking: 2
+        Mixology: 2
+      # WL-Skills-end
+
+- type: entity
+  name: BlueShield
+  id: RandomHumanoidSpawnerBlueShield
+  components:
+    - type: Sprite
+      sprite: _WL/Markers/jobs.rsi
+      state: blue-shield
+    - type: RandomHumanoidSpawner
+      settings: BlueShield
+
+- type: randomHumanoidSettings
+  id: SpecialOperationsOfficer
+  parent: EventHumanoidCentcomm
+  components:
+    - type: GhostRole
+      name: ghost-role-information-so-officer-name
+      description: ghost-role-information-so-officer-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: default
+      job: SpecialOperationsOfficer
+    - type: Loadout
+      prototypes: [ SOOGear ]
+      roleLoadout: [ RoleSurvivalStandard ]
+    - type: InitialSkills
+      randomMaxLevel: 3
+      initialSkills:
+        Bureaucracy: 4
+        Eva: 4
+        Piloting: 4
+        MechPiloting: 3
+        IT: 3
+        Atmospherics: 2
+        Construction: 2
+        Electrical: 2
+        Generators: 2
+        Anatomy: 4
+        Chemistry: 4
+        Medicine: 4
+        ComplexDevices: 2
+        Science: 3
+        Forensics: 2
+        Combat: 4
+        Weapons: 4
+        Botany: 2
+        Cooking: 2
+        Mixology: 2
+      # WL-Skills-end
+
+- type: entity
+  name: SOO
+  id: RandomHumanoidSpawnerSOO
+  components:
+    - type: Sprite
+      sprite: _WL/Markers/jobs.rsi
+      state: blue-shield
+    - type: RandomHumanoidSpawner
+      settings: SpecialOperationsOfficer

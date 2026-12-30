@@ -1,0 +1,44 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Created by NEBULON",
+    "size": {
+      "x": 32,
+      "y": 32
+    },
+    "states": [
+      {
+        "name": "centcom-offisial"
+      },
+      {
+        "name": "cburn-agent"
+      },
+      {
+        "name": "ERTSecurity"
+      },
+      {
+        "name": "ERTEngineer"
+      },
+      {
+        "name": "ERTLeader"
+      },
+      {
+        "name": "ERTJanitor"
+      },
+      {
+        "name": "ERTMedical"
+      },
+      {
+        "name": "centcom-operator"
+      },
+      {
+        "name": "centcom-adjutant"
+      },
+      {
+        "name": "blue-shield"
+      },
+      {
+        "name": "naval"
+      }
+    ]
+}

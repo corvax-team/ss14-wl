@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Recolored stamp-cap by tau27. Stamp-librarian by whitleyvk (discord).",
+    "copyright": "Recolored stamp-cap by tau27. Stamp-librarian by whitleyvk (discord). Stamp-base n stamp-base platform by NEBULON.",
     "size": {
         "x": 32,
         "y": 32
@@ -12,6 +12,12 @@
         },
         {
             "name": "stamp-librarian"
+        },
+        {
+            "name": "stamp-base"
+        },
+        {
+            "name": "stamp-base-platform"
         }
     ]
 }

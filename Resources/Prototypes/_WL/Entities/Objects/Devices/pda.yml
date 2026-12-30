@@ -21,3 +21,190 @@
     borderColor: "#7C5D00"
   - type: Icon
     state: pda-aidec
+
+- type: entity
+  parent: ERTLeaderPDA
+  id: BlueShieldPDA
+  name: Blue Shield PDA
+  description: Protection of senior officials. They are unlikely to lose.
+  components:
+  # Corvax-Contraband-start
+  - type: Contraband
+    severity: Corvax431
+    allowedDepartments: []
+    allowedJobs: [ERTSecurity]
+  # Corvax-Contraband-end
+  - type: Pda
+    id: CentcomBlueShieldIDCard
+
+- type: entity
+  parent: BaseSecurityPDA
+  id: CentcomOperatorPDA
+  name: CentComm operator PDA
+  description: Light green sign of walking bureaucracy.
+  components:
+  # Corvax-Contraband-start
+  - type: Contraband
+    severity: Corvax431
+    allowedDepartments: []
+    allowedJobs: [CentralCommandOperator]
+  # Corvax-Contraband-end
+  - type: Pda
+    id: CentcomOperatorIDCard
+    penSlot:
+      startingItem: PenCentcom
+      priority: -1
+      whitelist:
+        tags:
+        - Write
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-centcom
+  - type: PdaBorderColor
+    borderColor: "#00842e"
+  - type: Icon
+    state: pda-centcom
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: WantedListCartridge
+        - id: LogProbeCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # WL-Changes: NanoChat
+
+- type: entity
+  parent: BaseSecurityPDA
+  id: CentcomAdjutantPDA
+  name: CentComm adjutant PDA
+  description: Light green sign of walking bureaucracy.
+  components:
+  # Corvax-Contraband-start
+  - type: Contraband
+    severity: Corvax431
+    allowedDepartments: []
+    allowedJobs: [CentralCommandOperator]
+  # Corvax-Contraband-end
+  - type: Pda
+    id: CentcomAdjutantIDCard
+    penSlot:
+      startingItem: PenCentcom
+      priority: -1
+      whitelist:
+        tags:
+        - Write
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-centcom
+  - type: PdaBorderColor
+    borderColor: "#00842e"
+  - type: Icon
+    state: pda-centcom
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: WantedListCartridge
+        - id: LogProbeCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # WL-Changes: NanoChat
+
+- type: entity
+  parent: BaseSecurityPDA
+  id: CentcomChiefPDA
+  name: CentComm chief PDA
+  description: Light green sign of walking bureaucracy.
+  components:
+  # Corvax-Contraband-start
+  - type: Contraband
+    severity: Corvax431
+    allowedDepartments: []
+    allowedJobs: [CentralCommandOperator]
+  # Corvax-Contraband-end
+  - type: Pda
+    id: CentcomChiefIDCard
+    penSlot:
+      startingItem: PenCentcom
+      priority: -1
+      whitelist:
+        tags:
+        - Write
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-centcom
+  - type: PdaBorderColor
+    borderColor: "#00842e"
+  - type: Icon
+    state: pda-centcom
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: WantedListCartridge
+        - id: LogProbeCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # WL-Changes: NanoChat
+
+- type: entity
+  parent: BaseSecurityPDA
+  id: SOOficerPDA
+  name: SO officer's PDA
+  description: In the color of acid.
+  components:
+  # Corvax-Contraband-start
+  - type: Contraband
+    severity: Corvax431
+    allowedDepartments: []
+    allowedJobs: [CentralCommandOperator]
+  # Corvax-Contraband-end
+  - type: Pda
+    id: CentcomSOOIDCard
+    penSlot:
+      startingItem: PenCentcom
+      priority: -1
+      whitelist:
+        tags:
+        - Write
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-centcom
+  - type: PdaBorderColor
+    borderColor: "#00842e"
+  - type: Icon
+    state: pda-centcom
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: CrewManifestCartridge
+        - id: NotekeeperCartridge
+        - id: NanoTaskCartridge
+        - id: NewsReaderCartridge
+        - id: MedTekCartridge
+        - id: WantedListCartridge
+        - id: LogProbeCartridge
+        - id: AstroNavCartridge
+        - id: NanoChatCartridge # WL-Changes: NanoChat

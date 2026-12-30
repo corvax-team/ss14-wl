@@ -5,7 +5,7 @@
   playTimeTracker: JobBlueShield
   setPreference: false
   startingGear: BlueShieldGearEVA
-  icon: "JobIconERTSecurity"
+  icon: "JobIconCentcomBS"
   supervisors: job-supervisors-centcom
   accessGroups:
   - AllAccess
@@ -25,29 +25,28 @@
     eyes: ClothingEyesGlassesBlueShield
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterVestBlueShield
-    id: ERTSecurityPDA
+    id: BlueShieldPDA
     ears: ClothingHeadsetCentCom
     back: ClothingBackpackBlueShield
     suitstorage: WeaponRifleBonza
     pocket1: HandheldCrewMonitor
-    pocket2: Hypospray
+    pocket2: TelescopicShield
   storage:
     back:
-    - BoxSurvivalMilitaryDouble
     - PowerCellHyper
-    - TelescopicShield
     - EmergencyMedipen
     - EmergencyMedipen
     - MagazinePistol
-    - MagazineRifle
-    - MagazineRifle
-    - MagazineRifle
-    - ChemistryBottleOmnizine
-    - ChemistryBottleOmnizine
-    - ChemistryBottleEpinephrine
-    - ChemistryBottleEpinephrine
     - Flash
+    - MagazineRifle
+    - MagazineRifle
+    - MagazineRifle
+    - ChemistryBottleOmnizine
+    - ChemistryBottleOmnizine
+    - ChemistryBottleEpinephrine
+    - ChemistryBottleEpinephrine
     - JawsOfLife
+    - Hypospray
 
 - type: startingGear
   id: BlueShieldGearEVA
@@ -59,26 +58,25 @@
     eyes: ClothingEyesGlassesBlueShield
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterHardsuitBlueShield
-    id: ERTSecurityPDA
+    id: BlueShieldPDA
     ears: ClothingHeadsetCentCom
     back: ClothingBackpackBlueShield
     suitstorage: WeaponRifleBonza
     pocket1: HandheldCrewMonitor
-    pocket2: Hypospray
+    pocket2: TelescopicShield
   storage:
     back:
-    - BoxSurvivalMilitaryDouble
     - PowerCellHyper
-    - TelescopicShield
     - EmergencyMedipen
     - EmergencyMedipen
     - MagazinePistol
-    - MagazineRifle
-    - MagazineRifle
-    - MagazineRifle
-    - ChemistryBottleOmnizine
-    - ChemistryBottleOmnizine
-    - ChemistryBottleEpinephrine
-    - ChemistryBottleEpinephrine
     - Flash
+    - MagazineRifle
+    - MagazineRifle
+    - MagazineRifle
+    - ChemistryBottleOmnizine
+    - ChemistryBottleOmnizine
+    - ChemistryBottleEpinephrine
+    - ChemistryBottleEpinephrine
     - JawsOfLife
+    - Hypospray

@@ -11,3 +11,103 @@
         state: Adjutant
   - type: PresetIdCard
     job: Adjutant
+
+- type: entity
+  parent: IDCardStandard
+  id: CentcomOperatorIDCard
+  name: centcom operator's ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+    # WL-Resprite-Start
+    # - state: stripe_top
+    #   color: "#1b67a5"
+    # - state: stripe_bottom
+    #   color: "#0e4069"
+    # WL-Resprite-End
+    - sprite: _WL/Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: Nanotrasen
+  - type: PresetIdCard
+    job: CentralCommandOperator
+
+- type: entity
+  parent: IDCardStandard
+  id: CentcomAdjutantIDCard
+  name: centcom adjutant's ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+    # WL-Resprite-Start
+    # - state: stripe_top
+    #   color: "#1b67a5"
+    # - state: stripe_bottom
+    #   color: "#0e4069"
+    # WL-Resprite-End
+    - sprite: _WL/Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: CentralAdjutant
+  - type: PresetIdCard
+    job: CentralCommandAdjutant
+
+- type: entity
+  parent: IDCardStandard
+  id: CentcomChiefIDCard
+  name: centcom chief's ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+    # WL-Resprite-Start
+    # - state: stripe_top
+    #   color: "#1b67a5"
+    # - state: stripe_bottom
+    #   color: "#0e4069"
+    # WL-Resprite-End
+    - sprite: _WL/Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: HighCommand
+  - type: PresetIdCard
+    job: CentralCommandChief
+
+- type: entity
+  parent: IDCardStandard
+  id: CentcomBlueShieldIDCard
+  name: blue shield officer's ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+    # WL-Resprite-Start
+    # - state: stripe_top
+    #   color: "#1b67a5"
+    # - state: stripe_bottom
+    #   color: "#0e4069"
+    # WL-Resprite-End
+    - sprite: _WL/Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: ERTBodyguard
+  - type: PresetIdCard
+    job: BlueShield
+
+- type: entity
+  parent: IDCardStandard
+  id: CentcomSOOIDCard
+  name: SO officer's ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: centcom
+    # WL-Resprite-Start
+    # - state: stripe_top
+    #   color: "#1b67a5"
+    # - state: stripe_bottom
+    #   color: "#0e4069"
+    # WL-Resprite-End
+    - sprite: _WL/Interface/Misc/job_icons.rsi
+      offset: -0.09375, 0.0625
+      state: SOO
+  - type: PresetIdCard
+    job: CentralCommandSOO

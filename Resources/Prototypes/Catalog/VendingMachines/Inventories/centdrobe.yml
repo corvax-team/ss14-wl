@@ -13,6 +13,8 @@
       ClothingUniformJumpskirtCentcomFormalDress: 3
       ClothingUniformJumpsuitAdjutantCC: 3 # WL-Changes: CC update
       ClothingUniformJumpskirtAdjutantCC: 3 # WL-Changes: CC update
+      ClothingUniformJumpsuitCentcomAgentAlt: 3
+      ClothingUniformJumpskirtCentcomAgent: 3
       ClothingUniformJumpsuitCentcomAgent: 3
   - name: vending-machine-category-outerwear
     icon: { entity: ClothingOuterCoatCentcom } # WL-Changes: CC update
@@ -25,6 +27,7 @@
       ClothingOuterCoatAdjutantCC: 3
       ClothingOuterCentComCoat: 3
       ClothingOuterWinterCentcom: 3
+      ClothingOuterCoatCentcomAgent: 3
 # WL-Changes-end
   - name: vending-machine-category-footwear
     icon: { entity: ClothingShoesBootsJack }

@@ -49,3 +49,22 @@
     sound: /Audio/Weapons/egloves.ogg
   - type: StaminaDamageOnCollide
     damage: 17
+
+- type: entity
+  parent: ClothingHandsButcherable
+  id: ClothingHandsGlovesSOOfficer
+  name: SO officer's gloves
+  description: For a natural‑born leader and commander. I hope everyone loves you.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Hands/Gloves/soo.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Hands/Gloves/soo.rsi
+  - type: Fiber
+    fiberMaterial: fibers-insulative
+    fiberColor: fibers-black
+  - type: FingerprintMask
+  - type: Insulated
+  - type: Construction
+    graph: ClothingHandsGlovesRobohandsIsolated
+    node: gloves

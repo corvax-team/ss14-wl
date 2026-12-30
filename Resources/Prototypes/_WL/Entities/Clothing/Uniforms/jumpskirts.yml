@@ -132,3 +132,14 @@
     sprite: _WL/Clothing/Uniforms/Jumpskirt/adjutant_parade.rsi
   - type: Clothing
     sprite: _WL/Clothing/Uniforms/Jumpskirt/adjutant_parade.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpskirtCentcomAgent
+  name: centcom agent jumpskirt
+  description: In the shadow of the light‑green figures.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Uniforms/Jumpskirt/centcom_agent.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Uniforms/Jumpskirt/centcom_agent.rsi

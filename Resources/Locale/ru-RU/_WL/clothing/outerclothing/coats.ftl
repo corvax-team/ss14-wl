@@ -36,3 +36,9 @@ ent-ClothingOuterCoatCentcomAdjutant = куртка адъютанта ЦК
 
 ent-ClothingOuterCoatCentcom = тренч офицера ЦК
     .desc = Богатство же не только в деньгах, верно?
+
+ent-ClothingOuterCoatCentcomAgent = пиджак агента ЦК
+    .desc = В тени салатовых персон.
+
+ent-ClothingOuterCoatSOO = бронированная куртка офицера спецопераций
+    .desc = Бронированная куртка офицера специальных операций даёт вам представление, что перед вами руководство какой-то вооружённой структуры.

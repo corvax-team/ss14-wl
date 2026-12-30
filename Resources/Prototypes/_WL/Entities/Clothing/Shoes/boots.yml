@@ -139,3 +139,26 @@
     sprite: _WL/Clothing/Shoes/Boots/laceups_white.rsi
   - type: Clothing
     sprite: _WL/Clothing/Shoes/Boots/laceups_white.rsi
+
+- type: entity
+  parent: ClothingShoesBootsJack
+  id: ClothingShoesBootsJackSOO
+  name: SO officer's shod boots
+  description: The enemies hear the sound of the sole of the shoe and are probably thinking about how to kill themselves.
+  components:
+    - type: Sprite
+      sprite: _WL/Clothing/Shoes/Boots/soo.rsi
+    - type: Clothing
+      sprite: _WL/Clothing/Shoes/Boots/soo.rsi
+
+- type: entity
+  parent: ClothingShoesBootsJackSOO
+  name: SO officer's shod boots
+  description: The enemies hear the sound of the sole of the shoe and are probably thinking about how to kill themselves.
+  id: ClothingShoesBootsJackSOOFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      item:
+      - CombatKnife

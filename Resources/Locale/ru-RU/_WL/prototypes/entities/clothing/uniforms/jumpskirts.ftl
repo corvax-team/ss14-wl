@@ -38,3 +38,6 @@ ent-ClothingUniformJumpskirtTurtleneckAdjutant = водолазка с юбко�
 
 ent-ClothingUniformJumpskirtParadeAdjutant = формальный костюм с юбкой адъютанта
     .desc = Синий костюм с юбкой и золотыми вставками, когда необходимо покрасоваться не только бумажной работой.
+
+ent-ClothingUniformJumpskirtCentcomAgent = костюм с юбкой агента ЦК
+    .desc = В тени салатовых персон.

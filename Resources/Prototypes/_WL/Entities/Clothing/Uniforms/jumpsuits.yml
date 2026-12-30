@@ -306,3 +306,25 @@
     sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi
   - type: Clothing
     sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_ceremonial.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpsuitCentcomAgentAlt
+  name: centcom agent jumpsuit
+  description: In the shadow of the light‑green figures.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_agent.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/centcom_agent.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpsuitSOO
+  name: SO officer's jumpsuit
+  description: It looks great. The blood won’t be visible on the black fabric.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/soo.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Uniforms/Jumpsuit/soo.rsi

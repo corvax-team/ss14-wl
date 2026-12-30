@@ -22,3 +22,9 @@ ent-ClothingShoesBootsLaceupBrown = коричневые шнурованные 
 
 ent-ClothingShoesBootsLaceupWhite = белые шнурованные туфли
     .desc = Последний писк моды, и поставляются сразу отполированными!
+
+ent-ClothingShoesBootsJackSOO = ботинки офицера специальных операций
+    .desc = Враги слышат стук подошвы и наверняка думают, как прибить себя.
+
+ent-ClothingShoesBootsJackSOOFilled = ботинки офицера специальных операций
+    .desc = Враги слышат стук подошвы и наверняка думают, как прибить себя.

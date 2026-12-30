@@ -68,3 +68,9 @@ ent-ClothingUniformJumpsuitParadeAdjutant = формальный костюм а
 
 ent-ClothingUniformJumpsuitCentcomCeremonial = торжественный костюм ЦК
     .desc = Для самых важных лиц. На 99.9% зелёное!
+
+ent-ClothingUniformJumpsuitCentcomAgentAlt = костюм агента ЦК
+    .desc = В тени салатовых персон.
+
+ent-ClothingUniformJumpsuitSOO = костюм офицера специальных операций
+    .desc = Выглядит прекрасно. На чёрной ткани не будет видно крови.
