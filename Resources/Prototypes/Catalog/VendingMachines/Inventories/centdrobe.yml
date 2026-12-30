@@ -15,7 +15,6 @@
       ClothingUniformJumpskirtAdjutantCC: 3 # WL-Changes: CC update
       ClothingUniformJumpsuitCentcomAgentAlt: 3
       ClothingUniformJumpskirtCentcomAgent: 3
-      ClothingUniformJumpsuitCentcomAgent: 3
   - name: vending-machine-category-outerwear
     icon: { entity: ClothingOuterCoatCentcom } # WL-Changes: CC update
     startingInventory:

@@ -48,16 +48,6 @@
         Mixology: 2
       # WL-Skills-end
 
-- type: entity
-  name: CentcommOperator
-  id: RandomHumanoidSpawnerCentcomOperator
-  components:
-    - type: Sprite
-      sprite: _WL/Markers/jobs.rsi
-      state: centcom-operator
-    - type: RandomHumanoidSpawner
-      settings: CentcomOperator
-
 - type: randomHumanoidSettings
   id: CentcomAdjutant
   parent: EventHumanoidCentcomm
@@ -207,7 +197,7 @@
       settings: BlueShield
 
 - type: randomHumanoidSettings
-  id: SpecialOperationsOfficer
+  id: SpecialOperationsOfficerSettings
   parent: EventHumanoidCentcomm
   components:
     - type: GhostRole
@@ -218,7 +208,7 @@
         settings: default
       job: SpecialOperationsOfficer
     - type: Loadout
-      prototypes: [ SOOGear ]
+      prototypes: [ CentcommSOOGear ]
       roleLoadout: [ RoleSurvivalStandard ]
     - type: InitialSkills
       randomMaxLevel: 3
@@ -253,4 +243,4 @@
       sprite: _WL/Markers/jobs.rsi
       state: soo
     - type: RandomHumanoidSpawner
-      settings: SpecialOperationsOfficer
+      settings: SpecialOperationsOfficerSettings
