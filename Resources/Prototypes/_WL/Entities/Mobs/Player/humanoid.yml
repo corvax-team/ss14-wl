@@ -206,7 +206,7 @@
       rules: ghost-role-information-nonantagonist-rules
       raffle:
         settings: default
-      job: SpecialOperationsOfficer
+      job: CentralCommandSOO
     - type: Loadout
       prototypes: [ CentcommSOOGear ]
       roleLoadout: [ RoleSurvivalStandard ]
