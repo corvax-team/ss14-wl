@@ -24,7 +24,7 @@
     eyes: ClothingEyesGlassesCentcom
     gloves: ClothingHandsGlovesCentcomNaval
     outerClothing: ClothingOuterArmorCentcomCarapace
-    id: CentcomChiefIDCard
+    id: CentcomChiefPDA
     neck: ClothingNeckCloakCentcomAdmiral
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltHolster

@@ -5,4 +5,13 @@
   description: Created for those who always need to keep their hand on the holster.
   components:
   - type: Sprite
-    sprite: _WL/Clothing/Neck/Mantles/centcomm.rsi
+    sprite: _WL/Clothing/Neck/mantles/centcomm.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckMantleSOO
+  name: SO officer mantle
+  description: A comfortable shoulder cape that gives you freedom of movement and a touch of style.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Neck/mantles/soo.rsi

@@ -251,6 +251,6 @@
   components:
     - type: Sprite
       sprite: _WL/Markers/jobs.rsi
-      state: blue-shield
+      state: soo
     - type: RandomHumanoidSpawner
       settings: SpecialOperationsOfficer

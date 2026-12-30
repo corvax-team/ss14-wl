@@ -25,6 +25,7 @@
     gloves: ClothingHandsGlovesSOOfficer
     outerClothing: ClothingOuterCoatSOO
     id: SOOficerPDA
+    neck: ClothingNeckMantleSOO
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltSecurityFilled
     back: ClothingBackpackSatchelLeather

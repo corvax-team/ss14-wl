@@ -8,3 +8,5 @@ ent-CentcomChiefIDCard = ID-карта начальника штаба ЦК
     .desc = { ent-IDCardStandard.desc }
 ent-CentcomBlueShieldIDCard = ID-карта офицера "Синий Щит"
     .desc = { ent-IDCardStandard.desc }
+ent-CentcomSOOIDCard = ID-карта офицера специальных операций
+    .desc = { ent-IDCardStandard.desc }
