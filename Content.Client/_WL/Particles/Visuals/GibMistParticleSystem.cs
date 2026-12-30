@@ -13,11 +13,12 @@ public sealed partial class GibMistParticleSystem : EntitySystem
 
     private static readonly ProtoId<ParticleEffectPrototype> MistEffect = "GibMist";
 
-    [SubscribeLocalEvent]
+    [SubscribeNetworkEvent]
     private void OnGibMist(GibMistParticleEvent ev)
     {
         var emitter = _particles.SpawnEffect(MistEffect, ev.Coords);
-        if (emitter == null)
+
+        if (emitter is null)
             return;
 
         emitter.ColorOverride = ev.BloodColor;
