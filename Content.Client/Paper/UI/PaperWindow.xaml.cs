@@ -51,6 +51,7 @@ namespace Content.Client.Paper.UI
         private bool _isEditing;
         private bool _drawingMode;
         private float _drawingToolsWidth;
+        private float _editButtonsHeight;
         // WL-Changes-End
         public event Action<string>? OnSaved;
         // WL-Changes: Alt Typing Indicators Start
@@ -294,7 +295,8 @@ namespace Content.Client.Paper.UI
         ///     but in order to get lines on paper to match up with the rich text labels,
         ///     we need to do a small calculation to sync them up.
         /// </summary>
-        protected override void Draw(DrawingHandleScreen handle)
+        // WL-Changes
+        /*protected override void Draw(DrawingHandleScreen handle)
         {
             // Now do the deferred setup of the written area. At the point
             // that InitVisuals runs, the label hasn't had it's style initialized
@@ -323,7 +325,7 @@ namespace Content.Client.Paper.UI
             }
 
             base.Draw(handle);
-        }
+        }*/
 
         /// <summary>
         ///     Initialize the paper contents, i.e. the text typed by the
@@ -344,6 +346,7 @@ namespace Content.Client.Paper.UI
 
             InputContainer.Visible = isEditing && !_drawingMode;
             EditButtons.Visible = isEditing;
+            UpdateWindowHeight();
             DrawButton.Visible = isEditing && !_drawingMode;
             WriteButton.Visible = isEditing && _drawingMode;
             DrawingTools.Visible = isEditing && _drawingMode;
@@ -495,6 +498,41 @@ namespace Content.Client.Paper.UI
             var isFull = strokes >= maxStrokes || points >= maxPoints;
 
             DrawingCounter.ModulateSelfOverride = isFull ? Color.Red : Color.White;
+        }
+
+        private void UpdateWindowHeight()
+        {
+            if (float.IsNaN(SetHeight))
+                return;
+
+            EditButtons.Measure(new Vector2(10000f));
+            var buttonsHeight = EditButtons.DesiredSize.Y;
+
+            SetHeight += buttonsHeight - _editButtonsHeight;
+            _editButtonsHeight = buttonsHeight;
+        }
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            AlignTextToPaperLines();
+            return base.MeasureOverride(availableSize);
+        }
+
+        private void AlignTextToPaperLines()
+        {
+            if (!WrittenTextLabel.TryGetStyleProperty<Font>("font", out var font))
+                return;
+
+            float fontLineHeight = font.GetLineHeight(1.0f);
+            var lineHeight = fontLineHeight * _paperContentLineScale;
+
+            _paperContentTex.ExpandMarginTop = font.GetDescent(UIScale);
+            var scaleY = lineHeight / _paperContentTex.Texture?.Height ?? fontLineHeight;
+            _paperContentTex.TextureScale = new Vector2(1, scaleY);
+
+            var headerHeight = HeaderImage.MinSize.Y + HeaderImage.Margin.Top + HeaderImage.Margin.Bottom;
+            var headerInLines = headerHeight / lineHeight;
+            var padding = lineHeight * ((float) Math.Ceiling(headerInLines) - headerInLines);
+            TextAlignmentPadding.Margin = new Thickness(0.0f, padding, 0.0f, 0.0f);
         }
         // WL-Changes-End
 
