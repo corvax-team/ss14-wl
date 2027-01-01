@@ -326,10 +326,12 @@
   description: CentComm's miserable little pile of secrets!
   components:
   - type: Sprite
+    sprite: _WL/Objects/Misc/folders.rsi # WL-Changes: CC update
     layers:
     - state: folder-centcom
     - state: folder-base
   - type: Item
+    sprite: _WL/Objects/Misc/folders.rsi # WL-Changes: CC update
     inhandVisuals:
       left:
       - state: inhand-left
@@ -457,7 +459,7 @@
   description: A luxurious clipboard upholstered with green velvet. Often seen carried by CentComm officials, seldom seen actually used.
   components:
   - type: Sprite
-    sprite: Objects/Misc/cc-clipboard.rsi
+    sprite: _WL/Objects/Misc/cc-clipboard.rsi # WL-Changes: CC update
     layers:
     - state: clipboard
     - state: clipboard_paper
@@ -468,9 +470,9 @@
       visible: false
     - state: clipboard_over
   - type: Item
-    sprite: Objects/Misc/cc-clipboard.rsi
+    sprite: _WL/Objects/Misc/cc-clipboard.rsi # WL-Changes: CC update
   - type: Clothing
-    sprite: Objects/Misc/cc-clipboard.rsi
+    sprite: _WL/Objects/Misc/cc-clipboard.rsi # WL-Changes: CC update
   - type: PhysicalComposition
     materialComposition: # same composition as regular clipboard + bit of cloth because it's "upholstered with green velvet"
       Wood: 50

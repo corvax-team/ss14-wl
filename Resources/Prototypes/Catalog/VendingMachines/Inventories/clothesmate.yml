@@ -85,6 +85,7 @@
       ClothingShoesColorOrange: 2
       ClothingShoesColorRed: 2
       ClothingShoesColorPurple: 2
+      ClothingShoesColorDarkGreen: 2 # WL-changes
   - name: vending-machine-category-headwear
     icon: { entity: ClothingHeadHatGreysoft }
     startingInventory:

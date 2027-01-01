@@ -208,3 +208,36 @@
     - PetWearable
     - ClothMade
     - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCentcomHat
+  name: centcom hat
+  description: A secret bureaucrat.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Head/Hats/cchat.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Head/Hats/cchat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadCapSOO
+  name: SO officer's cap
+  description: In this cap, you look much more dignified. Unless someone recently squeezed it.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Head/Hats/soocap.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Head/Hats/soocap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadBeretSOO
+  name: SO officer's beret
+  description: In this beret, you look much more dignified. Unless someone recently squeezed it.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Head/Hats/sooberet.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Head/Hats/sooberet.rsi

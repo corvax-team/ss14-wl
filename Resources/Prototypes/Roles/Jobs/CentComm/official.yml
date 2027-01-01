@@ -19,17 +19,31 @@
   id: CentcommGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitCentcomOfficial
-    shoes: ClothingShoesBootsCombatFilled
-    head: ClothingHeadHatCentcom
-    eyes: ClothingEyesGlassesCommand
-    gloves: ClothingHandsGlovesColorBlack
+# WL-Changes-start: CC update
+    shoes: ClothingShoesBootsLaceup
+    head: ClothingHeadHatCentcomcap
+    eyes: ClothingEyesGlassesCentcom
+    gloves: ClothingHandsGlovesCentcomNaval
+# WL-Changes-end
     outerClothing: ClothingOuterArmorCentcommCarapace
     id: CentcomPDA
+    neck: ClothingNeckCloakCentcom # WL-Changes: CC update
     ears: ClothingHeadsetAltCentCom
-    belt: WeaponPistolN1984
-    pocket1: BoxFolderCentComClipboardThreePapers
-    pocket2: PenCentcom
-
+    belt: ClothingBeltHolster # WL-Changes: CC update
+    back: ClothingBackpackSatchelLeather
+  storage:
+    belt:
+    - WeaponPistolN1984
+    - MagazineMagnum
+    - MagazineMagnum
+    back:
+    - BoxFolderCentComClipboardThreePapers
+    - PenCentcom
+    - ExtendedEmergencyOxygenTankFilled
+    - ClothingMaskGasCentcom
+    - DrinkWaterBottleFull
+    - BoxFolderCentCom
+    - RubberStampCentcom
 
 - type: chameleonOutfit
   id: CentralCommandOfficialOutfit

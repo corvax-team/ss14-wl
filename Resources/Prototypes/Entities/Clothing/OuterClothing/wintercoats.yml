@@ -161,17 +161,18 @@
   name: CentComm winter coat
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/WinterCoats/coat.rsi
+    sprite: _WL/Clothing/OuterClothing/WinterCoats/coat.rsi # WL-Changes: CC update
     layers:
     - state: CENTCOM-icon
   - type: Item
+    sprite: Clothing/OuterClothing/WinterCoats/coat.rsi # WL-Changes: CC update
     inhandVisuals:
       left:
       - state: CENTCOM-inhand-left
       right:
       - state: CENTCOM-inhand-right
   - type: Clothing
-    sprite: Clothing/OuterClothing/WinterCoats/coat.rsi
+    sprite: _WL/Clothing/OuterClothing/WinterCoats/coat.rsi # WL-Changes: CC update
     clothingVisuals:
       outerClothing:
       - state: CENTCOM-equipped-OUTERCLOTHING

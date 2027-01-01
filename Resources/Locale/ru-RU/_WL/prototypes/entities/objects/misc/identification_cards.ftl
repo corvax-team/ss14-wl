@@ -1,2 +1,12 @@
 ent-AdjutantIDCard = ID-карта адъютанта
     .desc = { ent-IDCardStandard.desc }
+ent-CentcomOperatorIDCard = ID-карта оператора ЦК
+    .desc = { ent-IDCardStandard.desc }
+ent-CentcomAdjutantIDCard = ID-карта адъютанта ЦК
+    .desc = { ent-IDCardStandard.desc }
+ent-CentcomChiefIDCard = ID-карта начальника штаба ЦК
+    .desc = { ent-IDCardStandard.desc }
+ent-CentcomBlueShieldIDCard = ID-карта офицера "Синий Щит"
+    .desc = { ent-IDCardStandard.desc }
+ent-CentcomSOOIDCard = ID-карта офицера специальных операций
+    .desc = { ent-IDCardStandard.desc }

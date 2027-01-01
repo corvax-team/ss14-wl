@@ -155,8 +155,8 @@
   suffix: ERTRole, EVA
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: ertleadereva
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: ERTLeader # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: ERTLeaderEVA
 
@@ -300,8 +300,8 @@
   suffix: ERTRole, EVA
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: ertjanitoreva
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: ERTJanitor # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: ERTJanitorEVA
 
@@ -375,8 +375,8 @@
   suffix: ERTRole, EVA
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: ertengineereva
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: ERTEngineer # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: ERTEngineerEVA
 
@@ -471,8 +471,8 @@
   suffix: ERTRole, EVA
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: ertsecurityeva
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: ERTSecurity # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: ERTSecurityEVA
 
@@ -637,8 +637,8 @@
   suffix: ERTRole, EVA
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: ertmedicaleva
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: ERTMedical # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: ERTMedicalEVA
 
@@ -678,8 +678,8 @@
   suffix: ERTRole
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: cburn
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: cburn-agent # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: CBURNAgent
 
@@ -710,8 +710,8 @@
   id: RandomHumanoidSpawnerCentcomOfficial
   components:
     - type: Sprite
-      sprite: Markers/jobs.rsi
-      state: centcom
+      sprite: _WL/Markers/jobs.rsi # WL-Changes: CC update
+      state: centcom-offisial # WL-Changes: CC update
     - type: RandomHumanoidSpawner
       settings: CentcomOfficial
 

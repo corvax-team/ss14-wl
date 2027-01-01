@@ -5,9 +5,9 @@
   description: A carapace worn by Naval Command members.
   components:
     - type: Sprite
-      sprite: Corvax/Clothing/OuterClothing/Armor/centcom_naval_carapace.rsi
+      sprite: _WL/Clothing/OuterClothing/Armor/centcom_naval_carapace.rsi # WL-Changes: CC update
     - type: Clothing
-      sprite: Corvax/Clothing/OuterClothing/Armor/centcom_naval_carapace.rsi
+      sprite: _WL/Clothing/OuterClothing/Armor/centcom_naval_carapace.rsi # WL-Changes: CC update
     - type: Armor
       modifiers:
         coefficients:

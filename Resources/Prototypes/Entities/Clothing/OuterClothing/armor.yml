@@ -160,9 +160,9 @@
   description: An armored chestpiece that provides protection whilst still offering maximum mobility and flexibility. Issued only to centcomm officials and agents.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/centcomm_carapace.rsi
+    sprite: _WL/Clothing/OuterClothing/Armor/centcomm_carapace.rsi # WL-Changes: CC-update
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/centcomm_carapace.rsi
+    sprite: _WL/Clothing/OuterClothing/Armor/centcomm_carapace.rsi # WL-Changes: CC-update
 
 #Web vest
 - type: entity

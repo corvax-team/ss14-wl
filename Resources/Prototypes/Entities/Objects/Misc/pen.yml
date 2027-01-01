@@ -128,8 +128,10 @@
     allowedJobs: [Magistrate, IAA]
   # Corvax-Contraband-end
   - type: Sprite
+    sprite: _WL/Objects/Misc/pens.rsi # WL-Changes: CC update
     state: pen_centcom
   - type: Item
+    sprite: _WL/Objects/Misc/pens.rsi # WL-Changes: CC update
     heldPrefix: pen_centcom
 
 - type: entity

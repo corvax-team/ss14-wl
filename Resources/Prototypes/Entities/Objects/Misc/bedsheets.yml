@@ -90,7 +90,8 @@
   description: Woven with advanced nanothread for warmth as well as being very decorated, essential for all officials.
   components:
   - type: Sprite
-    state: sheetcentcom
+    sprite: _WL/Objects/Misc/bedsheets/centcom.rsi # WL-Changes: CC update
+    state: icon
   - type: Clothing
     sprite: Clothing/Neck/Bedsheets/centcom.rsi
   - type: StealTarget

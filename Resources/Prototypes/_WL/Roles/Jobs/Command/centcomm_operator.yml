@@ -1,0 +1,44 @@
+- type: job
+  id: CentralCommandOperator
+  name: job-name-centcommop
+  description: job-description-centcommop
+  playTimeTracker: JobCentralCommandOperator
+  setPreference: false
+  startingGear: CentcommOperatorGear
+  icon: "JobIconNanotrasen"
+  supervisors: job-supervisors-centcom # Corvax-JobSupervisors
+  accessGroups:
+  - AllAccess
+  access:
+  - CentralCommand
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant, DeathRattleImplantCentcomm ]
+
+- type: startingGear
+  id: CentcommOperatorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCentcomOfficer
+    shoes: ClothingShoesBootsLaceup
+    head: ClothingHeadHatBeretCentcomNaval
+    eyes: ClothingEyesGlassesCentcom
+    gloves: ClothingHandsGlovesCentcomNaval
+    outerClothing: ClothingOuterArmorCentcommCarapace
+    id: CentcomOperatorPDA
+    neck: ClothingNeckMantleCentcom
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltHolster
+    back: ClothingBackpackSatchelLeather
+  storage:
+    belt:
+    - WeaponPistolN1984
+    - MagazineMagnum
+    - MagazineMagnum
+    back:
+    - BoxFolderCentComClipboardThreePapers
+    - PenCentcom
+    - DrinkWaterBottleFull
+    - BoxFolderCentCom
+    - RubberStampCentcom
+    - RubberStampApproved
+    - RubberStampDenied

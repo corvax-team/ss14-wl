@@ -1987,7 +1987,7 @@
   - type: VendingMachine
     pack: CentDrobeInventory
   - type: Sprite
-    sprite: Structures/Machines/VendingMachines/centdrobe.rsi # WL-resprites TODO:RESPRITE
+    sprite: _WL/Structures/Machines/VendingMachines/centdrobe.rsi # WL-resprites TODO:RESPRITE
     layers:
     - state: "off"
       map: ["enum.VendingMachineVisualLayers.Base"]

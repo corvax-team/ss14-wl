@@ -39,3 +39,22 @@
         Slash: 0.70
         Piercing: 0.70
         Heat: 0.80
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterCentComCoat
+  name: centcom long coat
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/OuterClothing/WinterCoats/centcom-wintercoat.rsi
+  - type: Item
+    sprite: _WL/Clothing/OuterClothing/WinterCoats/centcom-wintercoat.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/OuterClothing/WinterCoats/centcom-wintercoat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.70
+        Heat: 0.80

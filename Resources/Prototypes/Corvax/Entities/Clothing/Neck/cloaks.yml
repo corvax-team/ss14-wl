@@ -14,4 +14,4 @@
   description: A vibrant green cape with gold stitching, worn by Nanotrasen Navy Admirals.
   components:
     - type: Sprite
-      sprite: Corvax/Clothing/Neck/Cloaks/admiral.rsi
+      sprite: _WL/Clothing/Neck/Cloaks/centcomcloakadmiral.rsi # WL-Changes: CC update

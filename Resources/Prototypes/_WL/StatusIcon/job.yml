@@ -5,3 +5,35 @@
     sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
     state: Adjutant
   jobName: job-name-adjutant
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentcomAdjutant
+  icon:
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
+    state: CentralAdjutant
+  jobName: job-name-centcommadj
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentcomChief
+  icon:
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
+    state: HighCommand
+  jobName: job-name-centcommch
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentcomSOO
+  icon:
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
+    state: SOO
+  jobName: job-name-centcommsoo
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconCentcomBS
+  icon:
+    sprite: /Textures/_WL/Interface/Misc/job_icons.rsi
+    state: ERTBodyguard
+  jobName: job-name-blueshield

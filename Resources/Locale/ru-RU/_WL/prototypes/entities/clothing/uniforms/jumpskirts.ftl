@@ -12,7 +12,7 @@ ent-ClothingUniformJumpskirtGothic4 = { ent-ClothingUniformJumpskirtGothic0 }
 ent-ClothingUniformJumpskirtAdjutant = юбка-комбинезон адъютанта
     .desc = Тёмно-синяя юбка-комбинезон, пошитая качественно, но без излишеств.
 
-ent-ClothingUniformJumpskirtAdjutantCC = юбка-комбинезон адъютанта центкома
+ent-ClothingUniformJumpskirtAdjutantCC = юбка-комбинезон адъютанта ЦК
     .desc = Тёмно-зелёная юбка-комбинезон, пошитая качественно с золотистым обрамлением.
 
 ent-ClothingUniformJumpskirtWeddingSuitWhite = белый костюм с юбкой
@@ -38,3 +38,6 @@ ent-ClothingUniformJumpskirtTurtleneckAdjutant = водолазка с юбко�
 
 ent-ClothingUniformJumpskirtParadeAdjutant = формальный костюм с юбкой адъютанта
     .desc = Синий костюм с юбкой и золотыми вставками, когда необходимо покрасоваться не только бумажной работой.
+
+ent-ClothingUniformJumpskirtCentcomAgent = костюм с юбкой агента ЦК
+    .desc = В тени салатовых персон.

@@ -422,3 +422,24 @@
   - type: Tag
     tags:
     - HamsterWearable
+
+- type: entity
+  parent: [BaseCorvaxContraband433DepartmentsCommandSecurity, ClothingEyesSunglassesBase, ShowSecurityIcons, BaseCentcommContraband] # Corvax-Contraband
+  id: ClothingEyesGlassesCentcom
+  name: centcom glasses
+  description: Upgraded sunglasses that provide flash immunity and a security HUD.
+  components:
+  - type: Sprite
+    sprite: _WL/Clothing/Eyes/Glasses/Other/ccglasses.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Eyes/Glasses/Other/ccglasses.rsi
+  - type: Construction
+    graph: GlassesSecHUD
+    node: glassesSec
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+  - type: GuideHelp
+    guides:
+    - Security
+    - Antagonists

@@ -3,3 +3,15 @@
 
 - type: playTimeTracker
   id: JobBlueShield
+
+- type: playTimeTracker
+  id: JobCentralCommandSOO
+
+- type: playTimeTracker
+  id: JobCentralCommandOperator
+
+- type: playTimeTracker
+  id: JobCentralCommandAdjutant
+
+- type: playTimeTracker
+  id: JobCentralCommandChief

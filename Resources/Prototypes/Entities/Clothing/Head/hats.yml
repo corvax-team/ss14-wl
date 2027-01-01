@@ -1263,11 +1263,11 @@
   description: An extravagant, stylish cap worn by CentComm officials. Shows the Captain who's in charge.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/comcap.rsi
+    sprite: _WL/Clothing/Head/Hats/centcom_cap.rsi # WL-Changes: CC update
   - type: Clothing
-    sprite: Clothing/Head/Hats/comcap.rsi
+    sprite: _WL/Clothing/Head/Hats/centcom_cap.rsi # WL-Changes: CC update
   - type: Item
-    sprite: Clothing/Head/Hats/comcap.rsi
+    sprite: _WL/Clothing/Head/Hats/centcom_cap.rsi # WL-Changes: CC update
   - type: Tag
     tags:
     - PetWearable

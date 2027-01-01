@@ -24,7 +24,7 @@ ent-ClothingUniformJumpsuitPostman = униформа почтальона
 ent-ClothingUniformJumpsuitAdjutant = комбинезон адъютанта
     .desc = Тёмно-синий комбинезон, пошитый качественно, но без излишеств.
 
-ent-ClothingUniformJumpsuitAdjutantCC = комбинезон адъютанта центкома
+ent-ClothingUniformJumpsuitAdjutantCC = комбинезон адъютанта ЦК
     .desc = Тёмно-зелёный комбинезон, пошитый качественно и с золотистым обрамлением.
 
 ent-ClothingUniformJumpsuitCBURN = униформа РХБЗЗ
@@ -65,3 +65,12 @@ ent-ClothingUniformJumpsuitTurtleneckAdjutant = водолазка адъюта�
 
 ent-ClothingUniformJumpsuitParadeAdjutant = формальный костюм адъютанта
     .desc = Синий костюм с золотыми вставками, когда необходимо покрасоваться не только бумажной работой.
+
+ent-ClothingUniformJumpsuitCentcomCeremonial = торжественный костюм ЦК
+    .desc = Для самых важных лиц. На 99.9% зелёное!
+
+ent-ClothingUniformJumpsuitCentcomAgentAlt = костюм агента ЦК
+    .desc = В тени салатовых персон.
+
+ent-ClothingUniformJumpsuitSOO = костюм офицера специальных операций
+    .desc = Выглядит прекрасно. На чёрной ткани не будет видно крови.
