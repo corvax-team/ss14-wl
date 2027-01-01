@@ -34,6 +34,7 @@
   - MagazineBoxMagnumIncendiary
   - MagazineBoxLightRifleIncendiary
   - MagazineBoxRifleIncendiary
+  - SpeedLoaderPistolIncendiary # WL-Changes
 
 - type: technology
   id: WeaponizedLaserManipulation
@@ -82,6 +83,7 @@
   - MagazineBoxLightRifleUranium
   - MagazineBoxRifleUranium
   - BoxShotgunUranium
+  - SpeedLoaderPistolUranium # WL-Changes
 
 - type: technology
   id: ExplosiveTechnology

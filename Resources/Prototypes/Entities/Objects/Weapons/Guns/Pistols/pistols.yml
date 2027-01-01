@@ -33,7 +33,8 @@
       - SemiAuto
       - FullAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg # WL-Changes
+      volume: -2
   - type: ChamberMagazineAmmoProvider
     soundRack:
       path: /Audio/Weapons/Guns/Cock/pistol_cock.ogg
@@ -87,6 +88,7 @@
   name: viper
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSyndicateContraband] # Corvax-Contraband
   id: WeaponPistolViper
+  suffix: Pistol # WL-Changes: pistol update
   description: A common handgun illegally modified by the Syndicate. The Viper sports a selector switch between semi-auto and ‘rock and roll’. The standard sidearm for any soldier who fights under the three serpents. Feeds from .35 pistol magazines.
   components:
   - type: Gun
@@ -177,6 +179,7 @@
   name: cobra
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSyndicateContraband] # Corvax-Contraband
   id: WeaponPistolCobra
+  suffix: Pistol # WL-Changes: pistol update
   description: Integrally suppressed semi-automatic pistol used by the Syndicate, firing caseless subsonic rounds. Favored by any agent who likes to keep things quiet and leave no evidence behind. Feeds from .25 pistol magazines.
   components:
   - type: Sprite
@@ -195,7 +198,7 @@
     maxAngle: 8
     angleIncrease: 1
     angleDecay: 14
-    fireRate: 4
+    fireRate: 6 # WL-change
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
       params:
@@ -238,6 +241,7 @@
   name: mk 58
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
   id: WeaponPistolMk58
+  suffix: Pistol # WL-Changes: pistol update
   description: Designed by Nanotrasen’s Small Arms Division, the Mk58 is a conventional semi-automatic pistol with a simple recoil-operated action and excellent reliability. The standard sidearm of Nanotrasen’s station security and emergency response teams. Feeds from .35 pistol magazines.
   components:
   - type: Sprite
@@ -260,7 +264,8 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/hsp_fire1.ogg # WL-Changes
+      volume: -2
   - type: StealTarget
     stealGroup:
     - OfficerHandgun
@@ -274,8 +279,9 @@
 
 - type: entity
   name: N1984
-  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseSecurityContraband] # Corvax-Contraband
+  parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponPistol, BaseCentcommContraband] # Corvax-Contraband # WL-Changes: pistol update
   id: WeaponPistolN1984
+  suffix: Pistol # WL-Changes: pistol update
   description: An exceptionally powerful ‘hand cannon’ designed as part of Nanotrasen's BFG initiative. Chambered in .45, the lord’s caliber, it is generally considered too unwieldy for standard use but has become something of a status symbol among Nanotrasen officials. Feeds from .45 pistol magazines.
   components:
   - type: Sprite
@@ -296,7 +302,8 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg # WL-Changes
+      volume: -2
   - type: ItemSlots
     slots:
       gun_magazine:

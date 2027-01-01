@@ -1367,6 +1367,9 @@
   id: SpeedLoaderMagnum # Ammo: BaseWeaponRevolver, XenoArtifactGun
 
 - type: Tag
+  id: SpeedLoader35 # Ammo: WeaponRevolverArgenti
+
+- type: Tag
   id: SpiderCraft # Used on various ConstructionPrototypes to create exclusive recipes for tagged entity.
 
 - type: Tag

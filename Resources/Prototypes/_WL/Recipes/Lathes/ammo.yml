@@ -1,0 +1,38 @@
+# .35 auto
+- type: latheRecipe
+  parent: BaseEmptyAmmoRecipe
+  id: SpeedLoaderPistolEmpty
+  result: SpeedLoader35Empty
+  materials:
+    Steel: 40
+
+- type: latheRecipe
+  parent: BaseEmptyAmmoRecipe
+  id: SpeedLoaderPistol
+  result: SpeedLoader35
+  materials:
+    Steel: 175
+
+- type: latheRecipe
+  parent: BaseEmptyAmmoRecipe
+  id: SpeedLoaderPistolIncendiary
+  result: SpeedLoader35Incendiary
+  materials:
+    Steel: 40
+    Plastic: 140
+
+- type: latheRecipe
+  parent: BaseEmptyAmmoRecipe
+  id: SpeedLoaderPistolPractice
+  result: SpeedLoader35Practice
+  materials:
+    Steel: 75
+
+- type: latheRecipe
+  parent: BaseEmptyAmmoRecipe
+  id: SpeedLoaderPistolUranium
+  result: SpeedLoader35Uranium
+  materials:
+    Steel: 40
+    Plastic: 135
+    Uranium: 95

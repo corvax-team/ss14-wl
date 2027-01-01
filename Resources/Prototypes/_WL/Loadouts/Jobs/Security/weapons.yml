@@ -1,0 +1,27 @@
+- type: loadout
+  id: PistolSecMk75B
+  equipment:
+    pocket1: WeaponPistolMk75B
+  storage:
+    back: MagazinePistol
+
+- type: loadout
+  id: PistolSecMk58
+  equipment:
+    pocket1: WeaponPistolMk58
+  storage:
+    back: MagazinePistol
+
+- type: loadout
+  id: PistolSecTc17
+  equipment:
+    pocket1: WeaponPistolTc17
+  storage:
+    back: MagazinePistol
+
+- type: loadout
+  id: PistolSecArgenti
+  equipment:
+    pocket1: WeaponRevolverArgenti
+  storage:
+    back: SpeedLoader35

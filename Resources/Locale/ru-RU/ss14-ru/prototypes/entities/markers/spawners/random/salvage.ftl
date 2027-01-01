@@ -1,4 +1,4 @@
-ent-SalvageMaterialCrateSpawner = спавнер обломок ящик материалов
+ent-SalvageMaterialCrateSpawner = спавнер ящика с обломка
     .desc = { ent-MarkerBase.desc }
 ent-SalvageLootSpawner = спавнер обломок добыча
     .desc = { ent-MarkerBase.desc }

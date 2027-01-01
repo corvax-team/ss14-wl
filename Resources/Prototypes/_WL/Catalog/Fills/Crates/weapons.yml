@@ -1,0 +1,142 @@
+# Neutral crate
+
+- type: entity
+  id: CrateWeaponsFilledRandom
+  suffix: Filled, Random
+  parent: CrateWeaponSecure
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: CrateWeaponsLoot
+
+- type: entityTable
+  id: CrateWeaponsLoot
+  table: !type:GroupSelector
+    weight: 16
+    children:
+    - !type:NestedSelector
+      tableId: PistolsTable
+      weight: 2.5
+    - !type:NestedSelector
+      tableId: RevolversTable
+      weight: 1
+    - !type:NestedSelector
+      tableId: SubMachinesTable
+      weight: 2.5
+    - !type:NestedSelector
+      tableId: RiflesTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: ShotgunsTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: SnipersTable
+      weight: 1
+    - !type:NestedSelector
+      tableId: LasersTable
+      weight: 3
+
+- type: entity
+  id: CrateRareWeaponsFilledRandom
+  suffix: Filled, Random
+  parent: CrateWeaponSecure
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: CrateRareWeaponsLoot
+
+- type: entityTable
+  id: CrateRareWeaponsLoot
+  table: !type:GroupSelector
+    weight: 25
+    children:
+    - !type:NestedSelector
+      tableId: PistolsTable
+      weight: 2.5
+    - !type:NestedSelector
+      tableId: PistolsRareTable
+      weight: 2
+    - !type:NestedSelector
+      tableId: RevolversTable
+      weight: 2
+    - !type:NestedSelector
+      tableId: RevolversRareTable
+      weight: 1
+    - !type:NestedSelector
+      tableId: SubMachinesTable
+      weight: 2.5
+    - !type:NestedSelector
+      tableId: SubMachinesRareTable
+      weight: 2
+    - !type:NestedSelector
+      tableId: RiflesTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: RiflesRareTable
+      weight: 2
+    - !type:NestedSelector
+      tableId: ShotgunsTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: ShotgunsRareTable
+      weight: 2
+    - !type:NestedSelector
+      tableId: SnipersTable
+      weight: 1
+    - !type:NestedSelector
+      tableId: LasersTable
+      weight: 3
+
+# Pistols crate
+
+- type: entity
+  id: CratePistolsFilledRandom
+  suffix: Filled, Random
+  parent: CrateWeaponSecure
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: CratePistolsLoot
+
+- type: entityTable
+  id: CratePistolsLoot
+  table: !type:GroupSelector
+    weight: 5
+    children:
+    - !type:NestedSelector
+      tableId: PistolsTable
+      weight: 4
+    - !type:NestedSelector
+      tableId: RevolversTable
+      weight: 1
+
+- type: entity
+  id: CrateRarePistolsFilledRandom
+  suffix: Filled, Rare, Random
+  parent: CrateWeaponSecure
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: CrateRarePistolsLoot
+
+- type: entityTable
+  id: CrateRarePistolsLoot
+  table: !type:GroupSelector
+    weight: 8
+    children:
+    - !type:NestedSelector
+      tableId: PistolsTable
+      weight: 4
+    - !type:NestedSelector
+      tableId: PistolsRareTable
+      weight: 3
+    - !type:NestedSelector
+      tableId: RevolversTable
+      weight: 2
+    - !type:NestedSelector
+      tableId: RevolversRareTable
+      weight: 1

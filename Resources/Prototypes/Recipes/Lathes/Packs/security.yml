@@ -28,6 +28,7 @@
   - MagazineRiflePractice
   - MagazinePistolPractice
   - SpeedLoaderMagnumPractice
+  - SpeedLoaderPistolPractice # WL-Changes
   - MagazinePistolSubMachineGunPractice
   - WeaponFlareGunSecurity
 
@@ -53,6 +54,8 @@
   - MagazineRifleEmpty
   - SpeedLoaderMagnum
   - SpeedLoaderMagnumEmpty
+  - SpeedLoaderPistol # WL-Changes
+  - SpeedLoaderPistolEmpty # WL-Changes
 
 - type: latheRecipePack
   id: SecurityWeaponsStatic
