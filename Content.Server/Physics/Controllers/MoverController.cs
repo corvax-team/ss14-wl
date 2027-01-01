@@ -45,7 +45,19 @@ public sealed partial class MoverController : SharedMoverController
         SubscribeLocalEvent<RelayInputMoverComponent, PlayerDetachedEvent>(OnRelayPlayerDetached);
         SubscribeLocalEvent<InputMoverComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<InputMoverComponent, PlayerDetachedEvent>(OnPlayerDetached);
+        SubscribeNetworkEvent<SetInvertWalkEvent>(OnSetInvertWalk); // WL
     }
+
+    // WL-start:
+    private void OnSetInvertWalk(SetInvertWalkEvent msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } uid || !MoverQuery.TryGetComponent(uid, out var mover))
+            return;
+
+        mover.InvertWalk = msg.Enabled;
+        Dirty(uid, mover);
+    }
+    // WL-end.
 
     private void OnEntityPaused(Entity<ActiveInputMoverComponent> ent, ref EntityPausedEvent args)
     {
@@ -141,6 +153,14 @@ public sealed partial class MoverController : SharedMoverController
 
     private void OnPlayerDetached(Entity<InputMoverComponent> entity, ref PlayerDetachedEvent args)
     {
+        // WL-start:
+        if (entity.Comp.InvertWalk)
+        {
+            entity.Comp.InvertWalk = false;
+            Dirty(entity.Owner, entity.Comp);
+        }
+        // WL-end.
+
         SetMoveInput(entity, MoveButtons.None);
     }
 
