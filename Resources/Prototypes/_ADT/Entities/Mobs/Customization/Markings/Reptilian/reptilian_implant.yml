@@ -8,7 +8,7 @@
 
 - type: marking
   id: ReptilianImplantCybersunArmR
-  bodyPart: LArm
+  bodyPart: RArm
   groupWhitelist: [Reptilian]
   sprites:
   - sprite: _ADT/Mobs/Customization/Reptilian/custom.rsi
