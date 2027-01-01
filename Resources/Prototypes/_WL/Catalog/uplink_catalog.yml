@@ -167,3 +167,29 @@
     Telecrystal: 12
   categories:
     - UplinkImplants
+
+  # Weapons
+- type: listing
+  id: UplinkPistolAnaconda
+  name: uplink-pistol-anaconda-name
+  description: uplink-pistol-anaconda-desc
+  productEntity: WeaponPistolAnaconda
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 5
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkWeaponry
+
+ # Ammo
+- type: listing
+  id: UplinkMagazineMagnum
+  name: uplink-pistol-magazine-magnum-name
+  description: uplink-pistol-magazine-magnum-desc
+  icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_mag.rsi, state: red-icon }
+  productEntity: MagazineMagnum
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkAmmo
