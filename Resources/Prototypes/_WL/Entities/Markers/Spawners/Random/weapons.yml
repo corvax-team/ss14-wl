@@ -1,0 +1,277 @@
+# Pistols
+
+- type: entityTable
+  id: PistolsTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolMk58
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolMk75B
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolTc17
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverArgenti
+      - id: SpeedLoader35
+      - id: MagazineBoxPistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolBernetti10
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolBernetti15
+      - id: BoxMagazinePistolHighCapacity
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolBilienetta10
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolBilienetta15
+      - id: BoxMagazinePistolHighCapacity
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolDualetta10
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolDualetta15
+      - id: BoxMagazinePistolHighCapacity
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolBroomstick
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolParabellum
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolParaimpellum
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolC10
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolC10r
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolSilex
+      - id: BoxMagazinePistolCaselessRifle
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolHiPoint
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolEagle
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+
+- type: entityTable
+  id: PistolsRareTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolAnaconda
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolN1984
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+      - id: MagazineMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolViper
+      - id: BoxMagazinePistol
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolViper
+      - id: BoxMagazinePistolHighCapacity
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolCobra
+      - id: BoxMagazinePistolCaselessRifle
+    - !type:AllSelector
+      children:
+      - id: WeaponPistolTc12
+      - id: BoxMagazinePistol
+
+# Revolvers
+
+- type: entityTable
+  id: RevolversTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverJudge
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverDeckard
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverInspector
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverArgenti
+      - id: SpeedLoader35
+      - id: MagazineBoxPistol
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverCowboy
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+
+- type: entityTable
+  id: RevolversRareTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverAmbarino
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverPirate
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+    - !type:AllSelector
+      children:
+      - id: WeaponRevolverPython
+      - id: SpeedLoaderMagnum
+      - id: MagazineBoxMagnum
+
+# SubMachines
+
+- type: entityTable
+  id: SubMachinesTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponSubMachineGunWt550
+      - id: BoxMagazinePistolSubMachineGunTopMounted
+    - !type:AllSelector
+      children:
+      - id: WeaponSubMachineGunDrozd
+      - id: BoxMagazinePistolSubMachineGun
+
+- type: entityTable
+  id: SubMachinesRareTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponSubMachineGunC20r
+      - id: BoxMagazinePistolSubMachineGun
+
+# Rifles
+
+- type: entityTable
+  id: RiflesTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponRifleLecter
+      - id: BoxMagazineRifle
+    - !type:AllSelector
+      children:
+      - id: WeaponRifleAk
+      - id: BoxMagazineLightRifle
+
+- type: entityTable
+  id: RiflesRareTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponRifleLecterXL8
+      - id: BoxMagazineRifle
+    - !type:AllSelector
+      children:
+      - id: WeaponSniperMosin
+      - id: MagazineBoxLightRifle
+
+# Shotguns
+
+- type: entityTable
+  id: ShotgunsTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponShotgunKammerer
+      - id: BoxLethalshot
+    - !type:AllSelector
+      children:
+      - id: WeaponShotgunEnforcer
+      - id: BoxLethalshot
+    - !type:AllSelector
+      children:
+      - id: WeaponShotgunDoubleBarreled
+      - id: BoxLethalshot
+
+- type: entityTable
+  id: ShotgunsRareTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponShotgunHushpup
+      - id: BoxLethalshot
+
+# Sniper
+
+- type: entityTable
+  id: SnipersTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponSniperHristov
+      - id: MagazineBoxAntiMateriel
+      - id: MagazineBoxAntiMateriel
+
+# Lasers
+
+- type: entityTable
+  id: LasersTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: WeaponLaserCarbine
+    - !type:AllSelector
+      children:
+      - id: WeaponLaserGun

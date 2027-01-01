@@ -13,6 +13,8 @@
     sprite: _WL/Objects/Weapons/Guns/Revolvers/argenti.rsi
   - type: Gun
     fireRate: 3
+    soundGunshot:
+      path: /Audio/_WL/Guns/Gunshots/argenti.ogg
   - type: RevolverAmmoProvider
     whitelist:
       tags:
@@ -39,6 +41,8 @@
     storedOffset: 0,-2
   - type: Gun
     fireRate: 1.5
+    soundGunshot:
+      path: /Audio/_WL/Guns/Gunshots/judge_fire.ogg
   - type: RevolverAmmoProvider
     capacity: 6
     chambers: [ True, True, True, True, True, True ]
@@ -69,6 +73,8 @@
     storedOffset: 0,-2
   - type: Gun
     fireRate: 1.5
+    soundGunshot:
+      path: /Audio/_WL/Guns/Gunshots/judge_fire.ogg
   - type: RevolverAmmoProvider
     capacity: 6
     chambers: [ True, True, True, True, True, True ]
@@ -98,6 +104,8 @@
     storedOffset: 0,-2
   - type: Gun
     fireRate: 1.8
+    soundGunshot:
+      path: /Audio/_WL/Guns/Gunshots/magnum.ogg
   - type: RevolverAmmoProvider
     capacity: 6
     chambers: [ True, True, True, True, True, True ]

@@ -177,7 +177,9 @@
     - FullAuto
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/hsp_fire1.ogg
+      params:
+        volume: -2
   - type: ItemSlots
     slots:
       storage:
@@ -254,7 +256,9 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/hsp_fire1.ogg
+      params:
+        volume: -2
   - type: StealTarget
     stealGroup:
     - OfficerHandgun
@@ -290,7 +294,9 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/pa_fire1.ogg
+      params:
+        volume: -2
   - type: StealTarget
     stealGroup:
     - OfficerHandgun
@@ -388,7 +394,9 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg
+      params:
+        volume: -2
     projectileSpeed: 40
   - type: ItemSlots
     slots:
@@ -472,7 +480,9 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg
+      params:
+        volume: -2
   - type: Tag
     tags:
     - Sidearm
@@ -664,7 +674,9 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg
+      params:
+        volume: -2
   - type: Tag
     tags:
     - Sidearm
@@ -698,7 +710,9 @@
     - SemiAuto
     - Burst
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg
+      params:
+        volume: -2
     selectedMode: Burst
   - type: Tag
     tags:
@@ -753,7 +767,9 @@
     - SemiAuto
     - Burst
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg
+      params:
+        volume: -2
     selectedMode: Burst
 
 - type: entity
@@ -926,7 +942,7 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+      path: /Audio/_WL/Guns/Gunshots/9mm.ogg
   - type: Tag
     tags:
     - Sidearm

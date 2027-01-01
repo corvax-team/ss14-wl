@@ -29,7 +29,7 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/revolver.ogg
+      path: /Audio/_WL/Guns/Gunshots/magnum.ogg # WL-Changes
   - type: UseDelay
     delay: 0.66
   - type: ContainerContainer
@@ -70,6 +70,7 @@
   parent: [BaseWeaponRevolver, BaseSecurityCommandContraband]
   id: WeaponRevolverDeckard
   description: A beautifully machined, custom-built revolver. Used when there is no time for the Voight-Kampff test. Loads 5 rounds of .45 magnum.
+  suffix: Revolver # WL-Changes
   components:
   # Corvax-Contraband-start
   - type: Contraband
@@ -103,6 +104,7 @@
   name: Inspector
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseSecurityContraband] # Corvax-Contraband
   id: WeaponRevolverInspector
+  suffix: Revolver # WL-Changes
   description: A double-action revolver manufactured by various companies. It is readily available on the civilian market, making it a popular choice among private investigators. You feel lucky just holding it. Loads 6 rounds of .45 magnum.
   components:
   - type: Sprite
@@ -130,6 +132,7 @@
   name: Mateba
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseMajorContraband] # Corvax-Contraband
   id: WeaponRevolverMateba
+  suffix: Revolver # WL-Changes
   description: A modern revolver used by Nanotrasen’s elite, near mythical ‘Death Squad’ task force. Its unique trigger action and barrel placement enable a high fire rate with minimal muzzle flip. Many have looked down this barrel, but few have lived to tell of it. Loads 6 rounds of .45 magnum.
   components:
   - type: Sprite
@@ -162,6 +165,7 @@
   name: Python
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseSyndicateContraband] # Corvax-Contraband
   id: WeaponRevolverPython
+  suffix: Revolver # WL-Changes
   description: A powerful double-action revolver manufactured by the Syndicate. Loud and flashy, perfect for any agent looking to make a statement. Loads 6 rounds of .45 magnum.
   components:
   - type: Sprite
@@ -202,6 +206,7 @@
   name: pirate revolver
   parent: [BaseCorvaxContraband434DepartmentsSecurity, BaseWeaponRevolver, BaseMajorContraband] # Corvax-Contraband
   id: WeaponRevolverPirate
+  suffix: Revolver # WL-Changes
   description: A crude single-action revolver handmade by a space pirate. Old and covered in rust, it somehow still works. Loads 5 rounds of .45 magnum.
   components:
   - type: Sprite

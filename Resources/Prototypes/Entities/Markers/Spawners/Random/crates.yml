@@ -256,6 +256,8 @@
         - id: CrateArmorySMG
         - id: CrateSecurityRiot
         - id: CrateSecurityNonlethal
+        - id: CrateWeaponsFilledRandom # WL-Changes
+        - id: CratePistolsFilledRandom # WL-Changes
     offset: 0.0
 
 - type: entityTable

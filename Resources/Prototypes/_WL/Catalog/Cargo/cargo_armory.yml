@@ -1,0 +1,19 @@
+- type: cargoProduct
+  id: CrateWeaponsRandom
+  icon:
+    sprite: _WL/Objects/Weapons/Guns/Rifles/bonza.rsi
+    state: icon
+  product: CrateWeaponsFilledRandom
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: CratePistolsRandom
+  icon:
+    sprite: _WL/Objects/Weapons/Guns/Pistols/mk75.rsi
+    state: icon
+  product: CratePistolsFilledRandom
+  cost: 6500
+  category: cargoproduct-category-name-armory
+  group: market

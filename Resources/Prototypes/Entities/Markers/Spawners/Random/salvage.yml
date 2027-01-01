@@ -40,6 +40,10 @@
         - id: CrateTrashCartFilled
         - id: ClosetMaintenanceFilledRandom
         - id: ClosetEmergencyFilledRandom
+        # WL-Changes-start
+        - id: CrateRarePistolsFilledRandom
+        - id: CrateRareWeaponsFilledRandom
+        # WL-Changes-end
       offset: 0.0
 
 - type: entity
