@@ -19,3 +19,5 @@ loadout-group-photo = Фотоаппарат
 loadout-group-corp-uniform = Формальные комбинезоны
 
 loadout-group-form-inventory = Вещи по квенте
+loadout-group-security-mask = Служба безопасности, маска
+loadout-group-head-of-security-mask = Глава cлужбы безопасности, маска

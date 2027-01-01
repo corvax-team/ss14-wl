@@ -1,0 +1,84 @@
+# Маски службы безопасности
+
+# Противогазы
+- type: loadout
+  id: SecurityMask
+  equipment:
+    mask: ClothingMaskGasSecurity
+
+- type: loadout
+  id: SecurityMaskAlt
+  equipment:
+    mask: ClothingMaskGasSecurityAlt
+
+- type: loadout
+  id: SecurityMaskGasSwat
+  equipment:
+    mask: ClothingMaskGasSwat
+
+# Балаклавы
+- type: loadout
+  groupBy: "Balaclavs"
+  id: BalaclavFabricBlack
+  equipment:
+    mask: ClothingMaskBalaclavFabricBlack
+
+- type: loadout
+  groupBy: "Balaclavs"
+  id: BalaclavFabricBlue
+  equipment:
+    mask: ClothingMaskBalaclavFabricBlue
+
+- type: loadout
+  groupBy: "Balaclavs"
+  id: BalaclavFabricGreen
+  equipment:
+    mask: ClothingMaskBalaclavFabricGreen
+
+- type: loadout
+  groupBy: "Balaclavs"
+  id: BalaclavFabricRed
+  equipment:
+    mask: ClothingMaskBalaclavFabricRed
+
+- type: loadout
+  groupBy: "Balaclavs"
+  id: BalaclavFabricTan
+  equipment:
+    mask: ClothingMaskBalaclavFabricTan
+
+- type: loadout
+  groupBy: "BalaclavsSec"
+  id: BalaclavSecBlackSkull
+  equipment:
+    mask: ClothingMaskBalaclavSecBlackSkull
+
+- type: loadout
+  groupBy: "BalaclavsSec"
+  id: BalaclavSecBlue
+  equipment:
+    mask: ClothingMaskBalaclavSecBlue
+
+- type: loadout
+  groupBy: "BalaclavsSec"
+  id: BalaclavSecBlueSkull
+  equipment:
+    mask: ClothingMaskBalaclavSecBlueSkull
+
+- type: loadout
+  groupBy: "BalaclavsSec"
+  id: BalaclavSecGreen
+  equipment:
+    mask: ClothingMaskBalaclavSecGreen
+
+- type: loadout
+  groupBy: "BalaclavsSec"
+  id: BalaclavSecRed
+  equipment:
+    mask: ClothingMaskBalaclavSecRed
+
+- type: loadout
+  groupBy: "BalaclavsSec"
+  id: BalaclavSecTan
+  equipment:
+    mask: ClothingMaskBalaclavSecTan

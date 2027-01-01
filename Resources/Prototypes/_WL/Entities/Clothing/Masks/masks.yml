@@ -265,3 +265,26 @@
         Slash: 0.90
         Piercing: 0.90
         Heat: 0.90
+
+- type: entity
+  parent: [BaseCorvaxContraband432DepartmentsSecurity, ClothingMaskGas, BaseSecurityContraband] # Corvax-Contraband
+  id: ClothingMaskGasSecurityAlt
+  name: alternative security gas mask
+  description: An alternative issue Security gas mask.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _WL/Clothing/Masks/secgassec.rsi
+  - type: Clothing
+    sprite: _WL/Clothing/Masks/secgassec.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.92
+        Slash: 0.92
+        Piercing: 0.92
+        Heat: 0.92
+  - type: Tag
+    tags:
+    - WhitelistChameleon
